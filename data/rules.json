@@ -1,0 +1,420 @@
+{
+  "_meta": {
+    "note": "분쟁 사례(disputes)와 내 조건 경고(warnings) 규칙이에요. 코드를 고치지 않고 여기서 추가·수정할 수 있어요. 사례는 실제 분쟁조정 결정이 아니라, 자주 생기는 분쟁 유형을 바탕으로 만든 샘플이에요.",
+    "condition": "{ \"product\" | \"user\": 필드명, \"op\": \"gt\" | \"lt\" | \"eq\" | \"ne\" | \"nonEmpty\" | \"empty\", \"value\"? }. all: [...] 은 모두 참일 때, 생략하면 항상 참이에요.",
+    "template": "{필드} 또는 {필드|포맷}. 포맷: won(원), man(만 원 단위), acts(레저 이름 목록). 쓸 수 있는 필드: 상품 필드 + covers, notCovers.",
+    "dispute": "showIf: 이 상품에서 생길 수 있는 분쟁일 때만 보여줘요. hotIf: 내 조건에서 특히 생기기 쉬우면 주황 강조하고 맨 위로 올려요. outcome: denied | partial | paid (라벨은 taxonomy.json의 outcomes).",
+    "realCases": "search: 실제 분쟁 사례를 찾을 때 쓰는 검색 힌트예요 (npm run fetch:cases). 찾은 사례는 data/real-cases.json 에 저장되고, 검증된 사례만 샘플 문구(story·customer·insurer·outcome·title)를 대신해요."
+  },
+  "disputes": [
+    {
+      "id": "start",
+      "category": "가입 시점",
+      "title": "출국한 뒤에 가입해서 보상을 못 받았어요",
+      "clause": "c_start",
+      "outcome": "denied",
+      "story": "공항에서 깜빡하고, 현지에 도착한 다음 날 앱으로 가입했어요. 사흘 뒤 식중독으로 병원에 갔어요.",
+      "customer": "가입이 정상적으로 됐고 보험료도 냈으니 보상받아야 한다고 주장했어요.",
+      "insurer": [
+        {
+          "text": "이미 출국한 뒤에 맺은 계약이라 약관상 보장이 시작되지 않는다고 봤어요."
+        }
+      ],
+      "here": [
+        {
+          "text": "이 상품도 출국 전에 가입해야 보장이 시작돼요. 보험기간 시작 시각을 출국 시각보다 앞으로 잡아야 해요."
+        }
+      ],
+      "check": "출국 전에 가입하고, 보험기간이 출국부터 귀국까지를 모두 덮는지 확인했어요.",
+      "search": "해외여행보험 출국 후 가입 보험금 지급 거절 분쟁"
+    },
+    {
+      "id": "lost",
+      "category": "휴대품",
+      "title": "잃어버린 휴대폰은 보상이 안 됐어요",
+      "clause": "c_baggage",
+      "outcome": "denied",
+      "showIf": {
+        "product": "baggage",
+        "op": "gt",
+        "value": 0
+      },
+      "story": "관광지에서 휴대폰이 없어진 걸 숙소에 돌아와서 알았어요. 어디서 없어졌는지는 몰라요.",
+      "customer": "도난당한 것 같다며 휴대품 보험금을 청구했어요.",
+      "insurer": [
+        {
+          "text": "도난을 확인할 경찰 신고서가 없고, 단순 분실은 보상하지 않는 손해라고 봤어요."
+        }
+      ],
+      "here": [
+        {
+          "text": "이 상품도 휴대품은 도난·파손만 보상하고 분실은 빠져요."
+        }
+      ],
+      "check": "분실은 보상되지 않고, 도난이면 현지 경찰 신고서가 필요하다는 걸 알았어요.",
+      "search": "해외여행보험 휴대품 분실 도난 구분 보험금 부지급 분쟁조정"
+    },
+    {
+      "id": "limit",
+      "category": "휴대품",
+      "title": "150만 원짜리 노트북인데 20만 원만 인정됐어요",
+      "clause": "c_baggage",
+      "outcome": "partial",
+      "showIf": {
+        "product": "baggage",
+        "op": "gt",
+        "value": 0
+      },
+      "story": "숙소에서 노트북을 도난당해 경찰 신고서까지 받았어요. 노트북 값은 150만 원이었어요.",
+      "customer": "휴대품 보장 한도가 충분하니 노트북 값을 다 받아야 한다고 주장했어요.",
+      "insurer": [
+        {
+          "text": "물건 1개당 한도가 20만 원이라 그만큼만 인정했어요."
+        },
+        {
+          "if": {
+            "product": "deduct",
+            "op": "gt",
+            "value": 0
+          },
+          "text": "여기서 자기부담금 {deduct|won}도 뺐어요."
+        }
+      ],
+      "here": [
+        {
+          "text": "이 상품의 휴대품 한도는 모두 합쳐 {baggage|man}이고, 물건 1개당은 20만 원까지예요."
+        },
+        {
+          "if": {
+            "product": "deduct",
+            "op": "gt",
+            "value": 0
+          },
+          "text": "사고 1건마다 자기부담금 {deduct|won}을 빼고 받아요."
+        },
+        {
+          "if": {
+            "product": "deduct",
+            "op": "eq",
+            "value": 0
+          },
+          "text": "이 상품은 자기부담금이 없어요."
+        }
+      ],
+      "check": "비싼 물건은 1개당 한도까지만 보상된다는 걸 알았어요.",
+      "search": "해외여행보험 휴대품 1개당 보상한도 20만원 자기부담금 분쟁"
+    },
+    {
+      "id": "preexisting",
+      "category": "해외 의료비",
+      "title": "원래 앓던 병이 심해졌는데 보상이 거절됐어요",
+      "clause": "c_pre",
+      "outcome": "denied",
+      "story": "출국 전부터 위염으로 약을 먹고 있었는데, 여행 중 통증이 심해져 응급실에 갔어요.",
+      "customer": "여행 중에 아파서 병원에 간 것이니 해외 의료비로 보상받아야 한다고 주장했어요.",
+      "insurer": [
+        {
+          "text": "보험기간이 시작되기 전에 생긴 질병이고, 가입할 때 알리지도 않았다고 봤어요."
+        }
+      ],
+      "here": [
+        {
+          "text": "이 상품도 가입 전부터 치료받던 질병은 보상하지 않아요. 가입할 때 묻는 건강 질문에 사실대로 답해야 해요."
+        }
+      ],
+      "check": "치료 중인 질병이 있으면 가입할 때 알려야 한다는 걸 알았어요.",
+      "search": "해외여행보험 기왕증 계약 전 알릴 의무 해외 의료비 부지급 분쟁조정"
+    },
+    {
+      "id": "medlimit",
+      "category": "해외 의료비",
+      "title": "병원비가 한도를 넘어서 나머지는 직접 냈어요",
+      "clause": "c_medical",
+      "outcome": "partial",
+      "showIf": {
+        "product": "medical",
+        "op": "lt",
+        "value": 3000
+      },
+      "hotIf": {
+        "user": "region",
+        "op": "eq",
+        "value": "americas"
+      },
+      "story": "여행 중 맹장염으로 수술을 받고 사흘 입원했어요. 병원비가 2,500만 원 나왔어요.",
+      "customer": "해외 의료비 보장에 가입했으니 병원비 전부를 받아야 한다고 주장했어요.",
+      "insurer": [
+        {
+          "text": "보험증권에 적힌 해외 의료비 한도까지만 지급했어요."
+        }
+      ],
+      "here": [
+        {
+          "text": "이 상품의 해외 의료비 한도는 {medical|man}이에요. 병원비가 비싼 지역에서는 한도를 넘는 금액을 직접 내야 할 수 있어요."
+        }
+      ],
+      "check": "의료비 한도를 넘는 금액은 내가 내야 한다는 걸 알았어요.",
+      "search": "해외여행보험 해외 의료비 보험가입금액 한도 초과 본인 부담 분쟁"
+    },
+    {
+      "id": "leisure",
+      "category": "레저",
+      "title": "레저 중에 다쳤는데 보장 대상이 아니었어요",
+      "clause": "c_leisure",
+      "outcome": "denied",
+      "showIf": {
+        "product": "notCovers",
+        "op": "nonEmpty"
+      },
+      "hotIf": {
+        "user": "activities",
+        "op": "nonEmpty"
+      },
+      "story": "현지에서 즉흥적으로 레저 체험을 예약했다가 착지하면서 발목이 부러졌어요.",
+      "customer": "여행 중 다친 것이니 상해 의료비를 받아야 한다고 주장했어요.",
+      "insurer": [
+        {
+          "text": "보험증권에 보장한다고 적히지 않은 위험한 활동 중의 사고라고 봤어요."
+        }
+      ],
+      "here": [
+        {
+          "text": "이 상품은 {covers|acts} 중 다친 경우를 보장해요. {notCovers|acts}은(는) 보장하지 않아요."
+        }
+      ],
+      "check": "내가 할 레저가 이 상품에서 보장되는지 확인했어요.",
+      "search": "해외여행보험 스쿠버다이빙 패러글라이딩 위험한 활동 면책 분쟁조정"
+    },
+    {
+      "id": "duplicate",
+      "category": "국내 의료비",
+      "title": "실손이 있어서 두 번 받을 줄 알았어요",
+      "clause": "c_dup",
+      "outcome": "partial",
+      "showIf": {
+        "product": "domestic",
+        "op": "eq",
+        "value": true
+      },
+      "hotIf": {
+        "user": "silson",
+        "op": "eq",
+        "value": "yes"
+      },
+      "story": "귀국한 뒤 국내 병원에서 30만 원을 더 썼어요. 실손보험과 여행자보험 국내 의료비 특약에 모두 청구했어요.",
+      "customer": "보험료를 두 군데 냈으니 양쪽에서 각각 받아야 한다고 주장했어요.",
+      "insurer": [
+        {
+          "text": "실제로 쓴 의료비를 넘겨 받을 수는 없어서, 두 보험이 비율대로 나눠 보상했어요."
+        }
+      ],
+      "here": [
+        {
+          "text": "이 상품에는 국내 의료비 특약이 들어 있어요. 실손이 있다면 두 번 받는 게 아니라 이 특약만큼 보험료를 더 내는 셈이에요."
+        }
+      ],
+      "check": "실손보험이 있으면 국내 의료비는 나눠서 보상된다는 걸 알았어요.",
+      "search": "해외여행보험 국내 의료비 실손의료보험 중복 가입 비례보상 분쟁"
+    },
+    {
+      "id": "delay",
+      "category": "항공 지연",
+      "title": "3시간 반 지연은 보상 대상이 아니었어요",
+      "clause": "c_delay",
+      "outcome": "denied",
+      "showIf": {
+        "product": "delay",
+        "op": "gt",
+        "value": 0
+      },
+      "story": "비행기가 3시간 30분 늦게 출발해서 공항에서 식사를 했어요.",
+      "customer": "지연 때문에 쓴 돈이니 항공 지연 보험금을 청구했어요.",
+      "insurer": [
+        {
+          "text": "4시간 이상 지연된 경우가 아니어서 보상하는 손해에 해당하지 않는다고 봤어요."
+        }
+      ],
+      "here": [
+        {
+          "text": "이 상품은 4시간 이상 지연되거나 결항됐을 때 실제로 쓴 식비·숙박비를 {delay|man} 한도로 보상해요. 영수증을 꼭 모아두세요."
+        }
+      ],
+      "check": "4시간 이상 지연이어야 하고 영수증이 필요하다는 걸 알았어요.",
+      "search": "해외여행보험 항공기 지연 4시간 미만 지연비용 보상 거절 분쟁"
+    },
+    {
+      "id": "nodelay",
+      "category": "항공 지연",
+      "title": "결항으로 하루 더 묵었는데 숙박비를 못 받았어요",
+      "clause": "c_scope",
+      "outcome": "denied",
+      "showIf": {
+        "product": "delay",
+        "op": "eq",
+        "value": 0
+      },
+      "story": "폭설로 항공편이 결항돼 공항 근처 호텔에서 하루를 더 묵었어요.",
+      "customer": "여행자보험에 들었으니 숙박비를 받을 수 있다고 생각했어요.",
+      "insurer": [
+        {
+          "text": "가입한 상품에 항공기 지연비용 특약이 없어서 보상할 근거가 없다고 봤어요."
+        }
+      ],
+      "here": [
+        {
+          "text": "이 상품에는 항공 지연 보장이 없어요. 지연·결항으로 쓴 식비·숙박비는 보상되지 않아요."
+        }
+      ],
+      "check": "이 상품은 항공 지연·결항 비용을 보상하지 않는다는 걸 알았어요.",
+      "search": "해외여행보험 항공기 결항 숙박비 특약 미가입 보상 거절"
+    },
+    {
+      "id": "norepat",
+      "category": "의료 후송",
+      "title": "한국으로 이송하는 비용은 보상이 안 됐어요",
+      "clause": "c_repat",
+      "outcome": "denied",
+      "showIf": {
+        "product": "repat",
+        "op": "eq",
+        "value": 0
+      },
+      "hotIf": {
+        "user": "situation",
+        "op": "eq",
+        "value": "exchange"
+      },
+      "story": "현지에서 크게 다쳐 의료진과 함께 한국으로 이송됐어요. 이송 비용이 3,000만 원 나왔어요.",
+      "customer": "치료 때문에 든 비용이니 해외 의료비로 받아야 한다고 주장했어요.",
+      "insurer": [
+        {
+          "text": "가입한 상품에 의료 후송 보장이 없어서 보상할 근거가 없다고 봤어요."
+        }
+      ],
+      "here": [
+        {
+          "text": "이 상품에는 의료 후송 보장이 없어요. 한국으로 이송해야 하면 비용을 직접 내야 해요."
+        }
+      ],
+      "check": "이 상품은 의료 후송 비용을 보상하지 않는다는 걸 알았어요.",
+      "search": "해외여행보험 국내 이송 비용 특별비용 특약 미가입 보상 거절"
+    },
+    {
+      "id": "repatlimit",
+      "category": "의료 후송",
+      "title": "이송 비용이 한도를 넘어서 나머지는 직접 냈어요",
+      "clause": "c_repat",
+      "outcome": "partial",
+      "showIf": {
+        "all": [
+          {
+            "product": "repat",
+            "op": "gt",
+            "value": 0
+          },
+          {
+            "product": "repat",
+            "op": "lt",
+            "value": 1000
+          }
+        ]
+      },
+      "hotIf": {
+        "user": "situation",
+        "op": "eq",
+        "value": "exchange"
+      },
+      "story": "현지에서 크게 다쳐 의료진과 함께 한국으로 이송됐어요. 이송 비용이 3,000만 원 나왔어요.",
+      "customer": "의료 후송 보장에 가입했으니 이송 비용 전부를 받아야 한다고 주장했어요.",
+      "insurer": [
+        {
+          "text": "보험증권에 적힌 의료 후송 한도까지만 지급했어요."
+        }
+      ],
+      "here": [
+        {
+          "text": "이 상품의 의료 후송 한도는 {repat|man}이에요. 장거리 이송은 한도를 넘을 수 있어요."
+        }
+      ],
+      "check": "의료 후송 한도를 넘는 금액은 내가 내야 한다는 걸 알았어요.",
+      "search": "해외여행보험 의료 후송 이송비 한도 초과 분쟁"
+    },
+    {
+      "id": "claim",
+      "category": "청구 서류",
+      "title": "귀국하고 나니 서류를 받을 수 없었어요",
+      "clause": "c_claim",
+      "outcome": "denied",
+      "story": "소매치기를 당했지만 일정이 바빠 경찰서에 가지 않았어요. 귀국한 뒤 보험금을 청구했어요.",
+      "customer": "도난당한 게 사실이니 서류 없이도 보상받아야 한다고 주장했어요.",
+      "insurer": [
+        {
+          "text": "도난 사실을 확인할 현지 경찰 신고서가 없어서 지급할 수 없다고 봤어요."
+        }
+      ],
+      "here": [
+        {
+          "text": "이 상품도 병원 진단서·영수증, 도난이면 현지 경찰 신고서(Police Report)가 있어야 청구할 수 있어요. 귀국 후에는 받기 어려워요."
+        }
+      ],
+      "check": "사고가 나면 현지에서 서류를 바로 받아둬야 한다는 걸 알았어요.",
+      "search": "해외여행보험 도난 경찰 신고서 미제출 보험금 청구 서류 분쟁"
+    }
+  ],
+  "warnings": [
+    {
+      "id": "dup_silson",
+      "text": "국내 의료비 특약이 내 실손보험과 겹쳐요",
+      "if": {
+        "all": [
+          {
+            "product": "domestic",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "user": "silson",
+            "op": "eq",
+            "value": "yes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dup_unknown",
+      "text": "국내 의료비 특약이 있어요. 실손 가입 여부부터 확인해보세요",
+      "if": {
+        "all": [
+          {
+            "product": "domestic",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "user": "silson",
+            "op": "eq",
+            "value": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "americas_medical",
+      "text": "미주는 병원비가 비싸요. 의료비 한도가 낮은 편이에요",
+      "if": {
+        "all": [
+          {
+            "user": "region",
+            "op": "eq",
+            "value": "americas"
+          },
+          {
+            "product": "medical",
+            "op": "lt",
+            "value": 3000
+          }
+        ]
+      }
+    }
+  ]
+}

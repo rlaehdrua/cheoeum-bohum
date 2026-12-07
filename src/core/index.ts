@@ -1,0 +1,8 @@
+// 처음보험 코어: UI와 분리된 순수 함수 모듈.
+// React·React Native를 import 하지 않아요. 같은 입력이면 항상 같은 출력이에요.
+export * from './types';
+export * from './format';
+export * from './rules';
+export * from './disputes';
+export * from './products';
+export { sampleData } from './data';

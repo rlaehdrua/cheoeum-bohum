@@ -1,0 +1,315 @@
+import { describe, expect, it } from 'vitest';
+import {
+  buildDisputes,
+  buildWarnings,
+  decisionSummary,
+  evalCondition,
+  fitIssues,
+  listProducts,
+  man,
+  premium,
+  productSummary,
+  renderTemplate,
+  sampleData as data,
+  type PricedProduct,
+  type RealCase,
+  type UserInput,
+  usableRealCase,
+  won,
+} from '..';
+
+// 샘플 조건: 유럽 7일, 22세, 실손 있음, 스키
+const sample: UserInput = {
+  situation: 'trip',
+  age: 22,
+  region: 'europe',
+  days: 7,
+  activities: ['ski'],
+  silson: 'yes',
+};
+
+const byId = (id: string) => {
+  const p = data.products.find((x) => x.id === id);
+  if (!p) throw new Error(id);
+  return p;
+};
+const priced = (id: string, u: UserInput = sample): PricedProduct => ({
+  ...byId(id),
+  price: premium(byId(id), u, data.config),
+});
+const ids = (id: string, u: UserInput = sample) => buildDisputes(byId(id), u, data).map((c) => c.id);
+
+describe('format', () => {
+  it('won은 천 단위 쉼표를 붙여요', () => {
+    expect(won(12250)).toBe('12,250원');
+    expect(won(0)).toBe('0원');
+    expect(won(1234567)).toBe('1,234,567원');
+  });
+  it('man은 만 원 단위를 읽기 쉽게 바꿔요', () => {
+    expect(man(0)).toBe('보장 없음');
+    expect(man(50)).toBe('50만 원');
+    expect(man(1500)).toBe('1,500만 원');
+    expect(man(5000)).toBe('5천만 원');
+    expect(man(10000)).toBe('1억 원');
+  });
+});
+
+describe('premium', () => {
+  it('유럽 7일 22세: base × 1.25, 10원 단위 반올림', () => {
+    expect(premium(byId('A'), sample, data.config)).toBe(8630); // 8625 → 8630
+    expect(premium(byId('B'), sample, data.config)).toBe(12250);
+    expect(premium(byId('F'), sample, data.config)).toBe(13130); // 13125 → 13130
+  });
+  it('기간·나이 계수를 반영해요', () => {
+    const u = { region: 'asia' as const, days: 14, age: 30 };
+    // 6900 × 1 × (0.45 + 0.55×2) × 1.1 = 11764.5 → 11760
+    expect(premium(byId('A'), u, data.config)).toBe(11760);
+  });
+});
+
+describe('fitIssues', () => {
+  it('샘플 조건이면 모든 상품이 조건에 맞아요', () => {
+    for (const p of data.products) expect(fitIssues(p, sample, data)).toEqual([]);
+  });
+  it('교환학생 120일: 기간·의료 후송 미달을 이유로 알려줘요', () => {
+    const u: UserInput = { ...sample, situation: 'exchange', days: 120, activities: [] };
+    expect(fitIssues(byId('A'), u, data)).toEqual([
+      '최대 90일까지만 가입돼요',
+      '의료 후송 보장이 부족해요 (교환학생 예시 기준 1천만 원)',
+    ]);
+    expect(fitIssues(byId('F'), u, data)).toEqual([]);
+    expect(fitIssues(byId('E'), u, data)).toEqual([]);
+  });
+  it('고른 레저를 보장하지 않으면 알려줘요', () => {
+    const u: UserInput = { ...sample, activities: ['scuba'] };
+    expect(fitIssues(byId('A'), u, data)).toEqual(['스쿠버다이빙 사고는 보장 안 돼요']);
+    expect(fitIssues(byId('B'), u, data)).toEqual([]);
+  });
+});
+
+describe('buildDisputes', () => {
+  it('A: 보장이 얇은 만큼 한도·미보장 분쟁이 많고, 이 상품에만 있는 사례가 맨 위예요 (9건)', () => {
+    expect(ids('A', { ...sample, activities: [], silson: 'no' })).toEqual([
+      'medlimit',
+      'norepat',
+      'nodelay',
+      'leisure',
+      'start',
+      'lost',
+      'limit',
+      'preexisting',
+      'claim',
+    ]);
+  });
+  it('E: 세 레저를 모두 보장하고 국내 특약이 없으면 해당 사례를 안 만들어요 (6건)', () => {
+    expect(ids('E', { ...sample, activities: [], silson: 'no' })).toEqual([
+      'nodelay',
+      'start',
+      'lost',
+      'limit',
+      'preexisting',
+      'claim',
+    ]);
+  });
+  it('항공 지연: 보장이 있으면 4시간 기준, 없으면 미보장 사례', () => {
+    expect(ids('B')).toContain('delay');
+    expect(ids('B')).not.toContain('nodelay');
+    expect(ids('C')).toContain('nodelay');
+    expect(ids('C')).not.toContain('delay');
+  });
+  it('의료 후송: 없으면 미보장, 1천만 원 미만이면 한도 초과 사례', () => {
+    expect(ids('A')).toContain('norepat');
+    expect(ids('C')).toContain('repatlimit');
+    expect(ids('B')).not.toContain('norepat');
+    expect(ids('B')).not.toContain('repatlimit');
+  });
+  it('내 조건에서 생기기 쉬운 사례는 주황 강조하고 맨 위로 올려요', () => {
+    const cases = buildDisputes(byId('F'), sample, data);
+    expect(cases.filter((c) => c.hot).map((c) => c.id)).toEqual(['duplicate', 'leisure']);
+    expect(cases.slice(0, 2).map((c) => c.id)).toEqual(['duplicate', 'leisure']);
+    expect(cases[2].id).toBe('delay'); // 그다음은 일부 상품에만 있는 사례
+    expect(cases[3].id).toBe('start');
+  });
+  it('미주면 의료비 한도, 교환학생이면 의료 후송 사례가 강조돼요', () => {
+    const us = buildDisputes(byId('A'), { ...sample, region: 'americas', activities: [] }, data);
+    expect(us.find((c) => c.id === 'medlimit')!.hot).toBe(true);
+    const ex = buildDisputes(byId('C'), { ...sample, situation: 'exchange', activities: [] }, data);
+    expect(ex.find((c) => c.id === 'repatlimit')!.hot).toBe(true);
+  });
+  it('문장에 이 상품의 한도·자기부담금을 채워요', () => {
+    const limit = (id: string) => buildDisputes(byId(id), sample, data).find((c) => c.id === 'limit')!;
+    expect(limit('B').insurer).toBe('물건 1개당 한도가 20만 원이라 그만큼만 인정했어요. 여기서 자기부담금 10,000원도 뺐어요.');
+    expect(limit('B').here).toContain('모두 합쳐 50만 원');
+    expect(limit('F').insurer).toBe('물건 1개당 한도가 20만 원이라 그만큼만 인정했어요.');
+    expect(limit('F').here).toContain('이 상품은 자기부담금이 없어요.');
+    const leisure = buildDisputes(byId('A'), sample, data).find((c) => c.id === 'leisure')!;
+    expect(leisure.here).toBe(
+      '이 상품은 스키·스노보드 중 다친 경우를 보장해요. 스쿠버다이빙, 스카이다이빙·패러글라이딩은(는) 보장하지 않아요.',
+    );
+  });
+  it('모든 사례에 근거 조항과 결과 라벨이 연결돼 있어요', () => {
+    for (const p of data.products) {
+      for (const c of buildDisputes(p, sample, data)) {
+        expect(data.clauses[c.clauseId]).toBeDefined();
+        expect(c.outcomeLabel).not.toBe('');
+        expect(c.check).not.toBe('');
+      }
+    }
+  });
+});
+
+describe('실제 분쟁 사례', () => {
+  const real: RealCase = {
+    status: 'found',
+    verified: true,
+    confidence: 'high',
+    headline: '테스트용 실제 사례 제목이에요',
+    story: '테스트용 경위예요.',
+    customer: '테스트용 고객 주장이에요.',
+    insurer: '테스트용 보험사 판단이에요.',
+    outcome: 'partial',
+    source: { publisher: '테스트 기관', title: '테스트 문서', caseNo: '', date: '2026-07', url: 'https://example.com/case' },
+  };
+  const lost = (c: RealCase) =>
+    buildDisputes(byId('B'), sample, { ...data, realCases: { lost: c } }).find((x) => x.id === 'lost')!;
+
+  it('검증된 실제 사례는 샘플 문구를 대신하고 출처가 붙어요', () => {
+    const c = lost(real);
+    expect(c.title).toBe('테스트용 실제 사례 제목이에요');
+    expect(c.story).toBe('테스트용 경위예요.');
+    expect(c.insurer).toBe('테스트용 보험사 판단이에요.');
+    expect(c.outcome).toBe('partial');
+    expect(c.outcomeLabel).toBe('일부만 받았어요');
+    expect(c.source?.url).toBe('https://example.com/case');
+    // "이 상품이라면"과 근거 조항은 그대로
+    expect(c.here).toBe('이 상품도 휴대품은 도난·파손만 보상하고 분실은 빠져요.');
+    expect(c.clauseId).toBe('c_baggage');
+  });
+  it('검증 안 됨·신뢰도 낮음·못 찾음·내용 빠짐이면 샘플을 그대로 써요', () => {
+    for (const bad of [
+      { ...real, verified: false },
+      { ...real, confidence: 'low' as const },
+      { status: 'not_found' as const },
+      { ...real, story: '' },
+      { ...real, source: { ...real.source!, url: '' } },
+    ]) {
+      expect(usableRealCase(bad)).toBeNull();
+      const c = lost(bad);
+      expect(c.title).toBe('잃어버린 휴대폰은 보상이 안 됐어요');
+      expect(c.source).toBeUndefined();
+    }
+  });
+  it('data/real-cases.json 에 들어 있는 사례는 유형 id가 맞고 출처 URL이 http(s)예요', () => {
+    const ruleIds = new Set(data.disputes.map((d) => d.id));
+    for (const [id, c] of Object.entries(data.realCases)) {
+      expect(ruleIds.has(id)).toBe(true);
+      if (usableRealCase(c)) expect(c.source!.url).toMatch(/^https?:\/\//);
+    }
+  });
+});
+
+describe('buildWarnings', () => {
+  it('국내 특약 + 실손 있음 → 중복 경고', () => {
+    expect(buildWarnings(byId('B'), sample, data)).toEqual(['국내 의료비 특약이 내 실손보험과 겹쳐요']);
+  });
+  it('실손 모름 → 확인 안내, 미주 + 의료비 낮음 → 한도 경고', () => {
+    expect(buildWarnings(byId('B'), { ...sample, silson: 'unknown' }, data)).toEqual([
+      '국내 의료비 특약이 있어요. 실손 가입 여부부터 확인해보세요',
+    ]);
+    expect(buildWarnings(byId('A'), { ...sample, region: 'americas' }, data)).toEqual([
+      '미주는 병원비가 비싸요. 의료비 한도가 낮은 편이에요',
+    ]);
+  });
+});
+
+describe('listProducts', () => {
+  it('순위를 매기지 않고 data 순서 그대로, 조건에 안 맞아도 빼지 않아요', () => {
+    const u: UserInput = { ...sample, situation: 'exchange', days: 120, activities: [] };
+    const list = listProducts(u, data);
+    expect(list.map((e) => e.product.id)).toEqual(data.products.map((p) => p.id));
+    expect(list.find((e) => e.product.id === 'A')!.issues).toHaveLength(2);
+  });
+  it('상품마다 사례 수와 내 조건 주의 수를 알려줘요', () => {
+    const f = listProducts(sample, data).find((e) => e.product.id === 'F')!;
+    expect(f.product.price).toBe(13130);
+    expect(f.cases).toHaveLength(8);
+    expect(f.hotCount).toBe(2);
+    expect(f.warnings).toEqual(['국내 의료비 특약이 내 실손보험과 겹쳐요']);
+  });
+});
+
+describe('decisionSummary', () => {
+  const cases = buildDisputes(byId('E'), { ...sample, activities: [] }, data);
+  it('모든 사례를 확인해야 결정할 수 있어요', () => {
+    const none = decisionSummary(cases, []);
+    expect(none).toMatchObject({ total: 6, done: 0, ready: false });
+    const some = decisionSummary(cases, ['start', 'lost']);
+    expect(some.done).toBe(2);
+    expect(some.pending.map((c) => c.id)).toEqual(['nodelay', 'limit', 'preexisting', 'claim']);
+    expect(decisionSummary(cases, cases.map((c) => c.id)).ready).toBe(true);
+  });
+  it('이 상품에 없는 사례 id는 세지 않아요', () => {
+    expect(decisionSummary(cases, ['duplicate']).done).toBe(0);
+  });
+});
+
+describe('productSummary', () => {
+  it('한눈에 보기 10개 항목', () => {
+    const s = productSummary(priced('F'), data);
+    expect(s).toHaveLength(10);
+    expect(s[0]).toEqual({ label: '참고 보험료', value: '13,130원' });
+    expect(s.find((x) => x.label === '자기부담금')!.value).toBe('없음');
+  });
+});
+
+describe('rules 엔진', () => {
+  const ctx = { baggage: 50, covers: ['ski'], notCovers: [] as string[] };
+  it('조건 연산자', () => {
+    expect(evalCondition({ product: 'baggage', op: 'gt', value: 0 }, ctx, sample)).toBe(true);
+    expect(evalCondition({ product: 'notCovers', op: 'empty' }, ctx, sample)).toBe(true);
+    expect(
+      evalCondition(
+        { all: [{ user: 'silson', op: 'eq', value: 'yes' }, { user: 'region', op: 'ne', value: 'europe' }] },
+        ctx,
+        sample,
+      ),
+    ).toBe(false);
+    expect(() => evalCondition({ product: 'x', op: 'bogus' as never }, ctx, sample)).toThrow();
+  });
+  it('템플릿: 없는 필드나 포맷이면 에러', () => {
+    expect(renderTemplate('{baggage|man}', ctx, data)).toBe('50만 원');
+    expect(() => renderTemplate('{nope}', ctx, data)).toThrow();
+    expect(() => renderTemplate('{baggage|bad}', ctx, data)).toThrow();
+  });
+});
+
+describe('데이터 무결성', () => {
+  it('상품 tier·레저 키가 분류표에 있어요', () => {
+    const tiers = new Set(data.tiers.map((t) => t.key));
+    const acts = new Set(data.activities.map((a) => a.key));
+    for (const p of data.products) {
+      expect(tiers.has(p.tier)).toBe(true);
+      for (const c of p.covers) expect(acts.has(c)).toBe(true);
+    }
+  });
+  it('상품 id가 겹치지 않아요', () => {
+    const ids = data.products.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('분쟁 사례 데이터', () => {
+  it('사례 id가 겹치지 않고, 근거 조항·결과가 분류표에 있어요', () => {
+    const seen = new Set<string>();
+    const outcomes = new Set(data.outcomes.map((o) => o.key));
+    for (const d of data.disputes) {
+      expect(seen.has(d.id)).toBe(false);
+      seen.add(d.id);
+      expect(data.clauses[d.clause]).toBeDefined();
+      expect(outcomes.has(d.outcome)).toBe(true);
+    }
+  });
+  it('모든 상품에 사례가 5건 이상 있어요', () => {
+    for (const p of data.products) expect(buildDisputes(p, sample, data).length).toBeGreaterThanOrEqual(5);
+  });
+});

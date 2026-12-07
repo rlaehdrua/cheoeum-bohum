@@ -1,0 +1,290 @@
+// ③ 분쟁 사례집: 이 상품에서 자주 생기는 분쟁 / 한눈에 보기 / 약관 원문
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { Linking, Pressable, StyleSheet, View } from 'react-native';
+
+import { productSummary, won, type DisputeCase } from '@/core';
+import { useTrip } from '@/state/trip';
+import { Badge, Card, CASE_NOTE, DISCLAIMER, Disclaimer, PrimaryButton, Screen, T, WarnLine } from '@/ui/components';
+import { Icon } from '@/ui/icons';
+import { sticky, useWide } from '@/ui/layout';
+import { color, radius } from '@/ui/theme';
+
+type Tab = 'cases' | 'summary' | 'clauses';
+
+function Row({ label, text }: { label: string; text: string }) {
+  return (
+    <View style={{ gap: 2 }}>
+      <T w="semibold" size={12} c={color.textMuted}>
+        {label}
+      </T>
+      <T size={14} c={color.textSub} lh={1.6}>
+        {text}
+      </T>
+    </View>
+  );
+}
+
+function CaseCard({ c, index, onClause }: { c: DisputeCase; index: number; onClause: () => void }) {
+  const source = c.source;
+  return (
+    <Card style={c.hot ? { borderColor: color.warnLine } : undefined}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
+        <View style={[s.num, { backgroundColor: c.hot ? color.warnStrong : color.primary }]}>
+          <T w="bold" size={13} c="#FFFFFF">
+            {index + 1}
+          </T>
+        </View>
+        <Badge label={c.source ? '실제 분쟁 사례' : '샘플 사례'} tone={c.source ? 'primary' : 'neutral'} />
+        <Badge label={c.category} tone="neutral" />
+        <Badge label={c.outcomeLabel} tone={c.outcome === 'paid' ? 'primary' : 'warn'} />
+        {c.hot ? <Badge label="내 조건에서 주의" tone="warn" /> : null}
+      </View>
+      <T w="bold" size={16} lh={1.4} accessibilityRole="header">
+        {c.title}
+      </T>
+      <Row label="무슨 일이 있었나요" text={c.story} />
+      <Row label="고객 주장" text={c.customer} />
+      <Row label="보험사 판단" text={c.insurer} />
+      <View style={s.here}>
+        <T w="bold" size={13} c={color.primaryDeep}>
+          이 상품이라면
+        </T>
+        <T size={14} c={color.text} lh={1.6}>
+          {c.here}
+        </T>
+      </View>
+      {source ? (
+        <T size={12} c={color.textMuted} lh={1.5}>
+          출처: {[source.publisher, source.title, source.caseNo, source.date].filter(Boolean).join(' · ')}
+        </T>
+      ) : null}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 20 }}>
+        <Pressable accessibilityRole="button" onPress={onClause} style={s.link}>
+          <Icon name="doc" size={16} color={color.primaryDeep} />
+          <T w="semibold" size={13} c={color.primaryDeep}>
+            근거 조항 보기
+          </T>
+        </Pressable>
+        {source ? (
+          <Pressable accessibilityRole="link" onPress={() => Linking.openURL(source.url)} style={s.link}>
+            <Icon name="chevronRight" size={16} color={color.primaryDeep} />
+            <T w="semibold" size={13} c={color.primaryDeep}>
+              원문 보기
+            </T>
+          </Pressable>
+        ) : null}
+      </View>
+    </Card>
+  );
+}
+
+export default function ProductDetail() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { data, entry } = useTrip();
+  const [tab, setTab] = useState<Tab>('cases');
+  const [highlight, setHighlight] = useState<string | null>(null);
+  const wide = useWide();
+
+  const e = entry(String(id));
+  if (!e) {
+    return (
+      <Screen>
+        <T>상품을 찾을 수 없어요.</T>
+      </Screen>
+    );
+  }
+  const q = e.product;
+  const cases = e.cases;
+  const tierLabel = data.tiers.find((t) => t.key === q.tier)?.label;
+
+  // 사례 순서대로 근거 조항, 강조된 조항을 맨 위로
+  const clauseIds = [...new Set(cases.map((c) => c.clauseId))];
+  if (highlight) clauseIds.sort((a, b) => Number(b === highlight) - Number(a === highlight));
+
+  const tabs: { key: Tab; label: string }[] = [
+    { key: 'cases', label: `분쟁 사례 ${cases.length}` },
+    { key: 'summary', label: '한눈에 보기' },
+    { key: 'clauses', label: '약관 원문' },
+  ];
+
+  const decideButton = <PrimaryButton label="가입 여부 정하기" onPress={() => router.push(`/decide/${q.id}`)} />;
+
+  const head = (
+    <View style={{ gap: 6, flex: wide ? 1 : undefined }}>
+      <T size={13} c={color.textMuted}>
+        {q.co} · {tierLabel}
+      </T>
+      <T w="bold" size={wide ? 28 : 22} accessibilityRole="header">
+        {q.name}
+      </T>
+      <T size={14} c={color.textSub} lh={1.5}>
+        {q.oneLine}
+      </T>
+      <T size={13} c={color.textMuted}>
+        참고 보험료 {won(q.price)}
+      </T>
+    </View>
+  );
+
+  const fit =
+    e.issues.length || e.warnings.length ? (
+      <View style={{ gap: 6 }}>
+        <T w="bold" size={14}>
+          내 조건과 맞춰보면
+        </T>
+        {e.issues.map((w) => (
+          <WarnLine key={w} text={w} />
+        ))}
+        {e.warnings.map((w) => (
+          <WarnLine key={w} text={w} />
+        ))}
+      </View>
+    ) : null;
+
+  const casesBlock = (
+    <View style={{ gap: 10 }}>
+      <T size={13} c={color.textMuted} lh={1.5}>
+        이 상품에 가입한 사람이 겪기 쉬운 분쟁이에요. 주황색은 내 조건에서 특히 생기기 쉬운 사례예요. {CASE_NOTE}
+      </T>
+      {cases.map((c, i) => (
+        <CaseCard
+          key={c.id}
+          c={c}
+          index={i}
+          onClause={() => {
+            setHighlight(c.clauseId);
+            setTab('clauses');
+          }}
+        />
+      ))}
+    </View>
+  );
+
+  const summaryBlock = (
+    <View style={s.grid}>
+      {productSummary(q, data).map((kv) => (
+        <View key={kv.label} style={[s.cell, wide && { width: '23.5%' }]}>
+          <T size={12} c={color.textMuted}>
+            {kv.label}
+          </T>
+          <T w="semibold" size={14} lh={1.4}>
+            {kv.value}
+          </T>
+        </View>
+      ))}
+    </View>
+  );
+
+  const clausesBlock = (
+    <View style={{ gap: 10 }}>
+      <T size={13} c={color.textMuted} lh={1.5}>
+        샘플 약관이에요. 실제 상품 약관 문구와 다를 수 있어요. 노란색은 방금 본 사례의 근거 조항이에요.
+      </T>
+      {clauseIds.map((cid) => {
+        const c = data.clauses[cid];
+        const hl = highlight === cid;
+        return (
+          <Card key={cid} style={hl ? { backgroundColor: color.clauseBg, borderColor: color.clauseLine } : undefined}>
+            <T w="bold" size={14}>
+              {c.title}
+            </T>
+            <T size={14} c={color.textSub} lh={1.7}>
+              {c.text}
+            </T>
+          </Card>
+        );
+      })}
+    </View>
+  );
+
+  const stepOpt = <Stack.Screen options={{ headerRight: () => <T size={13} c={color.textMuted}>3 / 4</T> }} />;
+
+  // 웹 넓은 화면: 탭 없이 한 화면에. 분쟁 사례와 약관 원문을 나란히 두고, 근거 조항은 오른쪽 맨 위에 강조돼요.
+  if (wide) {
+    return (
+      <Screen maxWidth={1120}>
+        {stepOpt}
+        <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 24 }}>
+          {head}
+          <View style={{ minWidth: 220 }}>{decideButton}</View>
+        </View>
+        {fit}
+        <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 28 }}>
+          <View style={{ flex: 1.15, gap: 12 }}>
+            <T w="bold" size={17} accessibilityRole="header">
+              {tabs[0].label}
+            </T>
+            {casesBlock}
+          </View>
+          <View style={[{ flex: 1, gap: 12 }, sticky(24)]}>
+            <T w="bold" size={17} accessibilityRole="header">
+              {tabs[2].label}
+            </T>
+            {clausesBlock}
+          </View>
+        </View>
+        <View style={{ gap: 12 }}>
+          <T w="bold" size={17} accessibilityRole="header">
+            {tabs[1].label}
+          </T>
+          {summaryBlock}
+        </View>
+        <View style={{ alignSelf: 'flex-end', minWidth: 280 }}>{decideButton}</View>
+        <Disclaimer text={DISCLAIMER} />
+      </Screen>
+    );
+  }
+
+  return (
+    <Screen footer={decideButton}>
+      {stepOpt}
+      {head}
+      {fit}
+
+      <View style={s.tabs} accessibilityRole="tablist">
+        {tabs.map((t) => {
+          const on = tab === t.key;
+          return (
+            <Pressable
+              key={t.key}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: on }}
+              onPress={() => setTab(t.key)}
+              style={[s.tab, on && s.tabOn]}
+            >
+              <T w={on ? 'bold' : 'medium'} size={13} c={on ? color.text : color.textSub}>
+                {t.label}
+              </T>
+            </Pressable>
+          );
+        })}
+      </View>
+
+      {tab === 'cases' ? casesBlock : null}
+      {tab === 'summary' ? summaryBlock : null}
+      {tab === 'clauses' ? clausesBlock : null}
+      <Disclaimer text={DISCLAIMER} />
+    </Screen>
+  );
+}
+
+const s = StyleSheet.create({
+  tabs: { flexDirection: 'row', padding: 4, borderRadius: radius.sm, backgroundColor: color.neutralSoft, gap: 4 },
+  tab: { flex: 1, minHeight: 44, borderRadius: 10, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
+  tabOn: { backgroundColor: color.surface },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  cell: {
+    width: '48.5%',
+    flexGrow: 1,
+    padding: 12,
+    borderRadius: radius.sm,
+    backgroundColor: color.surface,
+    borderWidth: 1,
+    borderColor: color.border,
+    gap: 4,
+  },
+  num: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  here: { padding: 12, borderRadius: radius.sm, backgroundColor: color.primaryTint, gap: 4 },
+  link: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, alignSelf: 'flex-start' },
+});

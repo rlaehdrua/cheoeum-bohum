@@ -1,18 +1,62 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import {
+  IBMPlexSansKR_400Regular,
+  IBMPlexSansKR_500Medium,
+  IBMPlexSansKR_600SemiBold,
+  IBMPlexSansKR_700Bold,
+  useFonts,
+} from '@expo-google-fonts/ibm-plex-sans-kr';
+import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+import { View } from 'react-native';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { TripProvider } from '@/state/trip';
+import { useWide } from '@/ui/layout';
+import { color, font } from '@/ui/theme';
+import { TopBar } from '@/ui/top-bar';
 
 SplashScreen.preventAutoHideAsync();
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
+  const [loaded, error] = useFonts({
+    IBMPlexSansKR_400Regular,
+    IBMPlexSansKR_500Medium,
+    IBMPlexSansKR_600SemiBold,
+    IBMPlexSansKR_700Bold,
+  });
+  // 웹 넓은 화면에서는 스택 헤더 대신 상단 바를 써요.
+  const wide = useWide();
+
+  useEffect(() => {
+    if (loaded || error) SplashScreen.hideAsync();
+  }, [loaded, error]);
+
+  if (!loaded && !error) return null;
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <TripProvider>
+      <StatusBar style="dark" />
+      <View style={{ flex: 1, backgroundColor: color.bg }}>
+        {wide ? <TopBar /> : null}
+        <Stack
+          screenOptions={{
+            headerShown: !wide,
+          headerTintColor: color.text,
+          headerTitleStyle: { fontFamily: font.bold, fontSize: 17 },
+          headerStyle: { backgroundColor: color.surface },
+          headerShadowVisible: true,
+          headerBackButtonDisplayMode: 'minimal',
+          contentStyle: { backgroundColor: color.bg },
+        }}
+      >
+        <Stack.Screen name="index" options={{ headerShown: false, title: '처음보험' }} />
+        <Stack.Screen name="info" options={{ title: '여행 정보' }} />
+        <Stack.Screen name="products" options={{ title: '상품 고르기' }} />
+        <Stack.Screen name="product/[id]" options={{ title: '분쟁 사례' }} />
+        <Stack.Screen name="decide/[id]" options={{ title: '가입 결정' }} />
+        </Stack>
+      </View>
+    </TripProvider>
   );
 }

@@ -1,0 +1,61 @@
+{
+  "activities": [
+    {
+      "key": "ski",
+      "label": "스키·스노보드"
+    },
+    {
+      "key": "scuba",
+      "label": "스쿠버다이빙"
+    },
+    {
+      "key": "sky",
+      "label": "스카이다이빙·패러글라이딩"
+    }
+  ],
+  "regions": [
+    {
+      "key": "asia",
+      "label": "아시아"
+    },
+    {
+      "key": "europe",
+      "label": "유럽"
+    },
+    {
+      "key": "americas",
+      "label": "미주·대양주"
+    }
+  ],
+  "tiers": [
+    {
+      "key": "basic",
+      "label": "기본형",
+      "desc": "필수 의료비 중심, 가장 저렴"
+    },
+    {
+      "key": "standard",
+      "label": "표준형",
+      "desc": "의료비·휴대품·배상책임 고르게"
+    },
+    {
+      "key": "premium",
+      "label": "고급형",
+      "desc": "한도 넉넉, 장기 체류 가능"
+    }
+  ],
+  "outcomes": [
+    {
+      "key": "denied",
+      "label": "보험금을 못 받았어요"
+    },
+    {
+      "key": "partial",
+      "label": "일부만 받았어요"
+    },
+    {
+      "key": "paid",
+      "label": "보험금을 받았어요"
+    }
+  ]
+}

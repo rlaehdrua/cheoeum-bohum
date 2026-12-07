@@ -1,0 +1,97 @@
+// 웹 넓은 화면용 상단 바: 로고 + 단계 표시. 네이티브 스택 헤더를 대신해요.
+import { router, usePathname } from 'expo-router';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { T } from './components';
+import { Icon } from './icons';
+import { color } from './theme';
+
+const steps = [
+  { path: '/info', label: '여행 정보' },
+  { path: '/products', label: '상품 고르기' },
+  { path: '/product', label: '분쟁 사례' },
+  { path: '/decide', label: '가입 결정' },
+];
+
+export function TopBar() {
+  const pathname = usePathname();
+  // '/product/A' → '/product', '/decide/A' → '/decide'
+  const current = '/' + (pathname.split('/')[1] ?? '');
+  const idx = steps.findIndex((x) => x.path === current);
+
+  return (
+    <View style={s.bar} role="banner">
+      <View style={s.inner}>
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel="처음보험 홈"
+          onPress={() => router.navigate('/')}
+          style={s.logo}
+        >
+          <Icon name="shield" color={color.primary} />
+          <T w="bold" size={17} c={color.primary}>
+            처음보험
+          </T>
+        </Pressable>
+
+        {idx >= 0 ? (
+          <View style={s.steps} role="navigation" accessibilityLabel="진행 단계">
+            {steps.map((st, i) => {
+              const on = i === idx;
+              const done = i < idx;
+              return (
+                <View key={st.path} style={s.step}>
+                  {i > 0 ? <Icon name="chevronRight" size={16} color={color.borderStrong} /> : null}
+                  <View
+                    style={[
+                      s.num,
+                      on || done
+                        ? { backgroundColor: on ? color.primary : color.primarySoft, borderColor: on ? color.primary : color.primaryLine }
+                        : { backgroundColor: color.surface, borderColor: color.borderStrong },
+                    ]}
+                  >
+                    <T w="bold" size={12} c={on ? '#FFFFFF' : done ? color.primaryDeep : color.textMuted}>
+                      {i + 1}
+                    </T>
+                  </View>
+                  <T w={on ? 'bold' : 'medium'} size={14} c={on ? color.text : color.textMuted}>
+                    {st.label}
+                  </T>
+                </View>
+              );
+            })}
+          </View>
+        ) : null}
+      </View>
+    </View>
+  );
+}
+
+const s = StyleSheet.create({
+  bar: {
+    backgroundColor: color.surface,
+    borderBottomWidth: 1,
+    borderBottomColor: color.border,
+    paddingHorizontal: 32,
+    alignItems: 'center',
+  },
+  inner: {
+    width: '100%',
+    maxWidth: 1120,
+    height: 64,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  logo: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 },
+  steps: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  step: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  num: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});

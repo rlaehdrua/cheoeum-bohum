@@ -1,56 +1,132 @@
-# Welcome to your Expo app 👋
+# 처음보험
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+대학생·2030을 위한 **해외여행자보험 분쟁 사례집**이에요.
+DScover 학회 프로젝트이자 보험사 지원용 포트폴리오예요. 실제로 출시하지는 않아요.
 
-## Get started
+> 가입 단계에서 분쟁 사례를 먼저 보여줘서, 나중에 생길 보험 분쟁을 줄인다.
 
-1. Install dependencies
+원하는 상품을 고르면 **그 상품에서 자주 생기는 분쟁 사례**를 쉬운 말로 풀어주고, 사례를 모두 확인한 뒤에 가입 여부를 정하게 해요.
+기존 비교 서비스와 다른 점은 **가격 비교나 추천 순위가 아니라 분쟁 사례를 가입 전에 보여준다**는 거예요.
 
-   ```bash
-   npm install
-   ```
+- 고객: 무엇이 보상되지 않는지 미리 알고 가입해서, 청구할 때 당황하거나 다투는 일이 줄어요.
+- 보험사: 설명의무를 UX로 이행해서 불완전판매와 분쟁·민원 처리 부담이 줄어요.
 
-2. Start the app
+모든 사례는 약관 근거 조항과 연결돼 있어요. 상품·약관·보험료는 모두 가상의 샘플이에요.
+분쟁 사례는 `npm run fetch:cases`로 가져온 실제 사례(출처 표시)가 있으면 그것을, 없으면 자주 생기는 분쟁 유형을 바탕으로 만든 샘플을 보여줘요.
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## 실행
 
 ```bash
-npm run reset-project
+npm install
+npm run web        # 브라우저
+npm start          # Expo Go (QR 스캔)
+npm test           # 코어 단위 테스트 (vitest)
+npm run typecheck
+npm run lint
+npm run export:web # dist/ 정적 웹 빌드 (포트폴리오 링크용)
+npm run fetch:cases # 실제 분쟁 사례 가져오기 (Claude API 키 필요, 아래 참고)
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+> 이 폴더는 iCloud Drive 안에 있어요. `node_modules`는 iCloud 동기화에서 빠지도록
+> `xattr -w 'com.apple.fileprovider.ignore#P' 1 node_modules` 를 걸어뒀어요. 폴더를 지우고 다시 설치하면 이 명령을 다시 실행해 주세요.
 
-### Other setup steps
+## 구조
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```
+data/                 상품·약관·규칙 JSON (실제 공시 약관·분쟁조정 사례로 바꿀 때 여기만 교체)
+  products.json       샘플 상품 6개 (단위는 _meta.units)
+  clauses.json        근거 조항 원문 (id 유지)
+  rules.json          분쟁 사례·내 조건 경고 규칙 (조건 + 문장 템플릿)
+  real-cases.json     실제 분쟁 사례 (npm run fetch:cases 가 채워요)
+  taxonomy.json       레저·지역·보장 수준·분쟁 결과 라벨
+  config.json         보험료 계수 등 상수
+src/core/             UI와 분리된 순수 함수 모듈 (React import 없음)
+  disputes.ts         상품별 분쟁 사례, 내 조건 경고, 가입 결정 체크리스트
+  products.ts         참고 보험료, 내 조건과 안 맞는 점, 상품 목록, 한눈에 보기
+  rules.ts            rules.json 조건·템플릿 해석기
+  __tests__/          단위 테스트
+scripts/fetch-cases.mjs  Claude API로 실제 분쟁 사례를 찾아 real-cases.json 에 저장
+src/state/trip.tsx    화면 간 입력 상태 + 사례 확인 체크
+src/ui/               디자인 토큰, 공통 컴포넌트, 선형 SVG 아이콘, 웹 레이아웃
+src/app/              Expo Router 화면
+                      ① index 상황 선택 ② info 여행 정보 ③ products 상품 고르기
+                      ④ product/[id] 분쟁 사례 ⑤ decide/[id] 가입 결정
+```
 
-## Learn more
+## 화면 흐름
 
-To learn more about developing your project with Expo, look at the following resources:
+1. **여행 정보**: 나이·여행지·기간·레저·실손 여부. 사례를 고르는 데가 아니라, 내 조건에서 특히 생기기 쉬운 사례를 강조하는 데 써요.
+2. **상품 고르기**: 순위 없이 모든 상품을 보여줘요. 상품마다 분쟁 사례 수와 대표 사례 3건, 내 조건과 안 맞는 점을 알려줘요.
+3. **분쟁 사례**: 사례마다 무슨 일이 있었는지 → 고객 주장 → 보험사 판단 → 결과 → "이 상품이라면" → 근거 조항.
+4. **가입 결정**: 사례마다 "확인했어요"를 눌러야 가입 여부를 정할 수 있어요. 앱이 가입을 대신하지는 않아요.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 실제 분쟁 사례 가져오기
 
-## Join the community
+샘플 사례를 금융감독원 분쟁조정사례 같은 실제 사례로 바꾸는 스크립트예요. Claude API의 웹 검색·웹 페치 도구로 사례를 찾고,
+앱에 넣을 형식으로 요약해서 `data/real-cases.json`에 저장해요.
 
-Join our community of developers creating universal apps.
+```bash
+cp .env.example .env.local   # 이미 있으면 건너뛰어요
+# .env.local 을 열어 ANTHROPIC_API_KEY= 뒤에 키를 붙여 넣어요
+npm run fetch:cases                    # 아직 못 찾은 유형만
+npm run fetch:cases -- --only lost,delay
+npm run fetch:cases -- --force         # 전부 다시
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **API 키**: `.env.local`에만 둬요. git에 올라가지 않고, 스크립트에서만 읽어요. 앱은 결과 JSON만 읽기 때문에 키가 앱·웹 번들에 들어가지 않아요.
+  `EXPO_PUBLIC_`으로 시작하는 이름을 붙이면 번들에 노출되니 붙이지 마세요.
+- **동작**: 분쟁 유형(`rules.json`의 `disputes`)마다 ① 웹에서 조사 → ② JSON으로 정리 → ③ 출처 URL 확인. 유형 하나가 끝날 때마다 저장해서 중간에 멈춰도 이어서 할 수 있어요.
+- **앱 반영 조건**: `status: found`, `verified: true`(출처 URL이 검색·페치 결과에 있었거나 직접 열림), `confidence`가 `low`가 아님. 조건을 못 채운 유형은 샘플 사례가 그대로 나오고 "샘플 사례"라고 표시돼요.
+- **바뀌는 것**: 사례 제목·경위·고객 주장·보험사 판단·결과와 출처. "이 상품이라면" 문장과 근거 조항은 그대로예요.
+- **검수**: AI가 요약한 것이라 틀릴 수 있어요. 발표나 제출 전에 `real-cases.json`의 출처 링크를 열어 내용을 확인하고, 틀린 항목은 손으로 고치거나 `verified`를 `false`로 바꿔 주세요.
+- 모델은 `claude-opus-5-5`를 쓰고, 안전 분류기가 요청을 거절하면 대체 모델로 다시 돌리는 서버 측 fallback을 켜 뒀어요. 웹 검색이 들어가는 호출이라 실행할 때마다 API 비용이 들어요.
+
+## 웹 레이아웃
+
+웹에서 창 너비가 900px 이상이면 모바일 화면 대신 웹용 레이아웃을 써요 (`src/ui/layout.ts`의 `useWide`).
+네이티브 앱과 좁은 웹 화면은 기존 모바일 레이아웃 그대로예요.
+
+- 스택 헤더 대신 상단 바(로고 + 진행 단계)를 보여줘요 (`src/ui/top-bar.tsx`).
+- 본문은 가운데 정렬하고, 하단 고정 버튼은 본문 끝 오른쪽으로 옮겨요 (`Screen`).
+- ① 소개·선택지 2단 ② 입력 카드 2단 ③ 왼쪽 내 조건 고정 + 상품 2열
+  ④ 탭 없이 분쟁 사례·약관 원문 나란히 ⑤ 왼쪽 체크리스트 + 오른쪽 진행 상황·결정 버튼 고정
+
+## 분쟁 사례 규칙 (`data/rules.json`)
+
+| 사례 id | 유형 | 제목 | 표시 조건 | 주황 강조 | 결과 | 근거 |
+|---|---|---|---|---|---|---|
+| start | 가입 시점 | 출국한 뒤에 가입해서 보상을 못 받았어요 | 항상 | — | 못 받음 | c_start |
+| lost | 휴대품 | 잃어버린 휴대폰은 보상이 안 됐어요 | 휴대품 보장 > 0 | — | 못 받음 | c_baggage |
+| limit | 휴대품 | 150만 원짜리 노트북인데 20만 원만 인정됐어요 | 휴대품 보장 > 0 | — | 일부 | c_baggage |
+| preexisting | 해외 의료비 | 원래 앓던 병이 심해졌는데 보상이 거절됐어요 | 항상 | — | 못 받음 | c_pre |
+| medlimit | 해외 의료비 | 병원비가 한도를 넘어서 나머지는 직접 냈어요 | 의료비 한도 < 3천만 원 | 미주·대양주 | 일부 | c_medical |
+| leisure | 레저 | 레저 중에 다쳤는데 보장 대상이 아니었어요 | 보장 안 하는 레저가 있음 | 레저를 하나라도 고름 | 못 받음 | c_leisure |
+| duplicate | 국내 의료비 | 실손이 있어서 두 번 받을 줄 알았어요 | 국내 의료비 특약 | 실손 있음 | 일부 | c_dup |
+| delay | 항공 지연 | 3시간 반 지연은 보상 대상이 아니었어요 | 항공 지연 보장 > 0 | — | 못 받음 | c_delay |
+| nodelay | 항공 지연 | 결항으로 하루 더 묵었는데 숙박비를 못 받았어요 | 항공 지연 보장 없음 | — | 못 받음 | c_scope |
+| norepat | 의료 후송 | 한국으로 이송하는 비용은 보상이 안 됐어요 | 의료 후송 보장 없음 | 교환학생 | 못 받음 | c_repat |
+| repatlimit | 의료 후송 | 이송 비용이 한도를 넘어서 나머지는 직접 냈어요 | 의료 후송 0 초과 1천만 원 미만 | 교환학생 | 일부 | c_repat |
+| claim | 청구 서류 | 귀국하고 나니 서류를 받을 수 없었어요 | 항상 | — | 못 받음 | c_claim |
+
+- **상품별 사례**: 표시 조건이 맞는 사례만 그 상품의 사례집에 들어가요. 샘플 상품 기준 6~9건이에요.
+- **순서**: ① 내 조건에서 특히 생기기 쉬운 사례 ② 그 상품에 더 특징적인 사례(해당되는 상품 수가 적을수록 앞) ③ JSON에 적힌 순서.
+- **참고 보험료**: `base × 지역계수 × (0.45 + 0.55 × 일수/7) × 나이계수`, 10원 단위 반올림. 정렬이나 비교에는 쓰지 않고 참고로만 보여줘요.
+- **내 조건과 안 맞는 점**: 가입 가능 기간, 계획한 레저 보장 여부, 교환학생이면 의료 후송 1천만 원 이상. 안 맞아도 목록에서 빼지 않고 이유를 보여줘요.
+
+규칙은 코드 수정 없이 JSON으로 추가할 수 있어요. 조건은 `{ "product" | "user": 필드, "op": gt|lt|eq|ne|nonEmpty|empty, "value"? }`이고, 여러 조건은 `{ "all": [...] }`으로 묶어요.
+문장 템플릿은 `{deduct|won}`, `{delay|man}`, `{notCovers|acts}`처럼 써요.
+
+## 기술 선택
+
+- **Expo SDK 58 (React Native + TypeScript) + Expo Router.** iOS·Android·웹을 한 코드로 만들 수 있어요.
+  `npm run export:web`으로 만든 정적 웹 링크를 포트폴리오에 바로 붙일 수 있어서, 심사자가 앱을 설치하지 않아도 돼요.
+- 코어는 순수 TS라 Node(vitest)에서 바로 테스트돼요. 나중에 FastAPI로 옮길 때는 `data/*.json`을 그대로 쓰고,
+  `src/core/__tests__`의 기대값을 Python 테스트의 골든 값으로 재사용하면 돼요.
+
+## 로드맵 (MVP 이후)
+
+1. `npm run fetch:cases`로 가져온 실제 사례를 사람이 검수하고, 못 찾은 유형은 금융감독원 분쟁조정 결정문을 직접 찾아 채우기
+2. 약관 PDF 수집 → 조항 분할 → LLM 구조화 추출 → 사람 검수 → 같은 스키마의 DB. 사례 해설은 반드시 조항 번호를 인용
+3. 효과 검증: 사례를 본 그룹 vs 약관 요약만 본 그룹의 이해도 퀴즈, "보상되는 줄 알았다" 유형 오해 비율 비교
+
+이전 버전(우선순위 기반 상품 추천·비교표)은 로컬 git 태그 `backup/recommend-v1`에 남겨뒀어요.

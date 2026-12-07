@@ -1,0 +1,19 @@
+{
+  "_meta": {
+    "note": "모두 가상의 샘플 상품이에요. 실제 보험사·보험료·약관과 무관해요.",
+    "units": {
+      "base": "원 (아시아·7일·30세 미만 기준 보험료)",
+      "medical": "만 원", "baggage": "만 원", "liability": "만 원", "delay": "만 원", "repat": "만 원",
+      "deduct": "원 (사고 1건당 자기부담금)",
+      "maxDays": "일"
+    }
+  },
+  "products": [
+    { "id": "A", "co": "A손해보험", "name": "가볍게 다이렉트", "tier": "basic", "base": 6900, "medical": 1000, "baggage": 20, "deduct": 10000, "liability": 500, "delay": 0, "repat": 0, "maxDays": 90, "domestic": false, "covers": ["ski"], "oneLine": "꼭 필요한 해외 의료비만 담은 가장 가벼운 플랜이에요." },
+    { "id": "B", "co": "B손해보험", "name": "스탠다드 플랜", "tier": "standard", "base": 9800, "medical": 3000, "baggage": 50, "deduct": 10000, "liability": 1000, "delay": 10, "repat": 1000, "maxDays": 90, "domestic": true, "covers": ["ski", "scuba"], "oneLine": "휴대품·항공 지연까지 고르게 챙긴 표준 플랜이에요." },
+    { "id": "C", "co": "C손해보험", "name": "알뜰 표준", "tier": "standard", "base": 8600, "medical": 3000, "baggage": 30, "deduct": 20000, "liability": 1000, "delay": 0, "repat": 500, "maxDays": 90, "domestic": false, "covers": ["ski"], "oneLine": "표준 보장을 더 싸게. 대신 부가 보장은 얇아요." },
+    { "id": "F", "co": "F손해보험", "name": "청춘 트래블", "tier": "standard", "base": 10500, "medical": 5000, "baggage": 50, "deduct": 0, "liability": 2000, "delay": 10, "repat": 1000, "maxDays": 180, "domestic": true, "covers": ["ski"], "oneLine": "의료비 한도가 넉넉한 표준 플랜. 180일까지 가입돼요." },
+    { "id": "D", "co": "D손해보험", "name": "안심 플러스", "tier": "premium", "base": 14500, "medical": 10000, "baggage": 100, "deduct": 10000, "liability": 3000, "delay": 20, "repat": 3000, "maxDays": 365, "domestic": true, "covers": ["ski", "scuba"], "oneLine": "모든 항목을 두텁게, 장기 체류까지 되는 고급 플랜이에요." },
+    { "id": "E", "co": "E손해보험", "name": "유학·연수 장기플랜", "tier": "premium", "base": 12800, "medical": 10000, "baggage": 50, "deduct": 0, "liability": 3000, "delay": 0, "repat": 5000, "maxDays": 365, "domestic": false, "covers": ["ski", "scuba", "sky"], "oneLine": "교환학생·어학연수용. 의료 후송 보장이 가장 커요." }
+  ]
+}

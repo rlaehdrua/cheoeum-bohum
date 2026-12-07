@@ -1,0 +1,207 @@
+// 처음보험 도메인 타입. UI·React와 무관한 순수 데이터 모양이에요.
+// 단위는 data/products.json 의 _meta.units 를 따라요.
+
+export type TierKey = 'basic' | 'standard' | 'premium';
+export type RegionKey = 'asia' | 'europe' | 'americas';
+export type ActivityKey = 'ski' | 'scuba' | 'sky';
+export type Situation = 'trip' | 'exchange';
+export type Silson = 'yes' | 'no' | 'unknown';
+
+export interface Product {
+  id: string;
+  co: string;
+  name: string;
+  tier: TierKey;
+  /** 원. 아시아·7일·30세 미만 기준 */
+  base: number;
+  /** 만 원 */
+  medical: number;
+  /** 만 원 */
+  baggage: number;
+  /** 원 */
+  deduct: number;
+  /** 만 원 */
+  liability: number;
+  /** 만 원 */
+  delay: number;
+  /** 의료 후송, 만 원 */
+  repat: number;
+  /** 일 */
+  maxDays: number;
+  /** 국내 의료비 특약 포함 여부 */
+  domestic: boolean;
+  covers: ActivityKey[];
+  oneLine: string;
+}
+
+export interface Clause {
+  title: string;
+  text: string;
+}
+
+export interface Labeled<K extends string> {
+  key: K;
+  label: string;
+}
+
+export interface Tier extends Labeled<TierKey> {
+  desc: string;
+}
+
+// ── 규칙(JSON) ────────────────────────────────────────────
+
+export type CompareOp = 'gt' | 'lt' | 'eq' | 'ne' | 'nonEmpty' | 'empty';
+
+export type Condition =
+  | { product: string; op: CompareOp; value?: unknown }
+  | { user: string; op: CompareOp; value?: unknown }
+  | { all: Condition[] };
+
+export interface TextPart {
+  if?: Condition;
+  text: string;
+}
+
+export type Outcome = 'denied' | 'partial' | 'paid';
+
+/** 분쟁 사례 규칙. 사례 문구는 샘플이에요 (실제 분쟁조정 결정이 아니에요). */
+export interface DisputeRule {
+  id: string;
+  /** 분쟁 유형 (휴대품, 해외 의료비 …) */
+  category: string;
+  title: string;
+  clause: string;
+  outcome: Outcome;
+  /** 이 상품에서 생길 수 있는 분쟁일 때만 보여줘요 */
+  showIf?: Condition;
+  /** 내 조건에서 특히 생기기 쉬운지 */
+  hotIf?: Condition;
+  /** 무슨 일이 있었는지 */
+  story: string;
+  /** 고객 주장 */
+  customer: string;
+  /** 보험사 판단 */
+  insurer: TextPart[];
+  /** 이 상품이라면 */
+  here: TextPart[];
+  /** 가입 전 확인 문장 (가입 결정 체크리스트) */
+  check: string;
+  /** 실제 사례를 찾을 때 쓰는 검색 힌트 (scripts/fetch-cases.mjs) */
+  search?: string;
+}
+
+/** 실제 분쟁 사례의 출처 */
+export interface CaseSource {
+  /** 발행 기관 (예: 금융감독원) */
+  publisher: string;
+  title: string;
+  /** 사건번호·결정번호. 없으면 빈 문자열 */
+  caseNo: string;
+  /** YYYY-MM-DD 또는 YYYY-MM. 모르면 빈 문자열 */
+  date: string;
+  url: string;
+}
+
+/** data/real-cases.json 의 한 항목. scripts/fetch-cases.mjs 가 채워요. */
+export interface RealCase {
+  status: 'found' | 'not_found';
+  /** 출처 URL이 실제로 있는지 확인됐는지 */
+  verified?: boolean;
+  confidence?: 'high' | 'medium' | 'low';
+  headline?: string;
+  story?: string;
+  customer?: string;
+  insurer?: string;
+  outcome?: Outcome;
+  source?: CaseSource;
+  note?: string;
+}
+
+export interface WarningRule {
+  id: string;
+  text: string;
+  if?: Condition;
+}
+
+export interface Config {
+  exchangeMinRepat: number;
+  premium: {
+    regionFactor: Record<RegionKey, number>;
+    dayIntercept: number;
+    daySlope: number;
+    baseDays: number;
+    ageCutoff: number;
+    ageFactor: number;
+    roundTo: number;
+  };
+}
+
+/** 코어가 쓰는 모든 데이터. JSON 파일을 그대로 담아요. */
+export interface Dataset {
+  products: Product[];
+  clauses: Record<string, Clause>;
+  disputes: DisputeRule[];
+  /** 분쟁 사례 id → 실제 사례. 없는 유형은 샘플 문구를 써요. */
+  realCases: Record<string, RealCase>;
+  warnings: WarningRule[];
+  activities: Labeled<ActivityKey>[];
+  regions: Labeled<RegionKey>[];
+  tiers: Tier[];
+  outcomes: Labeled<Outcome>[];
+  config: Config;
+}
+
+// ── 입력·출력 ─────────────────────────────────────────────
+
+export interface UserInput {
+  situation: Situation;
+  age: number;
+  region: RegionKey;
+  days: number;
+  activities: ActivityKey[];
+  silson: Silson;
+}
+
+export interface PricedProduct extends Product {
+  /** 참고 보험료, 원 */
+  price: number;
+}
+
+/** 한 상품에서 생길 수 있는 분쟁 사례 (문장 템플릿을 채운 결과) */
+export interface DisputeCase {
+  id: string;
+  category: string;
+  title: string;
+  outcome: Outcome;
+  outcomeLabel: string;
+  story: string;
+  customer: string;
+  insurer: string;
+  here: string;
+  check: string;
+  clauseId: string;
+  /** 실제 분쟁 사례면 출처가 있어요. 없으면 샘플 사례예요. */
+  source?: CaseSource;
+  /** 내 조건에서 특히 생기기 쉬운지 (주황 강조, 맨 위) */
+  hot: boolean;
+}
+
+/** 상품 고르기 화면의 한 줄 */
+export interface ProductEntry {
+  product: PricedProduct;
+  cases: DisputeCase[];
+  hotCount: number;
+  /** 내 조건과 안 맞는 점 (기간·의료 후송·레저) */
+  issues: string[];
+  warnings: string[];
+}
+
+/** 가입 결정 체크리스트 진행 상황 */
+export interface DecisionSummary {
+  total: number;
+  done: number;
+  /** 아직 확인하지 않은 사례 */
+  pending: DisputeCase[];
+  /** 모두 확인했는지 */
+  ready: boolean;
+}

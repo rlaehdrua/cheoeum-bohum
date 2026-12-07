@@ -1,0 +1,210 @@
+// ④ 가입 결정: 사례마다 "확인했어요"를 누른 뒤에 가입 여부를 정해요.
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { decisionSummary } from '@/core';
+import { useTrip } from '@/state/trip';
+import { Badge, Card, CASE_NOTE, DISCLAIMER, Disclaimer, OutlineButton, PrimaryButton, Screen, T, WarnLine } from '@/ui/components';
+import { Icon } from '@/ui/icons';
+import { isHovered, useWide } from '@/ui/layout';
+import { color, radius } from '@/ui/theme';
+
+export default function Decide() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { entry, checked, toggleCheck } = useTrip();
+  const [decided, setDecided] = useState(false);
+  const wide = useWide();
+
+  const e = entry(String(id));
+  if (!e) {
+    return (
+      <Screen>
+        <T>상품을 찾을 수 없어요.</T>
+      </Screen>
+    );
+  }
+  const q = e.product;
+  const sum = decisionSummary(e.cases, checked(q.id));
+  const joined = decided && sum.ready;
+
+  const actions = (
+    <View style={{ gap: 8 }}>
+      <PrimaryButton
+        label={sum.ready ? '이 상품으로 가입할래요' : `확인할 사례가 ${sum.total - sum.done}건 남았어요`}
+        disabled={!sum.ready}
+        onPress={() => setDecided(true)}
+      />
+      <OutlineButton label="다른 상품 볼래요" onPress={() => router.navigate('/products')} />
+    </View>
+  );
+
+  const status = (
+    <View style={{ gap: 12 }}>
+      <View style={{ gap: 6 }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <T size={13} c={color.textSub}>
+            확인한 사례
+          </T>
+          <T w="bold" size={13} c={color.primaryDeep}>
+            {sum.total}건 중 {sum.done}건
+          </T>
+        </View>
+        <View
+          style={s.track}
+          accessibilityRole="progressbar"
+          accessibilityLabel="확인한 사례"
+          accessibilityValue={{ min: 0, max: sum.total, now: sum.done }}
+        >
+          <View style={[s.bar, { width: `${sum.total ? (100 * sum.done) / sum.total : 0}%` }]} />
+        </View>
+      </View>
+
+      {e.issues.length ? <WarnLine text={'내 조건과 안 맞아요: ' + e.issues.join(' · ')} /> : null}
+      {e.warnings.map((w) => (
+        <WarnLine key={w} text={w} />
+      ))}
+
+      {joined ? (
+        <Card style={{ backgroundColor: color.primaryTint, borderColor: color.primaryLine }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Icon name="check" size={20} color={color.primaryDeep} />
+            <T w="bold" c={color.primaryDeep}>
+              분쟁 사례 {sum.total}건을 모두 확인하고 정했어요
+            </T>
+          </View>
+          <T size={14} c={color.textSub} lh={1.6}>
+            나중에 보험금을 청구할 때 다툼이 생기기 쉬운 부분을 미리 알고 결정했어요. 이 앱은 가입을 대신하지 않아요.
+            실제 가입은 보험사에서 약관을 다시 확인하고 진행해 주세요.
+          </T>
+        </Card>
+      ) : null}
+
+      {actions}
+    </View>
+  );
+
+  const head = (
+    <View style={{ gap: 6 }}>
+      <T size={13} c={color.textMuted}>
+        {q.co}
+      </T>
+      <T w="bold" size={wide ? 28 : 22} accessibilityRole="header">
+        {q.name}, 가입할까요?
+      </T>
+      <T size={14} c={color.textMuted} lh={1.5}>
+        분쟁 사례를 읽고 이해한 항목을 눌러 주세요. 모두 확인하면 가입 여부를 정할 수 있어요.
+      </T>
+    </View>
+  );
+
+  const checklist = (
+    <View style={{ gap: 10 }}>
+      {e.cases.map((c) => {
+        const on = checked(q.id).includes(c.id);
+        return (
+          <Pressable
+            key={c.id}
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: on }}
+            onPress={() => toggleCheck(q.id, c.id)}
+            style={(st) => [
+              s.item,
+              {
+                backgroundColor: on ? color.primaryTint : color.surface,
+                borderColor: on || isHovered(st) ? color.primary : c.hot ? color.warnLine : color.border,
+              },
+            ]}
+          >
+            <View
+              style={[
+                s.box,
+                on
+                  ? { backgroundColor: color.primary, borderColor: color.primary }
+                  : { backgroundColor: color.surface, borderColor: color.borderStrong },
+              ]}
+            >
+              {on ? <Icon name="check" size={18} color="#FFFFFF" /> : null}
+            </View>
+            <View style={{ flex: 1, gap: 4 }}>
+              <T w="bold" lh={1.5}>
+                {c.check}
+              </T>
+              <T size={13} c={color.textMuted} lh={1.5}>
+                사례: {c.title}
+              </T>
+              {c.hot ? <Badge label="내 조건에서 주의" tone="warn" /> : null}
+            </View>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+
+  const back = (
+    <Pressable accessibilityRole="button" onPress={() => router.back()} style={s.link}>
+      <Icon name="doc" size={16} color={color.primaryDeep} />
+      <T w="semibold" size={13} c={color.primaryDeep}>
+        분쟁 사례 다시 보기
+      </T>
+    </Pressable>
+  );
+
+  const notes = <Disclaimer text={CASE_NOTE + ' ' + DISCLAIMER} />;
+  const stepOpt = <Stack.Screen options={{ headerRight: () => <T size={13} c={color.textMuted}>4 / 4</T> }} />;
+
+  // 웹 넓은 화면: 왼쪽 체크리스트, 오른쪽에 진행 상황과 결정 버튼을 고정해요.
+  if (wide) {
+    return (
+      <Screen maxWidth={1120}>
+        {stepOpt}
+        {head}
+        <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 28 }}>
+          <View style={{ flex: 1, gap: 10 }}>
+            {checklist}
+            {back}
+          </View>
+          <View style={[{ width: 360, gap: 16 }, s.side]}>
+            {status}
+            {notes}
+          </View>
+        </View>
+      </Screen>
+    );
+  }
+
+  return (
+    <Screen>
+      {stepOpt}
+      {head}
+      {checklist}
+      {back}
+      {status}
+      {notes}
+    </Screen>
+  );
+}
+
+const s = StyleSheet.create({
+  item: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 14,
+    padding: 16,
+    borderRadius: radius.md,
+    borderWidth: 1.5,
+    minHeight: 64,
+  },
+  box: {
+    width: 28,
+    height: 28,
+    borderRadius: 8,
+    borderWidth: 1.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  track: { height: 8, borderRadius: 4, backgroundColor: color.track, overflow: 'hidden' },
+  bar: { height: 8, borderRadius: 4, backgroundColor: color.primary },
+  link: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, alignSelf: 'flex-start' },
+  side: { position: 'sticky' as 'relative', top: 24 },
+});

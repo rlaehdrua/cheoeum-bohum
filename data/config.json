@@ -1,0 +1,19 @@
+{
+  "_meta": {
+    "note": "참고 보험료 계산과 조건 확인에 쓰는 상수예요."
+  },
+  "exchangeMinRepat": 1000,
+  "premium": {
+    "regionFactor": {
+      "asia": 1,
+      "europe": 1.25,
+      "americas": 1.6
+    },
+    "dayIntercept": 0.45,
+    "daySlope": 0.55,
+    "baseDays": 7,
+    "ageCutoff": 30,
+    "ageFactor": 1.1,
+    "roundTo": 10
+  }
+}
