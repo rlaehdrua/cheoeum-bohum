@@ -1,16 +1,12 @@
-// ② 상품 고르기: 순위 없이 모든 상품을 보여주고, 상품마다 자주 생기는 분쟁을 미리 알려줘요.
+// ② 상품 고르기: 순위 없이 모든 상품을 보여주고, 내 조건과 안 맞는 점을 알려줘요. 분쟁 사례는 상품을 누르면 나와요.
 import { router, Stack } from 'expo-router';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { won, type ProductEntry } from '@/core';
 import { useTrip } from '@/state/trip';
-import { Badge, Card, CASE_NOTE, DISCLAIMER, Disclaimer, OutlineButton, Screen, T, WarnLine } from '@/ui/components';
-import { Icon } from '@/ui/icons';
+import { Badge, Card, DISCLAIMER, Disclaimer, OutlineButton, Screen, T, WarnLine } from '@/ui/components';
 import { sticky, useWide } from '@/ui/layout';
 import { color, radius } from '@/ui/theme';
-
-/** 카드에 미리 보여줄 사례 제목 수 */
-const PREVIEW = 3;
 
 function ProductCard({ entry, style }: { entry: ProductEntry; style?: StyleProp<ViewStyle> }) {
   const { data, checked } = useTrip();
@@ -32,26 +28,6 @@ function ProductCard({ entry, style }: { entry: ProductEntry; style?: StyleProp<
       <T size={13} c={color.textSub} lh={1.5}>
         {q.oneLine}
       </T>
-
-      <View style={s.cases}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
-          <Icon name="alert" size={16} color={color.warnStrong} />
-          <T w="semibold" size={13} c={color.warnText}>
-            자주 생기는 분쟁 {entry.cases.length}건
-          </T>
-          {entry.hotCount ? <Badge label={`내 조건에서 주의 ${entry.hotCount}건`} tone="warn" /> : null}
-        </View>
-        {entry.cases.slice(0, PREVIEW).map((c) => (
-          <T key={c.id} size={13} c={color.textSub} lh={1.5} numberOfLines={1}>
-            · {c.title}
-          </T>
-        ))}
-        {entry.cases.length > PREVIEW ? (
-          <T size={12} c={color.textMuted}>
-            외 {entry.cases.length - PREVIEW}건
-          </T>
-        ) : null}
-      </View>
 
       {entry.issues.length ? <WarnLine text={'내 조건과 안 맞아요: ' + entry.issues.join(' · ')} /> : null}
 
@@ -103,7 +79,7 @@ export default function Products() {
     <ProductCard key={e.product.id} entry={e} style={wide ? s.gridItem : undefined} />
   ));
 
-  const notes = <Disclaimer text={CASE_NOTE + ' ' + DISCLAIMER} />;
+  const notes = <Disclaimer text={DISCLAIMER} />;
 
   return (
     <>
@@ -144,5 +120,4 @@ const s = StyleSheet.create({
     gap: 4,
   },
   change: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
-  cases: { padding: 12, borderRadius: radius.sm, backgroundColor: color.neutralSoft, gap: 4 },
 });

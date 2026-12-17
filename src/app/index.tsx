@@ -1,4 +1,4 @@
-// ① 첫 화면: 서비스 소개. 분쟁 사례는 여기서 보여주지 않고, 상품 고르기부터 상품별로 보여줘요.
+// ① 첫 화면: 서비스 소개. 분쟁 사례는 여기서 보여주지 않고, 상품을 고른 뒤에 상품별로 보여줘요.
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';

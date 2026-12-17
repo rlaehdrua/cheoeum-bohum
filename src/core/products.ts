@@ -26,11 +26,9 @@ export function fitIssues(p: Product, user: UserInput, data: Pick<Dataset, 'conf
 /** 모든 상품을 data 순서 그대로 돌려줘요. 조건에 안 맞아도 빼지 않고 이유를 함께 보여줘요. */
 export function listProducts(user: UserInput, data: Dataset): ProductEntry[] {
   return data.products.map((p) => {
-    const cases = buildDisputes(p, user, data);
     return {
       product: { ...p, price: premium(p, user, data.config) },
-      cases,
-      hotCount: cases.filter((c) => c.hot).length,
+      cases: buildDisputes(p, user, data),
       issues: fitIssues(p, user, data),
       warnings: buildWarnings(p, user, data),
     };

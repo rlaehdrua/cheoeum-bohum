@@ -231,11 +231,10 @@ describe('listProducts', () => {
     expect(list.map((e) => e.product.id)).toEqual(data.products.map((p) => p.id));
     expect(list.find((e) => e.product.id === 'A')!.issues).toHaveLength(2);
   });
-  it('상품마다 사례 수와 내 조건 주의 수를 알려줘요', () => {
+  it('상품마다 참고 보험료·분쟁 사례·경고를 함께 돌려줘요', () => {
     const f = listProducts(sample, data).find((e) => e.product.id === 'F')!;
     expect(f.product.price).toBe(13130);
     expect(f.cases).toHaveLength(8);
-    expect(f.hotCount).toBe(1);
     expect(f.warnings).toEqual(['국내 의료비 특약이 내 실손보험과 겹쳐요']);
   });
 });
