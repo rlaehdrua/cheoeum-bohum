@@ -5,10 +5,13 @@ import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useTrip } from '@/state/trip';
-import { DISCLAIMER, Disclaimer, PrimaryButton, T } from '@/ui/components';
+import { DISCLAIMER, Disclaimer, T } from '@/ui/components';
 import { Icon } from '@/ui/icons';
-import { useWide } from '@/ui/layout';
+import { isHovered, useWide } from '@/ui/layout';
 import { color, radius, touch } from '@/ui/theme';
+
+/** 동그란 시작 버튼의 지름 */
+const START = 148;
 
 export default function Home() {
   const { data } = useTrip();
@@ -28,7 +31,19 @@ export default function Home() {
     </>
   );
 
-  const start = <PrimaryButton label="보험 상품 찾아보기" onPress={() => router.push('/info')} />;
+  const start = (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="보험 상품 찾아보기"
+      onPress={() => router.push('/info')}
+      style={(st) => [s.start, (st.pressed || isHovered(st)) && { backgroundColor: color.primaryDeep }]}
+    >
+      <T w="bold" size={17} lh={1.4} c="#FFFFFF" style={{ textAlign: 'center' }}>
+        {'보험 상품\n찾아보기'}
+      </T>
+      <Icon name="chevronRight" size={22} color="#FFFFFF" />
+    </Pressable>
+  );
 
   // 실손 중복 분쟁을 막으려면 이미 든 보험부터 알아야 해서 남겨둬요.
   const myIns = (
@@ -107,6 +122,17 @@ export default function Home() {
 const s = StyleSheet.create({
   wideContent: { paddingHorizontal: 32, paddingTop: 72, paddingBottom: 64, alignItems: 'center' },
   wideInner: { width: '100%', maxWidth: 640, gap: 56 },
+  start: {
+    width: START,
+    height: START,
+    borderRadius: START / 2,
+    marginVertical: 14,
+    alignSelf: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+    backgroundColor: color.primary,
+  },
   toggle: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: touch, alignSelf: 'flex-start' },
   myIns: {
     padding: 16,
