@@ -28,28 +28,57 @@ function Row({ label, text }: { label: string; text: string }) {
 function CaseCard({
   c,
   index,
-  open,
+  expanded,
+  onToggle,
+  clauseOpen,
   onClause,
 }: {
   c: DisputeCase;
   index: number;
+  /** 키워드를 눌러 내용을 펼쳤는지 */
+  expanded: boolean;
+  onToggle: () => void;
   /** 근거 조항 팝업이 열려 있는지. 팝업 없이 탭으로 옮겨 가는 화면에서는 넘기지 않아요. */
-  open?: boolean;
+  clauseOpen?: boolean;
   onClause: () => void;
 }) {
-  const source = c.source;
   return (
-    <Card style={open ? { borderColor: color.clauseLine } : c.hot ? { borderColor: color.warnLine } : undefined}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
+    <Card style={clauseOpen ? { borderColor: color.clauseLine } : c.hot ? { borderColor: color.warnLine } : undefined}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded }}
+        aria-expanded={expanded}
+        onPress={onToggle}
+        style={[s.keyword, expanded && { marginBottom: -8 }]}
+      >
         <View style={[s.num, { backgroundColor: c.hot ? color.warnStrong : color.primary }]}>
           <T w="bold" size={13} c="#FFFFFF">
             {index + 1}
           </T>
         </View>
-        <Badge label={c.source ? '실제 분쟁 사례' : '샘플 사례'} tone={c.source ? 'primary' : 'neutral'} />
+        <View style={s.keywordText}>
+          <T w="bold" size={16} lh={1.4}>
+            {c.keyword}
+          </T>
+          {c.hot ? <Badge label="내 조건에서 주의" tone="warn" /> : null}
+        </View>
+        <View style={expanded ? { transform: [{ rotate: '180deg' }] } : undefined}>
+          <Icon name="chevronDown" size={20} color={color.textMuted} />
+        </View>
+      </Pressable>
+      {expanded ? <CaseBody c={c} clauseOpen={clauseOpen} onClause={onClause} /> : null}
+    </Card>
+  );
+}
+
+function CaseBody({ c, clauseOpen, onClause }: { c: DisputeCase; clauseOpen?: boolean; onClause: () => void }) {
+  const source = c.source;
+  return (
+    <>
+      <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
+        <Badge label={source ? '실제 분쟁 사례' : '샘플 사례'} tone={source ? 'primary' : 'neutral'} />
         <Badge label={c.category} tone="neutral" />
         <Badge label={c.outcomeLabel} tone={c.outcome === 'paid' ? 'primary' : 'warn'} />
-        {c.hot ? <Badge label="내 조건에서 주의" tone="warn" /> : null}
       </View>
       <T w="bold" size={16} lh={1.4} accessibilityRole="header">
         {c.title}
@@ -73,14 +102,14 @@ function CaseCard({
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 20 }}>
         <Pressable
           accessibilityRole="button"
-          accessibilityState={open === undefined ? undefined : { expanded: open }}
-          aria-expanded={open}
+          accessibilityState={clauseOpen === undefined ? undefined : { expanded: clauseOpen }}
+          aria-expanded={clauseOpen}
           onPress={onClause}
           style={s.link}
         >
           <Icon name="doc" size={16} color={color.primaryDeep} />
           <T w="semibold" size={13} c={color.primaryDeep}>
-            {open ? '근거 조항 닫기' : '근거 조항 보기'}
+            {clauseOpen ? '근거 조항 닫기' : '근거 조항 보기'}
           </T>
         </Pressable>
         {source ? (
@@ -92,7 +121,7 @@ function CaseCard({
           </Pressable>
         ) : null}
       </View>
-    </Card>
+    </>
   );
 }
 
@@ -125,6 +154,9 @@ export default function ProductDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data, entry } = useTrip();
   const [tab, setTab] = useState<Tab>('cases');
+  /** 펼쳐 본 사례 id. 여러 개를 함께 펼쳐 둘 수 있어요. */
+  const [expanded, setExpanded] = useState<string[]>([]);
+  /** 근거 조항을 보고 있는 사례 id */
   const [openCase, setOpenCase] = useState<string | null>(null);
   const wide = useWide();
 
@@ -190,14 +222,20 @@ export default function ProductDetail() {
   const casesBlock = (
     <View style={{ gap: 10 }}>
       <T size={13} c={color.textMuted} lh={1.5}>
-        이 상품에 가입한 사람이 겪기 쉬운 분쟁이에요. 주황색은 내 조건에서 특히 생기기 쉬운 사례예요. {CASE_NOTE}
+        이 상품에 가입한 사람이 겪기 쉬운 분쟁이에요. 키워드를 누르면 사례가 펼쳐져요. 주황색은 내 조건에서 특히 생기기 쉬운 사례예요. {CASE_NOTE}
       </T>
       {cases.map((c, i) => (
         <CaseCard
           key={c.id}
           c={c}
           index={i}
-          open={wide ? c.id === openCase : undefined}
+          expanded={expanded.includes(c.id)}
+          onToggle={() => {
+            const on = expanded.includes(c.id);
+            setExpanded(on ? expanded.filter((x) => x !== c.id) : [...expanded, c.id]);
+            if (on && openCase === c.id) setOpenCase(null);
+          }}
+          clauseOpen={wide ? c.id === openCase : undefined}
           onClause={() => {
             if (wide) {
               setOpenCase(c.id === openCase ? null : c.id);
@@ -331,6 +369,9 @@ const s = StyleSheet.create({
     borderColor: color.border,
     gap: 4,
   },
+  // 카드 안쪽 여백(16)까지 덮어서 카드 줄 전체를 누를 수 있게 해요.
+  keyword: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 58, margin: -16, paddingHorizontal: 16 },
+  keywordText: { flex: 1, flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
   num: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   here: { padding: 12, borderRadius: radius.sm, backgroundColor: color.primaryTint, gap: 4 },
   popup: {

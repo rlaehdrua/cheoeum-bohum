@@ -68,6 +68,8 @@ export interface DisputeRule {
   id: string;
   /** 분쟁 유형 (휴대품, 해외 의료비 …) */
   category: string;
+  /** 목록에 보이는 짧은 이름 (data/rules.json) */
+  keyword: string;
   title: string;
   clause: string;
   outcome: Outcome;
@@ -177,6 +179,8 @@ export interface PricedProduct extends Product {
 export interface DisputeCase {
   id: string;
   category: string;
+  /** 목록에 보이는 짧은 이름 (data/rules.json) */
+  keyword: string;
   title: string;
   outcome: Outcome;
   outcomeLabel: string;

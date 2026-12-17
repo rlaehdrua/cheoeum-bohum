@@ -311,6 +311,11 @@ describe('분쟁 사례 데이터', () => {
       expect(outcomes.has(d.outcome)).toBe(true);
     }
   });
+  it('키워드가 비어 있지 않고 서로 겹치지 않아요', () => {
+    const keywords = data.disputes.map((d) => d.keyword);
+    expect(keywords.every(Boolean)).toBe(true);
+    expect(new Set(keywords).size).toBe(keywords.length);
+  });
   it('모든 상품에 사례가 5건 이상 있어요', () => {
     for (const p of data.products) expect(buildDisputes(p, sample, data).length).toBeGreaterThanOrEqual(5);
   });

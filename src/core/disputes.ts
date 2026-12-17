@@ -40,6 +40,7 @@ export function buildDisputes(p: Product, user: UserInput, data: DisputeData): D
       return {
         id: r.id,
         category: r.category,
+        keyword: r.keyword,
         title: real?.headline ?? r.title,
         outcome: outcomeKey,
         outcomeLabel: outcome.label,
