@@ -49,32 +49,27 @@ function ProductCard({ entry, style }: { entry: ProductEntry; style?: StyleProp<
   );
 }
 
-function LiveBar() {
-  const { live } = useTrip();
-  const at = live.checkedAt ? new Date(live.checkedAt) : null;
-  const pad = (n: number) => String(n).padStart(2, '0');
-  const when = at ? `${at.getMonth() + 1}월 ${at.getDate()}일 ${pad(at.getHours())}:${pad(at.getMinutes())}` : '';
-  const text = live.refreshing
-    ? `실시간으로 확인하고 있어요${live.checking ? ` (${live.checking})` : ''}`
-    : live.connected
-      ? `${when}에 확인한 정보예요`
-      : `${when}에 저장한 정보예요 (실시간 연결 안 됨)`;
+/** 앱을 열 때 검색한 결과: 새로 반영한 정보가 있는지 알려줘요. */
+function UpdateNote() {
+  const { productUpdate: u } = useTrip();
+  const at = u.checkedAt ? new Date(u.checkedAt) : null;
+  const when = at ? `${at.getMonth() + 1}월 ${at.getDate()}일에 확인한 정보예요` : '';
+  const text = u.updating
+    ? '새로운 정보가 있는지 검색하고 있어요'
+    : u.changes.length
+      ? `새로 반영했어요: ${u.changes.join(', ')}`
+      : u.done
+        ? `${when}. 새로 반영할 내용은 없었어요`
+        : when;
   return (
     <View accessibilityLiveRegion="polite">
       <T w="semibold" size={13} c={color.textSub} lh={1.5}>
         {text}
       </T>
-      {live.error && !live.refreshing ? (
+      {u.error && !u.updating ? (
         <T size={12} c={color.warnText} lh={1.5}>
-          일부를 확인하지 못했어요: {live.error}
+          일부는 확인하지 못했어요: {u.error}
         </T>
-      ) : null}
-      {live.connected && !live.refreshing ? (
-        <Pressable accessibilityRole="button" onPress={live.refresh} style={s.change}>
-          <T w="semibold" size={13} c={color.primaryDeep}>
-            지금 다시 확인
-          </T>
-        </Pressable>
       ) : null}
     </View>
   );
@@ -114,7 +109,7 @@ export default function Products() {
   const guessed = entries.some((e) => e.product.estimated?.length);
   const notes = (
     <View style={{ gap: 10 }}>
-      <LiveBar />
+      <UpdateNote />
       <Disclaimer text={PRODUCT_NOTE + (guessed ? ' 카드에 ‘예시 포함’이라고 적힌 상품은 일부 값을 다른 보험사 값으로 채웠어요.' : '')} />
     </View>
   );

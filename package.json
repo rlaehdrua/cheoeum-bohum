@@ -38,18 +38,17 @@
     "vitest": "^4.1.12"
   },
   "scripts": {
-    "start": "expo start",
+    "start": "node --env-file-if-exists=.env.local scripts/dev.mjs",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web",
+    "web": "node --env-file-if-exists=.env.local scripts/dev.mjs --web",
     "lint": "expo lint",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "export:web": "expo export --platform web",
     "fetch:cases": "node --env-file-if-exists=.env.local scripts/fetch-cases.mjs",
-    "fetch:products": "node --env-file-if-exists=.env.local scripts/fetch-products.mjs",
-    "live": "node --env-file-if-exists=.env.local scripts/live-server.mjs"
+    "fetch:products": "node --env-file-if-exists=.env.local scripts/fetch-products.mjs"
   },
   "private": true
 }

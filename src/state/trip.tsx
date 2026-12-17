@@ -3,7 +3,7 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from 're
 
 import { listProducts, appData, type Dataset, type ProductEntry, type UserInput } from '@/core';
 
-import { useLiveProducts, type LiveStatus } from './live';
+import { useUpdatedProducts, type UpdateStatus } from './product-update';
 
 const initialInput: UserInput = {
   age: 22,
@@ -14,8 +14,8 @@ const initialInput: UserInput = {
 
 interface TripState {
   data: Dataset;
-  /** 실시간 서버 연결 상태 */
-  live: LiveStatus;
+  /** 앱을 열 때 한 번 하는 상품 정보 업데이트 */
+  productUpdate: UpdateStatus;
   input: UserInput;
   update: (patch: Partial<UserInput>) => void;
   /** 모든 상품 + 분쟁 사례 + 내 조건과 안 맞는 점 */
@@ -30,7 +30,7 @@ const Ctx = createContext<TripState | null>(null);
 const none: string[] = [];
 
 export function TripProvider({ children, data: base = appData }: { children: ReactNode; data?: Dataset }) {
-  const { products, live } = useLiveProducts(base.products, base.config);
+  const { products, status: productUpdate } = useUpdatedProducts(base.products, base.config);
   const [input, setInput] = useState<UserInput>(initialInput);
   const [checks, setChecks] = useState<Record<string, string[]>>({});
 
@@ -39,7 +39,7 @@ export function TripProvider({ children, data: base = appData }: { children: Rea
     const entries = listProducts(input, data);
     return {
       data,
-      live,
+      productUpdate,
       input,
       update: (patch) => setInput((cur) => ({ ...cur, ...patch })),
       entries,
@@ -54,7 +54,7 @@ export function TripProvider({ children, data: base = appData }: { children: Rea
           };
         }),
     };
-  }, [input, checks, base, products, live]);
+  }, [input, checks, base, products, productUpdate]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -35,7 +35,7 @@ yarn-error.*
 .env.*
 !.env.example
 
-# 실시간 서버가 저장하는 최신 상품 정보
+# 앱을 열 때 새로 찾은 상품 정보 (update-server.mjs)
 .cache/
 
 # typescript

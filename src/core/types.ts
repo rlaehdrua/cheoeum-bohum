@@ -81,7 +81,7 @@ export interface RealProduct {
   fetchedAt?: string;
 }
 
-/** data/real-products.json 전체. 실시간 서버(npm run live)도 같은 모양으로 보내요. */
+/** data/real-products.json 전체. 업데이트 서버(scripts/update-server.mjs)도 같은 모양으로 보내요. */
 export interface ProductsFile {
   _meta: {
     insurers: { id: string }[];

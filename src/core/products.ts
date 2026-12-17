@@ -78,7 +78,7 @@ export function fillEstimates(products: Product[]): Product[] {
   });
 }
 
-/** 상품 파일(기본 JSON 또는 실시간 서버 응답)을 앱 상품 목록으로 바꿔요. 순서는 insurers 순서 그대로예요. */
+/** 상품 파일(기본 JSON 또는 업데이트 서버 응답)을 앱 상품 목록으로 바꿔요. 순서는 insurers 순서 그대로예요. */
 export function toProducts(file: ProductsFile, config: Config): Product[] {
   return fillEstimates(
     file._meta.insurers.flatMap(({ id }) => {

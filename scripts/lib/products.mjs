@@ -1,4 +1,4 @@
-// 보험사 페이지를 읽어 상품 정보를 정리하는 공용 코드. fetch-products.mjs(명령어)와 live-server.mjs(실시간 서버)가 같이 써요.
+// 보험사 페이지를 읽어 상품 정보를 정리하는 공용 코드. fetch-products.mjs(명령어)와 update-server.mjs(앱을 열 때 업데이트)가 같이 써요.
 //
 // ① 이 컴퓨터의 Chrome으로 페이지를 열어 글을 뽑고 (보험사 페이지는 대부분 스크립트로 그려져서 API 웹 페치로는 비어 있어요)
 // ② Claude API가 값과 근거 문장을 정리하면 ③ 근거 문장이 페이지에 정말 있는지 대조해요. 실패한 값은 null 이에요.
@@ -63,6 +63,7 @@ const SYSTEM = `한국 보험사의 해외여행보험 페이지 글을 읽고 �
 - 플랜이 세 개면 가운데(표준) 플랜, 두 개면 낮은 쪽 플랜 하나를 골라 그 플랜의 값만 써요. 한 플랜만 자세히 나오면 그 플랜을 써요. premium 은 플랜과 상관없이 적어요.
 - 페이지가 여러 개면 앞에 나온 페이지의 값을 먼저 써요. 뒤 페이지는 앞에서 못 찾은 항목에만 써요.
 - 값마다 quote 에 근거 문장을 페이지 글에서 한 글자도 바꾸지 않고 이어진 그대로 옮겨요 (120자 이내). 항목 이름(보험료는 보험사 이름)과 숫자가 함께 들어 있어야 해요. 표라서 떨어져 있으면 숫자가 들어간 이어진 부분을 옮겨요.
+- 보험다모아·손해보험협회 공시의 "표준보장"(예: 상해사망 1억, 의료비 각 1,000만, 휴대품 20만, 배상책임 500만)은 보험료를 비교하려고 정한 공통 조건이에요. 어느 플랜의 한도도 아니니 premium 말고는 쓰지 않아요. "표준형" 플랜과 헷갈리지 않아요.
 - 판매가 끝났다고 적힌 상품("현재 판매중인 상품이 아닙니다" 등)이나 2년 넘게 지난 자료의 값은 쓰지 않아요. 서로 다른 상품의 값을 섞지도 않아요.
 - 글에 없는 항목은 value 를 null, quote 를 빈 문자열로 둬요. 특약이 있다는 말만 있고 금액이 없으면 null 이에요.
 - oneLine 은 페이지에서 확인한 이 상품의 특징을 "~해요" 말투로 쓴 중립적인 한 문장이에요. 무엇을 보장하는지를 중심으로 쓰고 할인·환급·보험료 얘기는 넣지 않아요. 추천·우열 표현과 "확인하지 못했다"는 말은 쓰지 않아요.
@@ -171,7 +172,7 @@ async function searchPages(ins, missing, blocked, known) {
     .map((url) => ({ url, type: ins.domains.some((d) => new URL(url).hostname.endsWith(d)) ? 'official' : 'web' }));
 }
 
-async function extract(ins, pages) {
+async function extract(ins, pages, plan = '') {
   const res = await client.beta.messages
     .stream({
       model: MODEL,
@@ -184,7 +185,9 @@ async function extract(ins, pages) {
         {
           role: 'user',
           content:
-            `보험사: ${ins.co}\n\n` +
+            `보험사: ${ins.co}\n` +
+            (plan ? `정해 둔 플랜: ${plan}. 이 플랜의 값만 쓰고, 이 플랜 값이 없으면 null 로 둬요.\n` : '') +
+            '\n' +
             pages.map((p) => `<page url="${p.url}">\n${p.text}\n</page>`).join('\n\n'),
         },
       ],
@@ -205,7 +208,7 @@ function verify(f, pages) {
   return page ? { value: f.value, quote: f.quote, url: page.url, source: page.type } : null;
 }
 
-async function readPages(list) {
+export async function readPages(list) {
   const pages = [];
   for (const { url, type } of list) {
     // 가끔 화면이 다 그려지기 전에 끝나서, 비어 있으면 한 번만 다시 열어요.
@@ -245,4 +248,61 @@ export async function fetchProduct(ins, { search = false, blocked = [], extra = 
   if (!Object.values(facts).some(Boolean)) return { status: 'not_found', note, fetchedAt };
   const { name, plan, oneLine } = p;
   return { status: 'found', co: ins.co, name, plan, oneLine, source: first[0].type, url: first[0].url, facts, extra: found, note, fetchedAt };
+}
+
+const RETRY_AFTER = 7 * 24 * 3600e3;
+
+/**
+ * 이미 있는 상품 정보에 새로 반영할 게 있는지 확인해요. 앱을 열 때마다 불려서, 꼭 필요할 때만 API를 써요.
+ * ① 값을 찾았던 페이지를 다시 열어, 근거 문장이 사라진 값만 API로 다시 정리해요. 그대로면 API를 안 써요.
+ * ② 아직 못 찾은 항목만 API로 검색해요.
+ * tried 는 이미 정리해 본 페이지예요 (주소 → 때). 7일 동안은 다시 정리하지 않아요.
+ * 돌려주는 changed 는 새로 찾았거나 값이 바뀐 항목이에요. 못 찾았다고 있던 값을 지우지는 않아요.
+ */
+export async function updateProduct(ins, old, { blocked = [], tried = {}, read = readPages } = {}) {
+  const now = new Date().toISOString();
+  const recent = (key) => Date.now() - Date.parse(tried[key] ?? 0) < RETRY_AFTER;
+  const facts = { ...old.facts };
+  const changed = [];
+  let { extra = [], note = '' } = old;
+  let touched = false;
+
+  const merge = (p, pages, keys) => {
+    if (!p.found) return;
+    for (const k of keys) {
+      const f = verify(p[k], pages);
+      if (!f) continue;
+      if (facts[k]?.value !== f.value) changed.push(k);
+      facts[k] = f;
+      touched = true;
+    }
+  };
+
+  const pages = await read([...ins.pages, ...extra]);
+  const lost = Object.keys(facts).filter((k) => {
+    const page = pages.find((p) => p.url === facts[k]?.url);
+    return page && !squash(page.text).includes(squash(facts[k].quote)) && !recent(`${ins.id}:${k}`);
+  });
+  if (lost.length) {
+    for (const k of lost) tried[`${ins.id}:${k}`] = now;
+    merge(await extract(ins, pages, old.plan), pages, lost);
+  }
+
+  const missing = Object.keys(FIELDS).filter((k) => !facts[k]);
+  if (missing.length) {
+    const hits = await searchPages(ins, missing, blocked, [...ins.pages, ...extra]);
+    const fresh = hits.filter((h) => !recent(`${ins.id}:${h.url}`));
+    const more = fresh.length ? await read(fresh) : [];
+    if (more.length) {
+      const p = await extract(ins, more, old.plan);
+      for (const h of more) tried[`${ins.id}:${h.url}`] = now;
+      merge(p, more, missing);
+      const used = fresh.filter((h) => Object.values(facts).some((f) => f?.url === h.url));
+      if (used.length) {
+        extra = [...extra, ...used];
+        note = `${note} [${now.slice(0, 10)} 추가: ${p.plan || '플랜 표시 없음'}] ${p.note}`.trim();
+      }
+    }
+  }
+  return { product: touched ? { ...old, facts, extra, note, fetchedAt: now } : old, changed };
 }

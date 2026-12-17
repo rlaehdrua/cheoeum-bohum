@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "note": "npm run fetch:products 또는 실시간 서버(npm run live)가 채워요. insurers 는 찾을 보험사 목록이에요 (순위가 아니라 가나다순). 출처 페이지에서 근거 문장을 확인한 값만 들어가고, 확인하지 못한 값은 null 이에요. 앱은 null 을 다른 보험사 값으로 채우고 '예시'라고 표시해요 (src/core/products.ts 의 fillEstimates).",
+    "note": "npm run fetch:products 가 채워요. 앱을 열 때 새로 찾은 값은 .cache/products.json 에 따로 저장돼요. insurers 는 찾을 보험사 목록이에요 (순위가 아니라 가나다순). 출처 페이지에서 근거 문장을 확인한 값만 들어가고, 확인하지 못한 값은 null 이에요. 앱은 null 을 다른 보험사 값으로 채우고 '예시'라고 표시해요 (src/core/products.ts 의 fillEstimates).",
     "units": {
       "medical·baggage·liability·delay·repat": "만 원",
       "deduct": "원",

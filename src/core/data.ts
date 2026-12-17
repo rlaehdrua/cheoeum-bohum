@@ -8,7 +8,7 @@ import taxonomyJson from '../../data/taxonomy.json';
 import { toProducts } from './products';
 import type { Dataset, ProductsFile } from './types';
 
-/** 기본으로 들어가는 상품. 실시간 서버가 켜져 있으면 그 응답이 대신해요 (src/state/live.ts). */
+/** 기본으로 들어가는 상품. 앱을 열 때 새로 찾은 값이 있으면 그 값이 대신해요 (src/state/product-update.ts). */
 export const bundledProducts = realProductsJson as unknown as ProductsFile;
 
 export const appData: Dataset = {
