@@ -247,9 +247,11 @@ export function Disclaimer({ text }: { text: string }) {
 
 /** 분쟁 사례가 나오는 화면마다 붙여요. */
 export const CASE_NOTE =
-  '‘샘플 사례’는 자주 생기는 분쟁 유형을 바탕으로 만든 것이고, ‘실제 분쟁 사례’는 출처의 내용을 AI가 요약한 거예요. 정확한 내용은 원문을 확인해 주세요.';
+  '사례는 해외여행보험 전반에서 모은 것으로, 이 보험사에서 생긴 분쟁이라는 뜻이 아니에요. ‘샘플 사례’는 자주 생기는 분쟁 유형을 바탕으로 만든 것이고, ‘실제 분쟁 사례’는 출처의 내용을 AI가 요약한 거예요. 정확한 내용은 원문을 확인해 주세요.';
 
-export const DISCLAIMER = '샘플 데이터예요. 실제 보험료·약관과 다르며, 가입 권유가 아닌 정보 제공 목적이에요.';
+/** 상품 정보·약관이 나오는 화면마다 붙여요. */
+export const PRODUCT_NOTE =
+  '상품 정보는 보험사·제휴사 페이지와 언론 보도에서 AI로 찾아 정리한 거예요. 찾지 못한 값은 ‘확인 필요’로 적었어요. 약관 문구는 샘플이에요. 가입 권유가 아니니, 가입 전에 보험사에서 꼭 확인해 주세요.';
 
 const s = StyleSheet.create({
   wideContent: { paddingHorizontal: 32, paddingTop: 24, paddingBottom: 64, alignItems: 'center' },

@@ -5,4 +5,4 @@ export * from './format';
 export * from './rules';
 export * from './disputes';
 export * from './products';
-export { sampleData } from './data';
+export { appData } from './data';

@@ -5,7 +5,7 @@ import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useTrip } from '@/state/trip';
-import { DISCLAIMER, Disclaimer, T } from '@/ui/components';
+import { T } from '@/ui/components';
 import { Icon } from '@/ui/icons';
 import { isHovered, useWide } from '@/ui/layout';
 import { color, radius, touch } from '@/ui/theme';
@@ -87,20 +87,15 @@ export default function Home() {
     </View>
   );
 
-  const disclaimer = <Disclaimer text={DISCLAIMER} />;
-
   // 웹 넓은 화면: 소개와 시작 버튼을 가운데 한 단으로 보여줘요. 로고는 상단 바에 있어요.
   if (wide) {
     return (
       <View style={{ flex: 1, backgroundColor: color.bg }}>
         <ScrollView contentContainerStyle={s.wideContent}>
           <View style={s.wideInner}>
-            <View style={{ gap: 18 }}>
-              {intro}
-              {start}
-              {myIns}
-            </View>
-            {disclaimer}
+            {intro}
+            {start}
+            {myIns}
           </View>
         </ScrollView>
       </View>
@@ -119,7 +114,6 @@ export default function Home() {
         {intro}
         {start}
         {myIns}
-        <View style={{ marginTop: 12 }}>{disclaimer}</View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -127,7 +121,7 @@ export default function Home() {
 
 const s = StyleSheet.create({
   wideContent: { paddingHorizontal: 32, paddingTop: 72, paddingBottom: 64, alignItems: 'center' },
-  wideInner: { width: '100%', maxWidth: 640, gap: 56 },
+  wideInner: { width: '100%', maxWidth: 640, gap: 18 },
   start: {
     width: START,
     height: START,

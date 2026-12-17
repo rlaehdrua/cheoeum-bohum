@@ -1,7 +1,7 @@
 // 화면 간에 공유하는 입력 상태 + 사례 확인 체크. 계산은 모두 core에 맡겨요.
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 
-import { listProducts, sampleData, type Dataset, type ProductEntry, type UserInput } from '@/core';
+import { listProducts, appData, type Dataset, type ProductEntry, type UserInput } from '@/core';
 
 const initialInput: UserInput = {
   age: 22,
@@ -25,7 +25,7 @@ interface TripState {
 const Ctx = createContext<TripState | null>(null);
 const none: string[] = [];
 
-export function TripProvider({ children, data = sampleData }: { children: ReactNode; data?: Dataset }) {
+export function TripProvider({ children, data = appData }: { children: ReactNode; data?: Dataset }) {
   const [input, setInput] = useState<UserInput>(initialInput);
   const [checks, setChecks] = useState<Record<string, string[]>>({});
 

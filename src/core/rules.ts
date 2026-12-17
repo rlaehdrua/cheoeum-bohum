@@ -8,7 +8,7 @@ export type ProductContext = Record<string, unknown>;
 export function productContext(p: Product, data: Pick<Dataset, 'activities'>): ProductContext {
   return {
     ...p,
-    notCovers: data.activities.map((a) => a.key).filter((k) => !p.covers.includes(k)),
+    notCovers: p.covers && data.activities.map((a) => a.key).filter((k) => !p.covers?.includes(k)),
   };
 }
 
@@ -18,14 +18,20 @@ function isEmpty(v: unknown): boolean {
   return false;
 }
 
-export function evalCondition(
+/** 조건을 따져요. 확인하지 못한 상품 값(null)이 답을 가르면 null(모름)을 돌려줘요. */
+export function testCondition(
   cond: Condition | undefined,
   product: ProductContext,
   user: UserInput,
-): boolean {
+): boolean | null {
   if (!cond) return true;
-  if ('all' in cond) return cond.all.every((c) => evalCondition(c, product, user));
+  if ('all' in cond) {
+    const results = cond.all.map((c) => testCondition(c, product, user));
+    if (results.includes(false)) return false;
+    return results.includes(null) ? null : true;
+  }
   const v = 'product' in cond ? product[cond.product] : (user as unknown as Record<string, unknown>)[cond.user];
+  if ('product' in cond && v === null) return null;
   switch (cond.op) {
     case 'gt':
       return typeof v === 'number' && v > (cond.value as number);
@@ -44,6 +50,11 @@ export function evalCondition(
   }
 }
 
+/** 확실히 참일 때만 true. 모르면 false 예요. */
+export function evalCondition(cond: Condition | undefined, product: ProductContext, user: UserInput): boolean {
+  return testCondition(cond, product, user) === true;
+}
+
 /** "{deduct|won}" 같은 자리표시자를 채워요. */
 export function renderTemplate(
   tpl: string,
@@ -54,6 +65,7 @@ export function renderTemplate(
   return tpl.replace(/\{(\w+)(?:\|(\w+))?\}/g, (_m, field: string, fmt?: string) => {
     const v = product[field];
     if (v === undefined) throw new Error(`템플릿 필드 없음: ${field}`);
+    if (v === null) throw new Error(`확인하지 못한 값을 문장에 넣을 수 없어요: ${field}`);
     switch (fmt) {
       case 'won':
         return won(v as number);

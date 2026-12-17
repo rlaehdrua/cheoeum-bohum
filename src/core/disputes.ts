@@ -1,6 +1,6 @@
 // 상품별 분쟁 사례와 "내 조건과 맞춰보면" 경고, 가입 결정 체크리스트를 만들어요.
-import { evalCondition, productContext, renderParts } from './rules';
-import type { DecisionSummary, Dataset, DisputeCase, Outcome, Product, RealCase, UserInput } from './types';
+import { evalCondition, productContext, renderParts, testCondition, type ProductContext } from './rules';
+import type { DecisionSummary, Dataset, DisputeCase, DisputeRule, Outcome, Product, RealCase, UserInput } from './types';
 
 type DisputeData = Pick<Dataset, 'disputes' | 'activities' | 'clauses' | 'outcomes' | 'products'> &
   Partial<Pick<Dataset, 'realCases'>>;
@@ -22,15 +22,17 @@ export function usableRealCase(c: RealCase | undefined): UsableRealCase | null {
  * 1) 내 조건에서 특히 생기기 쉬운 사례(hot)
  * 2) 이 상품에 더 특징적인 사례 (같은 사례가 해당되는 상품 수가 적을수록 앞)
  * 3) data/rules.json 에 적힌 순서
+ * 상품 값을 확인하지 못해 해당되는지 모르면, 모른다고 적은 문장(unknown)이 있는 사례만 보여줘요.
  */
 export function buildDisputes(p: Product, user: UserInput, data: DisputeData): DisputeCase[] {
   const ctx = productContext(p, data);
   const contexts = data.products.map((o) => productContext(o, data));
   const shared = new Map<string, number>();
+  const applies = (r: DisputeRule, c: ProductContext) => testCondition(r.showIf, c, user) ?? Boolean(r.unknown);
   const cases = data.disputes
-    .filter((r) => evalCondition(r.showIf, ctx, user))
+    .filter((r) => applies(r, ctx))
     .map((r): DisputeCase => {
-      shared.set(r.id, contexts.filter((o) => evalCondition(r.showIf, o, user)).length);
+      shared.set(r.id, contexts.filter((o) => applies(r, o)).length);
       if (!data.clauses[r.clause]) throw new Error(`분쟁 사례 ${r.id}의 근거 조항 ${r.clause}이 없어요`);
       // 실제 사례가 있으면 사례 내용(제목·경위·주장·판단·결과)을 바꾸고, "이 상품이라면"과 근거 조항은 그대로 둬요.
       const real = usableRealCase(data.realCases?.[r.id]);
@@ -48,7 +50,7 @@ export function buildDisputes(p: Product, user: UserInput, data: DisputeData): D
         customer: real?.customer ?? r.customer,
         insurer: real?.insurer ?? renderParts(r.insurer, ctx, user, data),
         source: real?.source,
-        here: renderParts(r.here, ctx, user, data),
+        here: renderParts(testCondition(r.showIf, ctx, user) === null ? (r.unknown ?? []) : r.here, ctx, user, data),
         check: r.check,
         clauseId: r.clause,
         hot: r.hotIf ? evalCondition(r.hotIf, ctx, user) : false,

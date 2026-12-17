@@ -1,0 +1,260 @@
+{
+  "_meta": {
+    "note": "npm run fetch:products 가 채워요. insurers 는 찾을 보험사 목록이에요 (순위가 아니라 가나다순). 출처 페이지에서 근거 문장을 확인한 값만 들어가고, 확인하지 못한 값은 null 이에요. 앱에는 확인된 값이 하나라도 있는 상품만 나와요.",
+    "units": {
+      "medical·baggage·liability·delay·repat": "만 원",
+      "deduct": "원",
+      "maxDays": "일 (3개월은 90)",
+      "domestic": "1 있음 / 0 없음"
+    },
+    "sources": {
+      "official": "보험사 공식 페이지",
+      "partner": "제휴 판매 페이지",
+      "press": "언론 보도"
+    },
+    "insurers": [
+      {
+        "id": "db",
+        "co": "DB손해보험",
+        "domains": [
+          "directdb.co.kr"
+        ],
+        "source": "official",
+        "urls": [
+          "https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?searchPdcCd=10543&searchPdcTrtHistCd=00&pdcDvcd=g_ov_trvl"
+        ]
+      },
+      {
+        "id": "kb",
+        "co": "KB손해보험",
+        "domains": [
+          "ajunews.com"
+        ],
+        "source": "press",
+        "urls": [
+          "https://www.ajunews.com/view/20260724100213220"
+        ]
+      },
+      {
+        "id": "lina",
+        "co": "라이나손해보험",
+        "domains": [
+          "chubb.com"
+        ],
+        "source": "official",
+        "urls": [
+          "https://www.chubb.com/kr-kr/personal/overseas-travel-insurance-ii.html"
+        ]
+      },
+      {
+        "id": "samsung",
+        "co": "삼성화재",
+        "domains": [
+          "samsungfire.com"
+        ],
+        "source": "official",
+        "urls": []
+      },
+      {
+        "id": "kakaopay",
+        "co": "카카오페이손해보험",
+        "domains": [
+          "lguplus.com"
+        ],
+        "source": "partner",
+        "urls": [
+          "https://www.lguplus.com/plan/roaming/travel-insurance"
+        ]
+      },
+      {
+        "id": "hyundai",
+        "co": "현대해상",
+        "domains": [
+          "hi.co.kr"
+        ],
+        "source": "official",
+        "urls": [
+          "https://direct.hi.co.kr/service.do?m=7435d816d2"
+        ]
+      }
+    ],
+    "fetchedAt": "2026-12-17T09:30:50.191Z",
+    "model": "claude-opus-5-5"
+  },
+  "products": {
+    "db": {
+      "status": "found",
+      "co": "DB손해보험",
+      "name": "프로미 다이렉트 해외여행보험(CM)",
+      "plan": "",
+      "oneLine": "해외여행 중 상해·질병의 해외·국내 의료비, 휴대품 도난·파손, 배상책임 등을 특약으로 선택해 1일부터 89일까지 가입할 수 있고 동반인도 최대 15명까지 함께 가입할 수 있어요.",
+      "source": "official",
+      "url": "https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?searchPdcCd=10543&searchPdcTrtHistCd=00&pdcDvcd=g_ov_trvl",
+      "facts": {
+        "medical": null,
+        "baggage": null,
+        "deduct": {
+          "value": 10000,
+          "quote": "한 품목당 20만원 한도 (자기부담금 1만원)",
+          "url": "https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?searchPdcCd=10543&searchPdcTrtHistCd=00&pdcDvcd=g_ov_trvl"
+        },
+        "liability": null,
+        "delay": null,
+        "repat": null,
+        "maxDays": {
+          "value": 89,
+          "quote": "보험기간 1일 ~89일",
+          "url": "https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?searchPdcCd=10543&searchPdcTrtHistCd=00&pdcDvcd=g_ov_trvl"
+        },
+        "domestic": {
+          "value": 1,
+          "quote": "해외발생사고, 질병의 해외/국내 의료비 보장 해당 특약가입 시, 실손비례 보상",
+          "url": "https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?searchPdcCd=10543&searchPdcTrtHistCd=00&pdcDvcd=g_ov_trvl"
+        }
+      },
+      "note": "페이지에 플랜별 보험가입금액이 나와 있지 않아 의료비·휴대품 총한도·배상책임·지연·구조송환 한도는 확인되지 않아요. 휴대품은 한 품목당 20만원 한도만 적혀 있어요. 페이지에 유니온페이·비자카드 프리미엄 고객용 무료 보험(3일 또는 5일) 안내가 함께 있어요.",
+      "fetchedAt": "2026-12-17T09:29:39.995Z"
+    },
+    "kb": {
+      "status": "found",
+      "co": "KB손해보험",
+      "name": "해외여행보험",
+      "plan": "표준형",
+      "oneLine": "고급형·표준형·실속형 세 플랜으로 나뉘며, 표준형은 항공기·수하물 지연비용과 상해·질병 해외의료비를 보장하는 24개 보장으로 구성돼요.",
+      "source": "press",
+      "url": "https://www.ajunews.com/view/20260724100213220",
+      "facts": {
+        "medical": {
+          "value": 5000,
+          "quote": "표준형 플랜은 항공기·수하물 지연비용을 30만원, 해외의료비는 상해와 질병 각각 5000만원까지 보장한다.",
+          "url": "https://www.ajunews.com/view/20260724100213220"
+        },
+        "baggage": null,
+        "deduct": null,
+        "liability": null,
+        "delay": {
+          "value": 30,
+          "quote": "표준형 플랜은 항공기·수하물 지연비용을 30만원, 해외의료비는 상해와 질병 각각 5000만원까지 보장한다.",
+          "url": "https://www.ajunews.com/view/20260724100213220"
+        },
+        "repat": null,
+        "maxDays": null,
+        "domestic": null
+      },
+      "note": "보험사 상품 페이지가 아니라 2026-07-24 개정 출시 뉴스 기사 내용이에요. 표준형 기준이며, 휴대품·배상책임·구조이송·가입기간·국내의료비는 기사에 나오지 않아요.",
+      "fetchedAt": "2026-12-17T09:29:53.583Z"
+    },
+    "lina": {
+      "status": "found",
+      "co": "라이나손해보험",
+      "name": "해외여행보험",
+      "plan": "",
+      "oneLine": "주거지 출발부터 도착까지 상해·질병 의료비, 휴대품 도난·파손, 배상책임을 특약으로 보장하고 24시간 한국어 긴급지원서비스를 제공해요.",
+      "source": "official",
+      "url": "https://www.chubb.com/kr-kr/personal/overseas-travel-insurance-ii.html",
+      "facts": {
+        "medical": null,
+        "baggage": null,
+        "deduct": {
+          "value": 10000,
+          "quote": "여행 중 소지한 휴대품의 도난, 파손시, 가입금액 내 자기부담금(1만원) 공제 후 보상합니다.",
+          "url": "https://www.chubb.com/kr-kr/personal/overseas-travel-insurance-ii.html"
+        },
+        "liability": null,
+        "delay": null,
+        "repat": null,
+        "maxDays": null,
+        "domestic": null
+      },
+      "note": "페이지에 플랜별 가입금액이 없어 의료비·휴대품 총한도·배상책임 한도는 확인되지 않아요. 휴대품은 개당 20만원(이동통신단말기 10만원) 한도이며 분실은 제외돼요. 배상책임은 사고당 자기부담금 1만원이에요. 긴급의료이송·유해본국송환은 서비스 안내만 있고 보장 금액은 없어요.",
+      "fetchedAt": "2026-12-17T09:30:06.170Z"
+    },
+    "samsung": {
+      "status": "not_found",
+      "note": "페이지를 읽지 못했어요 (비어 있거나 접속이 막혔어요)",
+      "fetchedAt": "2026-12-17T09:30:20.710Z"
+    },
+    "kakaopay": {
+      "status": "found",
+      "co": "카카오페이손해보험",
+      "name": "유플러스와 함께하는 해외여행보험",
+      "plan": "안전한 여행",
+      "oneLine": "해외 의료비, 휴대품 도난·파손, 4시간 이상 항공 지연, 배상책임을 특약으로 보장해요.",
+      "source": "partner",
+      "url": "https://www.lguplus.com/plan/roaming/travel-insurance",
+      "facts": {
+        "medical": {
+          "value": 5000,
+          "quote": "(해외) 상해 의료비 5천만 원 7천만 원 (해외) 질병 의료비 5천만 원 7천만 원",
+          "url": "https://www.lguplus.com/plan/roaming/travel-insurance"
+        },
+        "baggage": {
+          "value": 120,
+          "quote": "(해외) 휴대품 손해 ※ 분실 제외, 개당 20만 원 한도 120만 원 150만 원",
+          "url": "https://www.lguplus.com/plan/roaming/travel-insurance"
+        },
+        "deduct": null,
+        "liability": {
+          "value": 3000,
+          "quote": "(해외) 배상 책임 3천만 원 3천만 원",
+          "url": "https://www.lguplus.com/plan/roaming/travel-insurance"
+        },
+        "delay": {
+          "value": 50,
+          "quote": "(해외) 비행기 출발/수하물 수령 4시간 이상 지연 50만 원 50만 원",
+          "url": "https://www.lguplus.com/plan/roaming/travel-insurance"
+        },
+        "repat": {
+          "value": 5000,
+          "quote": "(해외) 사고 구조/이송비 5천만 원 5천만 원",
+          "url": "https://www.lguplus.com/plan/roaming/travel-insurance"
+        },
+        "maxDays": {
+          "value": 90,
+          "quote": "해외 방문 기간이 90일 이하여야 보험에 가입할 수 있어요.",
+          "url": "https://www.lguplus.com/plan/roaming/travel-insurance"
+        },
+        "domestic": {
+          "value": 1,
+          "quote": "(국내) 상해 급여 의료비 1천만 원 1천만 원",
+          "url": "https://www.lguplus.com/plan/roaming/travel-insurance"
+        }
+      },
+      "note": "LG U+ 제휴 판매 페이지예요. 표의 금액은 '보장(특약 가입 시)' 기준이에요. 휴대품 손해는 분실을 제외하며 물건 1개당 20만 원 한도가 있어요. 자기부담금은 페이지에 적혀 있지 않아요. oneLine 은 할인 홍보 대신 보장 내용으로 사람이 고쳤어요.",
+      "fetchedAt": "2026-12-17T09:30:36.647Z"
+    },
+    "hyundai": {
+      "status": "found",
+      "co": "현대해상",
+      "name": "해외여행보험",
+      "plan": "",
+      "oneLine": "1박2일 짧은 여행부터 최대 3개월 해외 체류까지 가입할 수 있고, 특약으로 휴대품 손해와 지수형 출국항공기 지연 등을 보장해요.",
+      "source": "official",
+      "url": "https://direct.hi.co.kr/service.do?m=7435d816d2",
+      "facts": {
+        "medical": null,
+        "baggage": null,
+        "deduct": {
+          "value": 10000,
+          "quote": "휴대품 손해 보장 자기부담금 1만원, 1개 or 1쌍 20만원 한도/ 특약가입시",
+          "url": "https://direct.hi.co.kr/service.do?m=7435d816d2"
+        },
+        "liability": null,
+        "delay": {
+          "value": 10,
+          "quote": "누적 지연시간에 따른 보험금 2시간 이상 3시간 미만: 4만원 3시간 이상 4시간 미만: 6만원 4시간 이상 6시간 미만: 8만원 6시간 이상 또는 결항: 10만원",
+          "url": "https://direct.hi.co.kr/service.do?m=7435d816d2"
+        },
+        "repat": null,
+        "maxDays": {
+          "value": 90,
+          "quote": "1박2일 짧은 여행부터 최대 3개월 해외살이까지",
+          "url": "https://direct.hi.co.kr/service.do?m=7435d816d2"
+        },
+        "domestic": null
+      },
+      "note": "플랜 구분과 해외 의료비·배상책임·구조송환 한도 금액은 페이지에 없어요. 휴대품은 1개(1쌍)당 20만원 한도만 나와 있고 총한도는 없어요. 지연 값은 지수형 출국항공기지연보장 특약의 최대 정액이고, 4시간 이상 항공기·수하물 지연비용 특약은 금액이 없어요. 페이지 뒷부분의 자동차보험 내용은 제외했어요.",
+      "fetchedAt": "2026-12-17T09:30:50.191Z"
+    }
+  }
+}

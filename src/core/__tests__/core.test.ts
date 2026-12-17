@@ -10,13 +10,21 @@ import {
   premium,
   productSummary,
   renderTemplate,
-  sampleData as data,
+  appData,
+  fromRealProduct,
   type PricedProduct,
+  type Product,
   type RealCase,
+  type RealProduct,
+  testCondition,
   type UserInput,
   usableRealCase,
   won,
 } from '..';
+import fixtures from './fixtures/products.json';
+
+// 로직은 값이 다 채워진 가상 상품으로 확인해요. 실제 상품은 다시 검색하면 값이 바뀌어서 기대값으로 쓰지 않아요.
+const data = { ...appData, products: fixtures.products as Product[] };
 
 // 샘플 조건: 유럽 7일, 22세, 실손 있음
 const sample: UserInput = {
@@ -184,7 +192,7 @@ describe('실제 분쟁 사례', () => {
     expect(c.outcomeLabel).toBe('일부만 받았어요');
     expect(c.source?.url).toBe('https://example.com/case');
     // "이 상품이라면"과 근거 조항은 그대로
-    expect(c.here).toBe('이 상품도 휴대품은 도난·파손만 보상하고 분실은 빠져요.');
+    expect(c.here).toBe('해외여행보험의 휴대품 보장은 보통 도난·파손만 해당하고 분실은 빠져요.');
     expect(c.clauseId).toBe('c_baggage');
   });
   it('검증 안 됨·신뢰도 낮음·못 찾음·내용 빠짐이면 샘플을 그대로 써요', () => {
@@ -212,11 +220,11 @@ describe('실제 분쟁 사례', () => {
 
 describe('buildWarnings', () => {
   it('국내 특약 + 실손 있음 → 중복 경고', () => {
-    expect(buildWarnings(byId('B'), sample, data)).toEqual(['국내 의료비 특약이 내 실손보험과 겹쳐요']);
+    expect(buildWarnings(byId('B'), sample, data)).toEqual(['국내 의료비 보장이 내 실손보험과 겹쳐요']);
   });
   it('실손 모름 → 확인 안내, 미주 + 의료비 낮음 → 한도 경고', () => {
     expect(buildWarnings(byId('B'), { ...sample, silson: 'unknown' }, data)).toEqual([
-      '국내 의료비 특약이 있어요. 실손 가입 여부부터 확인해보세요',
+      '국내 의료비 보장이 있어요. 실손 가입 여부부터 확인해보세요',
     ]);
     expect(buildWarnings(byId('A'), { ...sample, region: 'americas' }, data)).toEqual([
       '미주는 병원비가 비싸요. 의료비 한도가 낮은 편이에요',
@@ -235,7 +243,7 @@ describe('listProducts', () => {
     const f = listProducts(sample, data).find((e) => e.product.id === 'F')!;
     expect(f.product.price).toBe(13130);
     expect(f.cases).toHaveLength(8);
-    expect(f.warnings).toEqual(['국내 의료비 특약이 내 실손보험과 겹쳐요']);
+    expect(f.warnings).toEqual(['국내 의료비 보장이 내 실손보험과 겹쳐요']);
   });
 });
 
@@ -289,8 +297,8 @@ describe('데이터 무결성', () => {
     const tiers = new Set(data.tiers.map((t) => t.key));
     const acts = new Set(data.activities.map((a) => a.key));
     for (const p of data.products) {
-      expect(tiers.has(p.tier)).toBe(true);
-      for (const c of p.covers) expect(acts.has(c)).toBe(true);
+      expect(p.tier && tiers.has(p.tier)).toBe(true);
+      for (const c of p.covers ?? []) expect(acts.has(c)).toBe(true);
     }
   });
   it('상품 id가 겹치지 않아요', () => {
@@ -317,5 +325,54 @@ describe('분쟁 사례 데이터', () => {
   });
   it('모든 상품에 사례가 5건 이상 있어요', () => {
     for (const p of data.products) expect(buildDisputes(p, sample, data).length).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe('실제 상품', () => {
+  const none = { medical: null, baggage: null, deduct: null, liability: null, delay: null, repat: null, maxDays: null, domestic: null };
+  const fact = (value: number) => ({ value, quote: '근거', url: 'https://example.com' });
+  const real = (facts: Partial<RealProduct['facts']>): RealProduct => ({
+    status: 'found', co: '테스트보험', name: '해외여행보험', plan: '표준형', oneLine: '', source: 'official',
+    url: 'https://example.com', fetchedAt: '2026-12-17T00:00:00Z', facts: { ...none, ...facts },
+  });
+  const make = (facts: Partial<RealProduct['facts']>) => fromRealProduct('t', real(facts), { official: '보험사 공식 페이지' })!;
+  const cases = (p: Product, u: UserInput = sample) => buildDisputes(p, u, { ...data, products: [p] });
+
+  it('확인한 값만 쓰고, 나머지와 보험료는 0이 아니라 "확인 필요"예요', () => {
+    const p = make({ deduct: fact(10000) });
+    expect(p).toMatchObject({ name: '해외여행보험 · 표준형', deduct: 10000, medical: null, base: null });
+    expect(p.source).toEqual({ label: '보험사 공식 페이지', url: 'https://example.com', checkedAt: '2026-12-17' });
+    const rows = Object.fromEntries(productSummary({ ...p, price: premium(p, sample, data.config) }, data).map((r) => [r.label, r.value]));
+    expect(rows['자기부담금']).toBe('10,000원');
+    expect(rows['참고 보험료']).toBe('확인 필요');
+    expect(rows['해외 의료비']).toBe('확인 필요');
+  });
+  it('못 찾았거나 확인한 값이 없으면 목록에 넣지 않아요', () => {
+    expect(fromRealProduct('t', { status: 'not_found' }, {})).toBeNull();
+    expect(fromRealProduct('t', real({}), {})).toBeNull();
+  });
+  it('모르는 값으로는 안 맞는 점·경고를 만들지 않고, "보장 없음" 사례도 안 보여줘요', () => {
+    const p = make({ deduct: fact(10000) });
+    const u: UserInput = { ...sample, days: 120, region: 'americas' };
+    expect(fitIssues(p, u, data)).toEqual([]);
+    expect(buildWarnings(p, u, data)).toEqual([]);
+    const got = cases(p, u);
+    expect(got.map((c) => c.id)).not.toContain('nodelay');
+    expect(got.map((c) => c.id)).not.toContain('norepat');
+    expect(got.find((c) => c.id === 'medlimit')!.here).toContain('아직 확인하지 못했어요');
+    expect(got.find((c) => c.id === 'limit')!.here).toContain('10,000원');
+  });
+  it('조건: 모르는 값은 모름이지만, 다른 조건이 거짓이면 거짓이에요', () => {
+    const unknown = { product: 'delay', op: 'gt' as const, value: 0 };
+    expect(testCondition(unknown, { delay: null }, sample)).toBeNull();
+    expect(testCondition({ all: [unknown, { user: 'region', op: 'eq', value: 'asia' }] }, { delay: null }, sample)).toBe(false);
+  });
+  it('data/real-products.json: 앱에 나오는 상품은 출처가 있고, 문장에 빈 값이 없어요', () => {
+    expect(appData.products.length).toBeGreaterThan(0);
+    for (const e of listProducts({ ...sample, days: 120 }, appData)) {
+      expect(e.product.source!.url).toMatch(/^https:\/\//);
+      expect(e.product.source!.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      for (const c of e.cases) expect(c.here).not.toMatch(/^$|null|undefined/);
+    }
   });
 });

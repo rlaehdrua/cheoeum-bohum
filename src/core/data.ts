@@ -1,14 +1,20 @@
-// 앱에 번들되는 샘플 데이터. 실제 공시 약관으로 바꿀 때는 data/*.json 만 교체해요.
+// 앱에 번들되는 데이터. 상품은 검색으로 확인한 실제 상품이고, 약관 문구는 아직 샘플이에요. 바꿀 때는 data/*.json 만 교체해요.
 import clausesJson from '../../data/clauses.json';
 import configJson from '../../data/config.json';
-import productsJson from '../../data/products.json';
 import realCasesJson from '../../data/real-cases.json';
+import realProductsJson from '../../data/real-products.json';
 import rulesJson from '../../data/rules.json';
 import taxonomyJson from '../../data/taxonomy.json';
-import type { Dataset } from './types';
+import { fromRealProduct } from './products';
+import type { Dataset, RealProduct } from './types';
 
-export const sampleData: Dataset = {
-  products: productsJson.products as Dataset['products'],
+const found = realProductsJson.products as Record<string, RealProduct | undefined>;
+
+export const appData: Dataset = {
+  products: realProductsJson._meta.insurers.flatMap(({ id }) => {
+    const r = found[id];
+    return (r && fromRealProduct(id, r, realProductsJson._meta.sources)) || [];
+  }),
   clauses: clausesJson.clauses,
   disputes: rulesJson.disputes as Dataset['disputes'],
   realCases: realCasesJson.cases as Dataset['realCases'],

@@ -19,6 +19,9 @@ export function man(n: number): string {
   return comma(n) + '만 원';
 }
 
+/** 확인하지 못한 값(null) */
+export const UNKNOWN = '확인 필요';
+
 /** 자기부담금: 0이면 "없음" */
 export function deductText(n: number): string {
   return n ? won(n) : '없음';

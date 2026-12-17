@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { decisionSummary } from '@/core';
 import { useTrip } from '@/state/trip';
-import { Badge, Card, CASE_NOTE, DISCLAIMER, Disclaimer, OutlineButton, PrimaryButton, Screen, T, WarnLine } from '@/ui/components';
+import { Badge, Card, CASE_NOTE, PRODUCT_NOTE, Disclaimer, OutlineButton, PrimaryButton, Screen, T, WarnLine } from '@/ui/components';
 import { Icon } from '@/ui/icons';
 import { isHovered, useWide } from '@/ui/layout';
 import { color, radius } from '@/ui/theme';
@@ -150,7 +150,7 @@ export default function Decide() {
     </Pressable>
   );
 
-  const notes = <Disclaimer text={CASE_NOTE + ' ' + DISCLAIMER} />;
+  const notes = <Disclaimer text={CASE_NOTE + ' ' + PRODUCT_NOTE} />;
   const stepOpt = <Stack.Screen options={{ headerRight: () => <T size={13} c={color.textMuted}>4 / 4</T> }} />;
 
   // 웹 넓은 화면: 왼쪽 체크리스트, 오른쪽에 진행 상황과 결정 버튼을 고정해요.

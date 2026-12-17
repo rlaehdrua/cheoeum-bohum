@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'rea
 
 import { won, type ProductEntry } from '@/core';
 import { useTrip } from '@/state/trip';
-import { Badge, Card, DISCLAIMER, Disclaimer, OutlineButton, Screen, T, WarnLine } from '@/ui/components';
+import { Badge, Card, Disclaimer, OutlineButton, PRODUCT_NOTE, Screen, T, WarnLine } from '@/ui/components';
 import { sticky, useWide } from '@/ui/layout';
 import { color, radius } from '@/ui/theme';
 
@@ -34,7 +34,7 @@ function ProductCard({ entry, style }: { entry: ProductEntry; style?: StyleProp<
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 'auto' }}>
         <View style={{ flex: 1 }}>
           <T size={12} c={color.primary}>
-            참고 보험료 {won(q.price)}
+            {q.price === null ? '보험료는 보험사에서 확인해 주세요' : `참고 보험료 ${won(q.price)}`}
           </T>
           {done ? (
             <T size={12} c={color.primaryDeep}>
@@ -79,7 +79,7 @@ export default function Products() {
     <ProductCard key={e.product.id} entry={e} style={wide ? s.gridItem : undefined} />
   ));
 
-  const notes = <Disclaimer text={DISCLAIMER} />;
+  const notes = <Disclaimer text={PRODUCT_NOTE} />;
 
   return (
     <>

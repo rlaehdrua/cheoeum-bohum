@@ -5,10 +5,12 @@ import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
 import { productSummary, won, type Clause, type DisputeCase } from '@/core';
 import { useTrip } from '@/state/trip';
-import { Badge, Card, CASE_NOTE, DISCLAIMER, Disclaimer, PrimaryButton, Screen, T, WarnLine } from '@/ui/components';
+import { Badge, Card, CASE_NOTE, PRODUCT_NOTE, Disclaimer, PrimaryButton, Screen, T, WarnLine } from '@/ui/components';
 import { Icon } from '@/ui/icons';
 import { sticky, useWide } from '@/ui/layout';
 import { color, radius } from '@/ui/theme';
+
+const openSource = (url: string) => Linking.openURL(url);
 
 type Tab = 'cases' | 'summary' | 'clauses';
 
@@ -190,7 +192,7 @@ export default function ProductDetail() {
   const head = (
     <View style={{ gap: 6, flex: wide ? 1 : undefined }}>
       <T size={13} c={color.textMuted}>
-        {q.co} · {tierLabel}
+        {[q.co, tierLabel].filter(Boolean).join(' · ')}
       </T>
       <T w="bold" size={wide ? 28 : 22} accessibilityRole="header">
         {q.name}
@@ -199,8 +201,16 @@ export default function ProductDetail() {
         {q.oneLine}
       </T>
       <T size={13} c={color.primary}>
-        참고 보험료 {won(q.price)}
+        {q.price === null ? '보험료는 보험사에서 확인해 주세요' : `참고 보험료 ${won(q.price)}`}
       </T>
+      {q.source ? (
+        <Pressable accessibilityRole="link" onPress={() => openSource(q.source!.url)} style={s.link}>
+          <T w="semibold" size={13} c={color.primaryDeep}>
+            출처: {q.source.label} ({q.source.checkedAt} 확인)
+          </T>
+          <Icon name="chevronRight" size={16} color={color.primaryDeep} />
+        </Pressable>
+      ) : null}
     </View>
   );
 
@@ -222,7 +232,7 @@ export default function ProductDetail() {
   const casesBlock = (
     <View style={{ gap: 10 }}>
       <T size={13} c={color.textMuted} lh={1.5}>
-        이 상품에 가입한 사람이 겪기 쉬운 분쟁이에요. 키워드를 누르면 사례가 펼쳐져요. 주황색은 내 조건에서 특히 생기기 쉬운 사례예요. {CASE_NOTE}
+        해외여행보험에서 자주 생기는 분쟁을 이 상품의 보장에 맞춰 골랐어요. 키워드를 누르면 사례가 펼쳐져요. 주황색은 내 조건에서 특히 생기기 쉬운 사례예요. {CASE_NOTE}
       </T>
       {cases.map((c, i) => (
         <CaseCard
@@ -316,7 +326,7 @@ export default function ProductDetail() {
           </View>
         </View>
         <View style={{ alignSelf: 'flex-end', minWidth: 280 }}>{decideButton}</View>
-        <Disclaimer text={DISCLAIMER} />
+        <Disclaimer text={PRODUCT_NOTE} />
       </Screen>
     );
   }
@@ -349,7 +359,7 @@ export default function ProductDetail() {
       {tab === 'cases' ? casesBlock : null}
       {tab === 'summary' ? summaryBlock : null}
       {tab === 'clauses' ? clausesBlock : null}
-      <Disclaimer text={DISCLAIMER} />
+      <Disclaimer text={PRODUCT_NOTE} />
     </Screen>
   );
 }

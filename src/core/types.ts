@@ -1,36 +1,78 @@
 // 처음보험 도메인 타입. UI·React와 무관한 순수 데이터 모양이에요.
-// 단위는 data/products.json 의 _meta.units 를 따라요.
+// 단위는 data/real-products.json 의 _meta.units 를 따라요.
 
 export type TierKey = 'basic' | 'standard' | 'premium';
 export type RegionKey = 'asia' | 'europe' | 'americas';
 export type ActivityKey = 'ski' | 'scuba' | 'sky';
 export type Silson = 'yes' | 'no' | 'unknown';
 
+/** null 은 "아직 확인하지 못했어요"라는 뜻이에요. 0(보장 없음)과 달라요. */
 export interface Product {
   id: string;
   co: string;
   name: string;
-  tier: TierKey;
+  tier: TierKey | null;
   /** 원. 아시아·7일·30세 미만 기준 */
-  base: number;
+  base: number | null;
   /** 만 원 */
-  medical: number;
+  medical: number | null;
   /** 만 원 */
-  baggage: number;
+  baggage: number | null;
   /** 원 */
-  deduct: number;
+  deduct: number | null;
   /** 만 원 */
-  liability: number;
+  liability: number | null;
   /** 만 원 */
-  delay: number;
+  delay: number | null;
   /** 의료 후송, 만 원 */
-  repat: number;
+  repat: number | null;
   /** 일 */
-  maxDays: number;
-  /** 국내 의료비 특약 포함 여부 */
-  domestic: boolean;
-  covers: ActivityKey[];
+  maxDays: number | null;
+  /** 국내 의료비 보장(특약 포함) 여부 */
+  domestic: boolean | null;
+  covers: ActivityKey[] | null;
   oneLine: string;
+  /** 상품 정보를 확인한 페이지 */
+  source?: ProductSource;
+}
+
+export interface ProductSource {
+  /** 보험사 공식 페이지 / 제휴 판매 페이지 / 언론 보도 */
+  label: string;
+  url: string;
+  /** 확인한 날 YYYY-MM-DD */
+  checkedAt: string;
+}
+
+/** data/real-products.json 에서 근거 문장을 확인한 값 하나 */
+export interface ProductFact {
+  value: number;
+  quote: string;
+  url: string;
+}
+
+export type ProductFactKey =
+  | 'medical'
+  | 'baggage'
+  | 'deduct'
+  | 'liability'
+  | 'delay'
+  | 'repat'
+  | 'maxDays'
+  | 'domestic';
+
+/** data/real-products.json 의 한 항목. scripts/fetch-products.mjs 가 채워요. */
+export interface RealProduct {
+  status: 'found' | 'not_found';
+  co?: string;
+  name?: string;
+  /** 고른 플랜. 없으면 빈 문자열 */
+  plan?: string;
+  oneLine?: string;
+  source?: string;
+  url?: string;
+  facts?: Record<ProductFactKey, ProductFact | null>;
+  fetchedAt?: string;
 }
 
 export interface Clause {
@@ -85,6 +127,8 @@ export interface DisputeRule {
   insurer: TextPart[];
   /** 이 상품이라면 */
   here: TextPart[];
+  /** showIf 에 쓰인 상품 값을 확인하지 못했을 때 here 대신 쓰는 문장. 없으면 그 사례를 보여주지 않아요. */
+  unknown?: TextPart[];
   /** 가입 전 확인 문장 (가입 결정 체크리스트) */
   check: string;
   /** 실제 사례를 찾을 때 쓰는 검색 힌트 (scripts/fetch-cases.mjs) */
@@ -171,8 +215,8 @@ export interface UserInput {
 }
 
 export interface PricedProduct extends Product {
-  /** 참고 보험료, 원 */
-  price: number;
+  /** 참고 보험료, 원. 실제 상품은 보험사에서만 알 수 있어서 null 이에요. */
+  price: number | null;
 }
 
 /** 한 상품에서 생길 수 있는 분쟁 사례 (문장 템플릿을 채운 결과) */

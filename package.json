@@ -47,7 +47,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "export:web": "expo export --platform web",
-    "fetch:cases": "node --env-file-if-exists=.env.local scripts/fetch-cases.mjs"
+    "fetch:cases": "node --env-file-if-exists=.env.local scripts/fetch-cases.mjs",
+    "fetch:products": "node --env-file-if-exists=.env.local scripts/fetch-products.mjs"
   },
   "private": true
 }
