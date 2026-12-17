@@ -1,69 +1,89 @@
 {
   "_meta": {
-    "note": "npm run fetch:products 가 채워요. insurers 는 찾을 보험사 목록이에요 (순위가 아니라 가나다순). 출처 페이지에서 근거 문장을 확인한 값만 들어가고, 확인하지 못한 값은 null 이에요. 앱에는 확인된 값이 하나라도 있는 상품만 나와요.",
+    "note": "npm run fetch:products 또는 실시간 서버(npm run live)가 채워요. insurers 는 찾을 보험사 목록이에요 (순위가 아니라 가나다순). 출처 페이지에서 근거 문장을 확인한 값만 들어가고, 확인하지 못한 값은 null 이에요. 앱은 null 을 다른 보험사 값으로 채우고 '예시'라고 표시해요 (src/core/products.ts 의 fillEstimates).",
     "units": {
       "medical·baggage·liability·delay·repat": "만 원",
       "deduct": "원",
       "maxDays": "일 (3개월은 90)",
-      "domestic": "1 있음 / 0 없음"
+      "domestic": "1 있음 / 0 없음",
+      "premium": "원 (보험다모아 공시: 만 30세 남성, 표준보장)"
     },
     "sources": {
       "official": "보험사 공식 페이지",
       "partner": "제휴 판매 페이지",
-      "press": "언론 보도"
+      "press": "언론 보도",
+      "disclosure": "보험다모아 공시를 정리한 글",
+      "web": "비교·후기 글"
     },
     "insurers": [
       {
         "id": "db",
         "co": "DB손해보험",
         "domains": [
-          "directdb.co.kr"
+          "directdb.co.kr",
+          "idbins.com"
         ],
-        "source": "official",
-        "urls": [
-          "https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?searchPdcCd=10543&searchPdcTrtHistCd=00&pdcDvcd=g_ov_trvl"
+        "pages": [
+          {
+            "url": "https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?searchPdcCd=10543&searchPdcTrtHistCd=00&pdcDvcd=g_ov_trvl",
+            "type": "official"
+          },
+          {
+            "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+            "type": "disclosure"
+          }
         ]
       },
       {
         "id": "kb",
         "co": "KB손해보험",
         "domains": [
-          "ajunews.com"
+          "kbinsure.co.kr"
         ],
-        "source": "press",
-        "urls": [
-          "https://www.ajunews.com/view/20260724100213220"
+        "pages": [
+          {
+            "url": "https://www.ajunews.com/view/20260724100213220",
+            "type": "press"
+          },
+          {
+            "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+            "type": "disclosure"
+          }
         ]
       },
       {
         "id": "lina",
         "co": "라이나손해보험",
         "domains": [
-          "chubb.com"
+          "chubb.com",
+          "acedirect.co.kr"
         ],
-        "source": "official",
-        "urls": [
-          "https://www.chubb.com/kr-kr/personal/overseas-travel-insurance-ii.html"
+        "pages": [
+          {
+            "url": "https://m.acedirect.co.kr/jsp/directM/trip/overseas/overseas1.jsp",
+            "type": "official"
+          },
+          {
+            "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+            "type": "disclosure"
+          }
         ]
-      },
-      {
-        "id": "samsung",
-        "co": "삼성화재",
-        "domains": [
-          "samsungfire.com"
-        ],
-        "source": "official",
-        "urls": []
       },
       {
         "id": "kakaopay",
         "co": "카카오페이손해보험",
         "domains": [
-          "lguplus.com"
+          "kakaopayinscorp.co.kr"
         ],
-        "source": "partner",
-        "urls": [
-          "https://www.lguplus.com/plan/roaming/travel-insurance"
+        "pages": [
+          {
+            "url": "https://www.lguplus.com/plan/roaming/travel-insurance",
+            "type": "partner"
+          },
+          {
+            "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+            "type": "disclosure"
+          }
         ]
       },
       {
@@ -72,14 +92,28 @@
         "domains": [
           "hi.co.kr"
         ],
-        "source": "official",
-        "urls": [
-          "https://direct.hi.co.kr/service.do?m=7435d816d2"
+        "pages": [
+          {
+            "url": "https://direct.hi.co.kr/service.do?m=7435d816d2",
+            "type": "official"
+          },
+          {
+            "url": "https://krtraveler.com/%ED%98%84%EB%8C%80%ED%95%B4%EC%83%81-%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8-%EC%97%AC%ED%96%89%EC%9E%90%EB%B3%B4%ED%97%98/",
+            "type": "web"
+          },
+          {
+            "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+            "type": "disclosure"
+          }
         ]
       }
     ],
-    "fetchedAt": "2026-12-17T09:30:50.191Z",
-    "model": "claude-opus-5-5"
+    "fetchedAt": "2026-12-17T09:52:35.583Z",
+    "model": "claude-opus-5-5",
+    "blocked": [
+      "kbinsure.co.kr",
+      "samsungfire.com"
+    ]
   },
   "products": {
     "db": {
@@ -87,16 +121,27 @@
       "co": "DB손해보험",
       "name": "프로미 다이렉트 해외여행보험(CM)",
       "plan": "",
-      "oneLine": "해외여행 중 상해·질병의 해외·국내 의료비, 휴대품 도난·파손, 배상책임 등을 특약으로 선택해 1일부터 89일까지 가입할 수 있고 동반인도 최대 15명까지 함께 가입할 수 있어요.",
+      "oneLine": "해외여행 중 상해·질병의 해외·국내 의료비와 휴대품 도난·파손, 배상책임, 항공기·수하물 지연, 중대사고 구조송환비용 등을 특약으로 골라 보장해요.",
       "source": "official",
       "url": "https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?searchPdcCd=10543&searchPdcTrtHistCd=00&pdcDvcd=g_ov_trvl",
       "facts": {
-        "medical": null,
-        "baggage": null,
+        "medical": {
+          "value": 3000,
+          "quote": "DB손해보험 다이렉트 최대 3,000만 원 최대 100만 원 (개당 20만 원)",
+          "url": "https://news.jkn.co.kr/post/1007082",
+          "source": "web"
+        },
+        "baggage": {
+          "value": 100,
+          "quote": "DB손해보험 다이렉트 최대 3,000만 원 최대 100만 원 (개당 20만 원)",
+          "url": "https://news.jkn.co.kr/post/1007082",
+          "source": "web"
+        },
         "deduct": {
           "value": 10000,
           "quote": "한 품목당 20만원 한도 (자기부담금 1만원)",
-          "url": "https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?searchPdcCd=10543&searchPdcTrtHistCd=00&pdcDvcd=g_ov_trvl"
+          "url": "https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?searchPdcCd=10543&searchPdcTrtHistCd=00&pdcDvcd=g_ov_trvl",
+          "source": "official"
         },
         "liability": null,
         "delay": null,
@@ -104,30 +149,45 @@
         "maxDays": {
           "value": 89,
           "quote": "보험기간 1일 ~89일",
-          "url": "https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?searchPdcCd=10543&searchPdcTrtHistCd=00&pdcDvcd=g_ov_trvl"
+          "url": "https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?searchPdcCd=10543&searchPdcTrtHistCd=00&pdcDvcd=g_ov_trvl",
+          "source": "official"
+        },
+        "premium": {
+          "value": 4130,
+          "quote": "11 DB손보 프로미 다이렉트 해외여행보험 4,130원 19~79",
+          "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+          "source": "disclosure"
         },
         "domestic": {
           "value": 1,
           "quote": "해외발생사고, 질병의 해외/국내 의료비 보장 해당 특약가입 시, 실손비례 보상",
-          "url": "https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?searchPdcCd=10543&searchPdcTrtHistCd=00&pdcDvcd=g_ov_trvl"
+          "url": "https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?searchPdcCd=10543&searchPdcTrtHistCd=00&pdcDvcd=g_ov_trvl",
+          "source": "official"
         }
       },
-      "note": "페이지에 플랜별 보험가입금액이 나와 있지 않아 의료비·휴대품 총한도·배상책임·지연·구조송환 한도는 확인되지 않아요. 휴대품은 한 품목당 20만원 한도만 적혀 있어요. 페이지에 유니온페이·비자카드 프리미엄 고객용 무료 보험(3일 또는 5일) 안내가 함께 있어요.",
-      "fetchedAt": "2026-12-17T09:29:39.995Z"
+      "extra": [
+        {
+          "url": "https://news.jkn.co.kr/post/1007082",
+          "type": "web"
+        }
+      ],
+      "note": "페이지에 플랜별 가입금액이 나오지 않아 의료비·배상책임·지연·구조송환 한도는 비워 두었어요. 휴대품은 한 품목당 20만원 한도만 있고 총한도는 없어요. 보험기간은 가입안내의 1일~89일을 썼으며, 다른 곳에는 '최대 3개월'로도 적혀 있어요. 비교 글의 표준보장 금액(의료비 각 1,000만원 등)은 공시 비교 조건이라 상품 한도로 쓰지 않았어요. 페이지의 카드사 무료보험 안내는 별도 서비스예요. [추가 검색: 표준] 투어모즈의 두 DB손해보험 상품 페이지(프로미 해외여행보험Ⅳ, 해외여행자보험)는 '현재 판매중인 상품이 아닙니다'로 표시되어 값을 쓰지 않았어요. 값은 재경일보 2026.10.04 기사의 보험사별 비교표(30대, 4박5일, 표준 플랜 기준)에서 가져왔고, 의료비·휴대품 한도가 '최대'로 표기되어 있어요. 기사 보험료(약 8,000원~12,000원)는 보험다모아 공시가 아니어서 premium은 비웠어요.",
+      "fetchedAt": "2026-12-17T09:51:13.690Z"
     },
     "kb": {
       "status": "found",
       "co": "KB손해보험",
       "name": "해외여행보험",
       "plan": "표준형",
-      "oneLine": "고급형·표준형·실속형 세 플랜으로 나뉘며, 표준형은 항공기·수하물 지연비용과 상해·질병 해외의료비를 보장하는 24개 보장으로 구성돼요.",
+      "oneLine": "고급형·표준형·실속형 세 플랜으로 나뉘고, 플랜별 보장 개수를 26개·24개·17개로 달리 구성한 해외여행보험이에요.",
       "source": "press",
       "url": "https://www.ajunews.com/view/20260724100213220",
       "facts": {
         "medical": {
           "value": 5000,
           "quote": "표준형 플랜은 항공기·수하물 지연비용을 30만원, 해외의료비는 상해와 질병 각각 5000만원까지 보장한다.",
-          "url": "https://www.ajunews.com/view/20260724100213220"
+          "url": "https://www.ajunews.com/view/20260724100213220",
+          "source": "press"
         },
         "baggage": null,
         "deduct": null,
@@ -135,126 +195,221 @@
         "delay": {
           "value": 30,
           "quote": "표준형 플랜은 항공기·수하물 지연비용을 30만원, 해외의료비는 상해와 질병 각각 5000만원까지 보장한다.",
-          "url": "https://www.ajunews.com/view/20260724100213220"
+          "url": "https://www.ajunews.com/view/20260724100213220",
+          "source": "press"
         },
         "repat": null,
         "maxDays": null,
+        "premium": {
+          "value": 2120,
+          "quote": "1 KB손보 KB해외여행보험_다이렉트플랜 2,120원 19~79",
+          "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+          "source": "disclosure"
+        },
         "domestic": null
       },
-      "note": "보험사 상품 페이지가 아니라 2026-07-24 개정 출시 뉴스 기사 내용이에요. 표준형 기준이며, 휴대품·배상책임·구조이송·가입기간·국내의료비는 기사에 나오지 않아요.",
-      "fetchedAt": "2026-12-17T09:29:53.583Z"
+      "extra": [],
+      "note": "보장 금액은 2026-07-24 개정 출시 보도기사 기준이에요. 보험료는 보험다모아 공시를 옮긴 표의 'KB해외여행보험_다이렉트플랜' 금액이며, 만 30세 남성·표준보장(휴대품 20만원 등) 기준이라 표준형 플랜의 보험료와는 다를 수 있어요. 휴대품·배상책임·구조송환 등 나머지 항목의 표준형 플랜 금액은 페이지에 없어요.",
+      "fetchedAt": "2026-12-17T09:46:14.393Z"
     },
     "lina": {
       "status": "found",
       "co": "라이나손해보험",
-      "name": "해외여행보험",
-      "plan": "",
-      "oneLine": "주거지 출발부터 도착까지 상해·질병 의료비, 휴대품 도난·파손, 배상책임을 특약으로 보장하고 24시간 한국어 긴급지원서비스를 제공해요.",
+      "name": "Chubb 해외여행보험",
+      "plan": "고급형",
+      "oneLine": "상해사망·후유장해를 기본으로 해외·국내 의료비, 휴대품손해, 배상책임, 항공기·수하물 지연, 중대사고 구조송환비용 등을 특약으로 골라 보장해요.",
       "source": "official",
-      "url": "https://www.chubb.com/kr-kr/personal/overseas-travel-insurance-ii.html",
+      "url": "https://m.acedirect.co.kr/jsp/directM/trip/overseas/overseas1.jsp",
       "facts": {
-        "medical": null,
-        "baggage": null,
+        "medical": {
+          "value": 5000,
+          "quote": "해외의료비(상해_해외여행실손_기본) 5,000만원 1,540원",
+          "url": "https://m.acedirect.co.kr/jsp/directM/trip/overseas/overseas1.jsp",
+          "source": "official"
+        },
+        "baggage": {
+          "value": 100,
+          "quote": "해외여행중휴대품손해(분실제외,자기부담금1만원,보상한도개당20만원(단,이동통신단말기10만원)) 100만원 2,998원",
+          "url": "https://m.acedirect.co.kr/jsp/directM/trip/overseas/overseas1.jsp",
+          "source": "official"
+        },
         "deduct": {
           "value": 10000,
-          "quote": "여행 중 소지한 휴대품의 도난, 파손시, 가입금액 내 자기부담금(1만원) 공제 후 보상합니다.",
-          "url": "https://www.chubb.com/kr-kr/personal/overseas-travel-insurance-ii.html"
+          "quote": "해외여행중 휴대품손해(분실제외, 자기부담금1만원",
+          "url": "https://m.acedirect.co.kr/jsp/directM/trip/overseas/overseas1.jsp",
+          "source": "official"
         },
-        "liability": null,
-        "delay": null,
-        "repat": null,
-        "maxDays": null,
-        "domestic": null
+        "liability": {
+          "value": 3000,
+          "quote": "해외여행중배상책임(자기부담금1만원) 3,000만원 53원",
+          "url": "https://m.acedirect.co.kr/jsp/directM/trip/overseas/overseas1.jsp",
+          "source": "official"
+        },
+        "delay": {
+          "value": 20,
+          "quote": "항공기 및 수하물 지연에 따른 추가비용 20만원 534원",
+          "url": "https://m.acedirect.co.kr/jsp/directM/trip/overseas/overseas1.jsp",
+          "source": "official"
+        },
+        "repat": {
+          "value": 5000,
+          "quote": "해외여행중중대사고 구조송환비용 (자기부담금: 사고(질병)당 10만원 공제후 20%) 5,000만원 921원",
+          "url": "https://m.acedirect.co.kr/jsp/directM/trip/overseas/overseas1.jsp",
+          "source": "official"
+        },
+        "maxDays": {
+          "value": 90,
+          "quote": "보험기간 2일 ~ 최대 3개월",
+          "url": "https://m.acedirect.co.kr/jsp/directM/trip/overseas/overseas1.jsp",
+          "source": "official"
+        },
+        "premium": {
+          "value": 8530,
+          "quote": "13 라이나손보(Chubb) Chubb 해외여행보험 8,530원 19~79",
+          "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+          "source": "disclosure"
+        },
+        "domestic": {
+          "value": 1,
+          "quote": "국내의료비(상해급여_입원_해외여행실손_기본) 5,000만원 542원",
+          "url": "https://m.acedirect.co.kr/jsp/directM/trip/overseas/overseas1.jsp",
+          "source": "official"
+        }
       },
-      "note": "페이지에 플랜별 가입금액이 없어 의료비·휴대품 총한도·배상책임 한도는 확인되지 않아요. 휴대품은 개당 20만원(이동통신단말기 10만원) 한도이며 분실은 제외돼요. 배상책임은 사고당 자기부담금 1만원이에요. 긴급의료이송·유해본국송환은 서비스 안내만 있고 보장 금액은 없어요.",
-      "fetchedAt": "2026-12-17T09:30:06.170Z"
-    },
-    "samsung": {
-      "status": "not_found",
-      "note": "페이지를 읽지 못했어요 (비어 있거나 접속이 막혔어요)",
-      "fetchedAt": "2026-12-17T09:30:20.710Z"
+      "extra": [],
+      "note": "페이지에는 고급형 플랜의 가입금액만 자세히 나와 있어 고급형 기준으로 정리했어요. 보험료(8,530원)는 인포다이브 글에 옮겨진 보험다모아 공시(만 30세 남성, 표준보장) 값이에요.",
+      "fetchedAt": "2026-12-17T09:52:14.192Z"
     },
     "kakaopay": {
       "status": "found",
       "co": "카카오페이손해보험",
       "name": "유플러스와 함께하는 해외여행보험",
       "plan": "안전한 여행",
-      "oneLine": "해외 의료비, 휴대품 도난·파손, 4시간 이상 항공 지연, 배상책임을 특약으로 보장해요.",
+      "oneLine": "해외 상해·질병 의료비, 휴대품 손해, 구조·이송비, 항공기 지연, 배상책임과 귀국 후 국내 의료비까지 보장해요.",
       "source": "partner",
       "url": "https://www.lguplus.com/plan/roaming/travel-insurance",
       "facts": {
         "medical": {
           "value": 5000,
           "quote": "(해외) 상해 의료비 5천만 원 7천만 원 (해외) 질병 의료비 5천만 원 7천만 원",
-          "url": "https://www.lguplus.com/plan/roaming/travel-insurance"
+          "url": "https://www.lguplus.com/plan/roaming/travel-insurance",
+          "source": "partner"
         },
         "baggage": {
           "value": 120,
           "quote": "(해외) 휴대품 손해 ※ 분실 제외, 개당 20만 원 한도 120만 원 150만 원",
-          "url": "https://www.lguplus.com/plan/roaming/travel-insurance"
+          "url": "https://www.lguplus.com/plan/roaming/travel-insurance",
+          "source": "partner"
         },
         "deduct": null,
         "liability": {
           "value": 3000,
           "quote": "(해외) 배상 책임 3천만 원 3천만 원",
-          "url": "https://www.lguplus.com/plan/roaming/travel-insurance"
+          "url": "https://www.lguplus.com/plan/roaming/travel-insurance",
+          "source": "partner"
         },
         "delay": {
           "value": 50,
           "quote": "(해외) 비행기 출발/수하물 수령 4시간 이상 지연 50만 원 50만 원",
-          "url": "https://www.lguplus.com/plan/roaming/travel-insurance"
+          "url": "https://www.lguplus.com/plan/roaming/travel-insurance",
+          "source": "partner"
         },
         "repat": {
           "value": 5000,
           "quote": "(해외) 사고 구조/이송비 5천만 원 5천만 원",
-          "url": "https://www.lguplus.com/plan/roaming/travel-insurance"
+          "url": "https://www.lguplus.com/plan/roaming/travel-insurance",
+          "source": "partner"
         },
         "maxDays": {
           "value": 90,
           "quote": "해외 방문 기간이 90일 이하여야 보험에 가입할 수 있어요.",
-          "url": "https://www.lguplus.com/plan/roaming/travel-insurance"
+          "url": "https://www.lguplus.com/plan/roaming/travel-insurance",
+          "source": "partner"
+        },
+        "premium": {
+          "value": 4120,
+          "quote": "10 카카오페이손해보험 해외여행보험 4,120원 19~79",
+          "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+          "source": "disclosure"
         },
         "domestic": {
           "value": 1,
           "quote": "(국내) 상해 급여 의료비 1천만 원 1천만 원",
-          "url": "https://www.lguplus.com/plan/roaming/travel-insurance"
+          "url": "https://www.lguplus.com/plan/roaming/travel-insurance",
+          "source": "partner"
         }
       },
-      "note": "LG U+ 제휴 판매 페이지예요. 표의 금액은 '보장(특약 가입 시)' 기준이에요. 휴대품 손해는 분실을 제외하며 물건 1개당 20만 원 한도가 있어요. 자기부담금은 페이지에 적혀 있지 않아요. oneLine 은 할인 홍보 대신 보장 내용으로 사람이 고쳤어요.",
-      "fetchedAt": "2026-12-17T09:30:36.647Z"
+      "extra": [],
+      "note": "LG U+ 제휴 페이지의 상품으로, 두 플랜(안전한 여행/든든한 여행) 중 낮은 쪽인 안전한 여행 기준이에요. 휴대품 손해는 분실 제외, 개당 20만 원 한도예요. 자기부담금은 적혀 있지 않아요. 참고 보험료는 별도 비교글의 보험다모아 공시 '카카오페이손해보험 해외여행보험' 금액이라 제휴 상품과 같은 상품인지는 확인이 필요해요.",
+      "fetchedAt": "2026-12-17T09:52:35.583Z"
     },
     "hyundai": {
       "status": "found",
       "co": "현대해상",
-      "name": "해외여행보험",
-      "plan": "",
-      "oneLine": "1박2일 짧은 여행부터 최대 3개월 해외 체류까지 가입할 수 있고, 특약으로 휴대품 손해와 지수형 출국항공기 지연 등을 보장해요.",
+      "name": "다이렉트 해외여행보험",
+      "plan": "스탠다드",
+      "oneLine": "1박2일 단기 여행부터 최대 3개월 체류까지 가입할 수 있고, 지수형 출국항공기 지연보장 특약으로 지연시간에 따라 정액 보험금을 지급해요.",
       "source": "official",
       "url": "https://direct.hi.co.kr/service.do?m=7435d816d2",
       "facts": {
-        "medical": null,
-        "baggage": null,
+        "medical": {
+          "value": 3000,
+          "quote": "3) 해외 발생 의료 실비 상해 및 질병 1,000 3,000 5,000",
+          "url": "https://krtraveler.com/%ED%98%84%EB%8C%80%ED%95%B4%EC%83%81-%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8-%EC%97%AC%ED%96%89%EC%9E%90%EB%B3%B4%ED%97%98/",
+          "source": "web"
+        },
+        "baggage": {
+          "value": 100,
+          "quote": "7) 휴대품 손해 (분실 제외) 50 100 200",
+          "url": "https://krtraveler.com/%ED%98%84%EB%8C%80%ED%95%B4%EC%83%81-%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8-%EC%97%AC%ED%96%89%EC%9E%90%EB%B3%B4%ED%97%98/",
+          "source": "web"
+        },
         "deduct": {
           "value": 10000,
-          "quote": "휴대품 손해 보장 자기부담금 1만원, 1개 or 1쌍 20만원 한도/ 특약가입시",
-          "url": "https://direct.hi.co.kr/service.do?m=7435d816d2"
+          "quote": "휴대품 손해 보장 자기부담금 1만원, 1개 or 1쌍 20만원 한도",
+          "url": "https://direct.hi.co.kr/service.do?m=7435d816d2",
+          "source": "official"
         },
-        "liability": null,
+        "liability": {
+          "value": 2000,
+          "quote": "4) 일괄 배상 1,000 2,000 3,000",
+          "url": "https://krtraveler.com/%ED%98%84%EB%8C%80%ED%95%B4%EC%83%81-%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8-%EC%97%AC%ED%96%89%EC%9E%90%EB%B3%B4%ED%97%98/",
+          "source": "web"
+        },
         "delay": {
           "value": 10,
           "quote": "누적 지연시간에 따른 보험금 2시간 이상 3시간 미만: 4만원 3시간 이상 4시간 미만: 6만원 4시간 이상 6시간 미만: 8만원 6시간 이상 또는 결항: 10만원",
-          "url": "https://direct.hi.co.kr/service.do?m=7435d816d2"
+          "url": "https://direct.hi.co.kr/service.do?m=7435d816d2",
+          "source": "official"
         },
-        "repat": null,
+        "repat": {
+          "value": 3000,
+          "quote": "5) 중대사고 구조송환 비용 등 (7일 이상) 1,000 3,000 5,000",
+          "url": "https://krtraveler.com/%ED%98%84%EB%8C%80%ED%95%B4%EC%83%81-%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8-%EC%97%AC%ED%96%89%EC%9E%90%EB%B3%B4%ED%97%98/",
+          "source": "web"
+        },
         "maxDays": {
           "value": 90,
           "quote": "1박2일 짧은 여행부터 최대 3개월 해외살이까지",
-          "url": "https://direct.hi.co.kr/service.do?m=7435d816d2"
+          "url": "https://direct.hi.co.kr/service.do?m=7435d816d2",
+          "source": "official"
         },
-        "domestic": null
+        "premium": {
+          "value": 3300,
+          "quote": "5 현대해상 현대해상다이렉트 해외여행보험 3,300원 19~80",
+          "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+          "source": "disclosure"
+        },
+        "domestic": {
+          "value": 1,
+          "quote": "8) 국내 실손의료비 상해, 질병 & 급여, 비급여 3,000 3,000 5,000",
+          "url": "https://krtraveler.com/%ED%98%84%EB%8C%80%ED%95%B4%EC%83%81-%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8-%EC%97%AC%ED%96%89%EC%9E%90%EB%B3%B4%ED%97%98/",
+          "source": "web"
+        }
       },
-      "note": "플랜 구분과 해외 의료비·배상책임·구조송환 한도 금액은 페이지에 없어요. 휴대품은 1개(1쌍)당 20만원 한도만 나와 있고 총한도는 없어요. 지연 값은 지수형 출국항공기지연보장 특약의 최대 정액이고, 4시간 이상 항공기·수하물 지연비용 특약은 금액이 없어요. 페이지 뒷부분의 자동차보험 내용은 제외했어요.",
-      "fetchedAt": "2026-12-17T09:30:50.191Z"
+      "extra": [],
+      "note": "플랜별 보장금액(의료비·휴대품·배상·구조송환·국내실손)은 공식 페이지가 아닌 제3자 블로그(krtraveler) 표의 스탠다드 플랜 값이에요. 항공기 지연은 공식 페이지의 지수형 특약 최대 정액(10만원)을 썼으며, 블로그 표의 실손형 항공기 및 수하물 지연비용은 20만원이에요. 휴대품은 1개(1쌍)당 20만원 한도가 따로 있어요. 대부분 담보가 특약 가입 시 보장돼요.",
+      "fetchedAt": "2026-12-17T09:50:16.684Z"
     }
   }
 }

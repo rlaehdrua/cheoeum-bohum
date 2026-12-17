@@ -2,7 +2,7 @@
 import { router, Stack } from 'expo-router';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { won, type ProductEntry } from '@/core';
+import { priceText, type ProductEntry } from '@/core';
 import { useTrip } from '@/state/trip';
 import { Badge, Card, Disclaimer, OutlineButton, PRODUCT_NOTE, Screen, T, WarnLine } from '@/ui/components';
 import { sticky, useWide } from '@/ui/layout';
@@ -21,6 +21,7 @@ function ProductCard({ entry, style }: { entry: ProductEntry; style?: StyleProp<
           {q.co}
         </T>
         {tier ? <Badge label={tier} tone="neutral" /> : null}
+        {q.estimated?.length ? <Badge label="예시 포함" tone="neutral" /> : null}
       </View>
       <T w="bold" size={17}>
         {q.name}
@@ -34,7 +35,7 @@ function ProductCard({ entry, style }: { entry: ProductEntry; style?: StyleProp<
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 'auto' }}>
         <View style={{ flex: 1 }}>
           <T size={12} c={color.primary}>
-            {q.price === null ? '보험료는 보험사에서 확인해 주세요' : `참고 보험료 ${won(q.price)}`}
+            {priceText(q)}
           </T>
           {done ? (
             <T size={12} c={color.primaryDeep}>
@@ -45,6 +46,37 @@ function ProductCard({ entry, style }: { entry: ProductEntry; style?: StyleProp<
         <OutlineButton label="분쟁 사례 보기" style={{ minWidth: 140 }} onPress={() => router.push(`/product/${q.id}`)} />
       </View>
     </Card>
+  );
+}
+
+function LiveBar() {
+  const { live } = useTrip();
+  const at = live.checkedAt ? new Date(live.checkedAt) : null;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const when = at ? `${at.getMonth() + 1}월 ${at.getDate()}일 ${pad(at.getHours())}:${pad(at.getMinutes())}` : '';
+  const text = live.refreshing
+    ? `실시간으로 확인하고 있어요${live.checking ? ` (${live.checking})` : ''}`
+    : live.connected
+      ? `${when}에 확인한 정보예요`
+      : `${when}에 저장한 정보예요 (실시간 연결 안 됨)`;
+  return (
+    <View accessibilityLiveRegion="polite">
+      <T w="semibold" size={13} c={color.textSub} lh={1.5}>
+        {text}
+      </T>
+      {live.error && !live.refreshing ? (
+        <T size={12} c={color.warnText} lh={1.5}>
+          일부를 확인하지 못했어요: {live.error}
+        </T>
+      ) : null}
+      {live.connected && !live.refreshing ? (
+        <Pressable accessibilityRole="button" onPress={live.refresh} style={s.change}>
+          <T w="semibold" size={13} c={color.primaryDeep}>
+            지금 다시 확인
+          </T>
+        </Pressable>
+      ) : null}
+    </View>
   );
 }
 
@@ -79,7 +111,13 @@ export default function Products() {
     <ProductCard key={e.product.id} entry={e} style={wide ? s.gridItem : undefined} />
   ));
 
-  const notes = <Disclaimer text={PRODUCT_NOTE} />;
+  const guessed = entries.some((e) => e.product.estimated?.length);
+  const notes = (
+    <View style={{ gap: 10 }}>
+      <LiveBar />
+      <Disclaimer text={PRODUCT_NOTE + (guessed ? ' 카드에 ‘예시 포함’이라고 적힌 상품은 일부 값을 다른 보험사 값으로 채웠어요.' : '')} />
+    </View>
+  );
 
   return (
     <>

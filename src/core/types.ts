@@ -34,6 +34,10 @@ export interface Product {
   oneLine: string;
   /** 상품 정보를 확인한 페이지 */
   source?: ProductSource;
+  /** 값마다 확인한 곳 (예: 보험사 공식 페이지) */
+  factSources?: Partial<Record<ProductFactKey, string>>;
+  /** 확인하지 못해 다른 보험사 값을 참고해 채운 항목. 화면에 꼭 "예시"라고 표시해요. */
+  estimated?: ProductFactKey[];
 }
 
 export interface ProductSource {
@@ -49,6 +53,7 @@ export interface ProductFact {
   value: number;
   quote: string;
   url: string;
+  source?: string;
 }
 
 export type ProductFactKey =
@@ -59,6 +64,7 @@ export type ProductFactKey =
   | 'delay'
   | 'repat'
   | 'maxDays'
+  | 'premium'
   | 'domestic';
 
 /** data/real-products.json 의 한 항목. scripts/fetch-products.mjs 가 채워요. */
@@ -73,6 +79,17 @@ export interface RealProduct {
   url?: string;
   facts?: Record<ProductFactKey, ProductFact | null>;
   fetchedAt?: string;
+}
+
+/** data/real-products.json 전체. 실시간 서버(npm run live)도 같은 모양으로 보내요. */
+export interface ProductsFile {
+  _meta: {
+    insurers: { id: string }[];
+    /** 출처 종류 → 화면에 보이는 이름 */
+    sources: Record<string, string>;
+    fetchedAt?: string;
+  };
+  products: Record<string, RealProduct | undefined>;
 }
 
 export interface Clause {
@@ -187,6 +204,8 @@ export interface Config {
     ageCutoff: number;
     ageFactor: number;
     roundTo: number;
+    /** 공시 보험료의 기준 조건. 공시 값을 이 조건의 보험료로 보고 base 를 거꾸로 구해요. */
+    reference: { age: number; region: RegionKey; days: number };
   };
 }
 
@@ -215,7 +234,7 @@ export interface UserInput {
 }
 
 export interface PricedProduct extends Product {
-  /** 참고 보험료, 원. 실제 상품은 보험사에서만 알 수 있어서 null 이에요. */
+  /** 참고 보험료, 원. 모르면 null */
   price: number | null;
 }
 

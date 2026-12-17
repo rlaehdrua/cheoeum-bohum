@@ -20,6 +20,11 @@
     "baseDays": 7,
     "ageCutoff": 30,
     "ageFactor": 1.1,
-    "roundTo": 10
+    "roundTo": 10,
+    "reference": {
+      "age": 30,
+      "region": "asia",
+      "days": 7
+    }
   }
 }

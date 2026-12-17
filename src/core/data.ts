@@ -1,20 +1,18 @@
-// 앱에 번들되는 데이터. 상품은 검색으로 확인한 실제 상품이고, 약관 문구는 아직 샘플이에요. 바꿀 때는 data/*.json 만 교체해요.
+// 앱에 번들되는 데이터. 상품은 검색으로 찾은 실제 상품이고 못 찾은 값은 예시로 채워요. 약관 문구는 아직 샘플이에요. 바꿀 때는 data/*.json 만 교체해요.
 import clausesJson from '../../data/clauses.json';
 import configJson from '../../data/config.json';
 import realCasesJson from '../../data/real-cases.json';
 import realProductsJson from '../../data/real-products.json';
 import rulesJson from '../../data/rules.json';
 import taxonomyJson from '../../data/taxonomy.json';
-import { fromRealProduct } from './products';
-import type { Dataset, RealProduct } from './types';
+import { toProducts } from './products';
+import type { Dataset, ProductsFile } from './types';
 
-const found = realProductsJson.products as Record<string, RealProduct | undefined>;
+/** 기본으로 들어가는 상품. 실시간 서버가 켜져 있으면 그 응답이 대신해요 (src/state/live.ts). */
+export const bundledProducts = realProductsJson as unknown as ProductsFile;
 
 export const appData: Dataset = {
-  products: realProductsJson._meta.insurers.flatMap(({ id }) => {
-    const r = found[id];
-    return (r && fromRealProduct(id, r, realProductsJson._meta.sources)) || [];
-  }),
+  products: toProducts(bundledProducts, configJson as unknown as Dataset['config']),
   clauses: clausesJson.clauses,
   disputes: rulesJson.disputes as Dataset['disputes'],
   realCases: realCasesJson.cases as Dataset['realCases'],

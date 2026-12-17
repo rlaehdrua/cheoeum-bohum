@@ -3,7 +3,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
-import { productSummary, won, type Clause, type DisputeCase } from '@/core';
+import { priceText, productSummary, type Clause, type DisputeCase } from '@/core';
 import { useTrip } from '@/state/trip';
 import { Badge, Card, CASE_NOTE, PRODUCT_NOTE, Disclaimer, PrimaryButton, Screen, T, WarnLine } from '@/ui/components';
 import { Icon } from '@/ui/icons';
@@ -201,7 +201,7 @@ export default function ProductDetail() {
         {q.oneLine}
       </T>
       <T size={13} c={color.primary}>
-        {q.price === null ? '보험료는 보험사에서 확인해 주세요' : `참고 보험료 ${won(q.price)}`}
+        {priceText(q)}
       </T>
       {q.source ? (
         <Pressable accessibilityRole="link" onPress={() => openSource(q.source!.url)} style={s.link}>
@@ -269,6 +269,11 @@ export default function ProductDetail() {
           <T w="semibold" size={14} lh={1.4}>
             {kv.value}
           </T>
+          {kv.note ? (
+            <T size={11} c={kv.estimated ? color.warnText : color.textMuted} lh={1.4}>
+              {kv.note}
+            </T>
+          ) : null}
         </View>
       ))}
     </View>

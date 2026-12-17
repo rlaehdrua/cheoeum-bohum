@@ -22,6 +22,9 @@ export function man(n: number): string {
 /** 확인하지 못한 값(null) */
 export const UNKNOWN = '확인 필요';
 
+/** 다른 보험사 값을 참고해 채운 값에 붙여요 */
+export const ESTIMATE_NOTE = '예시 · 다른 보험사 참고';
+
 /** 자기부담금: 0이면 "없음" */
 export function deductText(n: number): string {
   return n ? won(n) : '없음';

@@ -3,11 +3,14 @@ import {
   buildDisputes,
   buildWarnings,
   decisionSummary,
+  ESTIMATE_NOTE,
   evalCondition,
+  fillEstimates,
   fitIssues,
   listProducts,
   man,
   premium,
+  priceText,
   productSummary,
   renderTemplate,
   appData,
@@ -266,7 +269,7 @@ describe('productSummary', () => {
   it('한눈에 보기 10개 항목', () => {
     const s = productSummary(priced('F'), data);
     expect(s).toHaveLength(10);
-    expect(s[0]).toEqual({ label: '참고 보험료', value: '13,130원' });
+    expect(s[0]).toMatchObject({ label: '참고 보험료', value: '13,130원' });
     expect(s.find((x) => x.label === '자기부담금')!.value).toBe('없음');
   });
 });
@@ -329,16 +332,16 @@ describe('분쟁 사례 데이터', () => {
 });
 
 describe('실제 상품', () => {
-  const none = { medical: null, baggage: null, deduct: null, liability: null, delay: null, repat: null, maxDays: null, domestic: null };
+  const none = { medical: null, baggage: null, deduct: null, liability: null, delay: null, repat: null, maxDays: null, premium: null, domestic: null };
   const fact = (value: number) => ({ value, quote: '근거', url: 'https://example.com' });
   const real = (facts: Partial<RealProduct['facts']>): RealProduct => ({
     status: 'found', co: '테스트보험', name: '해외여행보험', plan: '표준형', oneLine: '', source: 'official',
     url: 'https://example.com', fetchedAt: '2026-12-17T00:00:00Z', facts: { ...none, ...facts },
   });
-  const make = (facts: Partial<RealProduct['facts']>) => fromRealProduct('t', real(facts), { official: '보험사 공식 페이지' })!;
+  const make = (facts: Partial<RealProduct['facts']>) => fromRealProduct('t', real(facts), { official: '보험사 공식 페이지' }, data.config)!;
   const cases = (p: Product, u: UserInput = sample) => buildDisputes(p, u, { ...data, products: [p] });
 
-  it('확인한 값만 쓰고, 나머지와 보험료는 0이 아니라 "확인 필요"예요', () => {
+  it('채우기 전: 확인한 값만 쓰고, 나머지와 보험료는 0이 아니라 "확인 필요"예요', () => {
     const p = make({ deduct: fact(10000) });
     expect(p).toMatchObject({ name: '해외여행보험 · 표준형', deduct: 10000, medical: null, base: null });
     expect(p.source).toEqual({ label: '보험사 공식 페이지', url: 'https://example.com', checkedAt: '2026-12-17' });
@@ -348,8 +351,8 @@ describe('실제 상품', () => {
     expect(rows['해외 의료비']).toBe('확인 필요');
   });
   it('못 찾았거나 확인한 값이 없으면 목록에 넣지 않아요', () => {
-    expect(fromRealProduct('t', { status: 'not_found' }, {})).toBeNull();
-    expect(fromRealProduct('t', real({}), {})).toBeNull();
+    expect(fromRealProduct('t', { status: 'not_found' }, {}, data.config)).toBeNull();
+    expect(fromRealProduct('t', real({}), {}, data.config)).toBeNull();
   });
   it('모르는 값으로는 안 맞는 점·경고를 만들지 않고, "보장 없음" 사례도 안 보여줘요', () => {
     const p = make({ deduct: fact(10000) });
@@ -361,6 +364,32 @@ describe('실제 상품', () => {
     expect(got.map((c) => c.id)).not.toContain('norepat');
     expect(got.find((c) => c.id === 'medlimit')!.here).toContain('아직 확인하지 못했어요');
     expect(got.find((c) => c.id === 'limit')!.here).toContain('10,000원');
+  });
+  it('공시 보험료는 기준 조건(30세·7일)에서 그대로 나오고, 여행 조건에 따라 달라져요', () => {
+    const p = make({ premium: fact(4000) });
+    const ref = data.config.premium.reference;
+    expect(premium(p, ref, data.config)).toBe(4000);
+    expect(premium(p, { ...ref, region: 'europe' }, data.config)).toBe(5000); // 4000 × 1.25
+    expect(priceText({ ...p, price: 3300 })).toBe('참고 보험료 약 3,300원');
+  });
+  it('못 찾은 값은 다른 회사의 확인된 값 중 가운데 값으로 채우고 예시로 표시해요', () => {
+    const mk = (id: string, facts: Partial<RealProduct['facts']>) => ({ ...make(facts), id });
+    const [a, b] = fillEstimates([
+      mk('a', { deduct: fact(0) }),
+      mk('b', { repat: fact(500), deduct: fact(10000) }),
+      mk('c', { repat: fact(3000) }),
+    ]);
+    expect(a.repat).toBe(500); // 두 개면 낮은 쪽
+    expect(a.deduct).toBe(0); // 0은 확인한 값이라 덮어쓰지 않아요
+    expect(a.estimated).toEqual(['repat']);
+    expect(b.estimated).toEqual([]);
+    expect(a.medical).toBeNull(); // 참고할 회사가 없으면 비워 둬요
+    const rows = productSummary({ ...a, price: null }, data);
+    expect(rows.find((x) => x.label === '의료 후송')).toMatchObject({ value: '500만 원', estimated: true, note: ESTIMATE_NOTE });
+    const u: UserInput = { ...sample, days: 120 };
+    expect(cases(a, u).find((c) => c.id === 'repatlimit')!.here).toContain('다른 보험사를 참고한 예시');
+    expect(cases(b, u).find((c) => c.id === 'repatlimit')!.here).not.toContain('예시');
+    expect(fitIssues(a, u, data)[0]).toContain('(예시 값 기준)');
   });
   it('조건: 모르는 값은 모름이지만, 다른 조건이 거짓이면 거짓이에요', () => {
     const unknown = { product: 'delay', op: 'gt' as const, value: 0 };

@@ -3,6 +3,8 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from 're
 
 import { listProducts, appData, type Dataset, type ProductEntry, type UserInput } from '@/core';
 
+import { useLiveProducts, type LiveStatus } from './live';
+
 const initialInput: UserInput = {
   age: 22,
   region: 'europe',
@@ -12,6 +14,8 @@ const initialInput: UserInput = {
 
 interface TripState {
   data: Dataset;
+  /** 실시간 서버 연결 상태 */
+  live: LiveStatus;
   input: UserInput;
   update: (patch: Partial<UserInput>) => void;
   /** 모든 상품 + 분쟁 사례 + 내 조건과 안 맞는 점 */
@@ -25,14 +29,17 @@ interface TripState {
 const Ctx = createContext<TripState | null>(null);
 const none: string[] = [];
 
-export function TripProvider({ children, data = appData }: { children: ReactNode; data?: Dataset }) {
+export function TripProvider({ children, data: base = appData }: { children: ReactNode; data?: Dataset }) {
+  const { products, live } = useLiveProducts(base.products, base.config);
   const [input, setInput] = useState<UserInput>(initialInput);
   const [checks, setChecks] = useState<Record<string, string[]>>({});
 
   const value = useMemo<TripState>(() => {
+    const data = { ...base, products };
     const entries = listProducts(input, data);
     return {
       data,
+      live,
       input,
       update: (patch) => setInput((cur) => ({ ...cur, ...patch })),
       entries,
@@ -47,7 +54,7 @@ export function TripProvider({ children, data = appData }: { children: ReactNode
           };
         }),
     };
-  }, [input, checks, data]);
+  }, [input, checks, base, products, live]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

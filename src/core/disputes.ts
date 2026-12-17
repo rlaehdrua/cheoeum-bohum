@@ -1,6 +1,6 @@
 // 상품별 분쟁 사례와 "내 조건과 맞춰보면" 경고, 가입 결정 체크리스트를 만들어요.
 import { evalCondition, productContext, renderParts, testCondition, type ProductContext } from './rules';
-import type { DecisionSummary, Dataset, DisputeCase, DisputeRule, Outcome, Product, RealCase, UserInput } from './types';
+import type { DecisionSummary, Dataset, DisputeCase, DisputeRule, Outcome, Product, ProductFactKey, RealCase, UserInput } from './types';
 
 type DisputeData = Pick<Dataset, 'disputes' | 'activities' | 'clauses' | 'outcomes' | 'products'> &
   Partial<Pick<Dataset, 'realCases'>>;
@@ -15,6 +15,26 @@ export function usableRealCase(c: RealCase | undefined): UsableRealCase | null {
   if (!c || c.status !== 'found' || !c.verified || c.confidence === 'low') return null;
   if (!c.headline || !c.story || !c.customer || !c.insurer || !c.outcome || !c.source?.url) return null;
   return c as UsableRealCase;
+}
+
+const FACT_LABEL: Partial<Record<ProductFactKey, string>> = {
+  medical: '해외 의료비 한도',
+  baggage: '휴대품 한도',
+  deduct: '자기부담금',
+  delay: '항공 지연 한도',
+  repat: '의료 후송 한도',
+  domestic: '국내 의료비 보장',
+};
+
+/** "이 상품이라면" 문장. 예시로 채운 값이 쓰였으면 문장 끝에 꼭 알려줘요. */
+function hereText(r: DisputeRule, p: Product, ctx: ProductContext, user: UserInput, data: DisputeData): string {
+  const parts = testCondition(r.showIf, ctx, user) === null ? (r.unknown ?? []) : r.here;
+  const text = renderParts(parts, ctx, user, data);
+  // 문장에 들어간 값과, 이 사례를 보여줄지 정한 값을 모두 살펴봐요.
+  const used = JSON.stringify([r.showIf, parts]);
+  const guessed = (p.estimated ?? []).filter((k) => FACT_LABEL[k] && new RegExp(`"product":"${k}"|\\{${k}[|}]`).test(used));
+  if (!guessed.length) return text;
+  return `${text} (${guessed.map((k) => FACT_LABEL[k]).join(', ')}: 이 상품에서 확인하지 못해 다른 보험사를 참고한 예시예요.)`;
 }
 
 /**
@@ -50,7 +70,7 @@ export function buildDisputes(p: Product, user: UserInput, data: DisputeData): D
         customer: real?.customer ?? r.customer,
         insurer: real?.insurer ?? renderParts(r.insurer, ctx, user, data),
         source: real?.source,
-        here: renderParts(testCondition(r.showIf, ctx, user) === null ? (r.unknown ?? []) : r.here, ctx, user, data),
+        here: hereText(r, p, ctx, user, data),
         check: r.check,
         clauseId: r.clause,
         hot: r.hotIf ? evalCondition(r.hotIf, ctx, user) : false,
@@ -68,7 +88,12 @@ export function buildWarnings(
   data: Pick<Dataset, 'warnings' | 'activities'>,
 ): string[] {
   const ctx = productContext(p, data);
-  return data.warnings.filter((w) => evalCondition(w.if, ctx, user)).map((w) => w.text);
+  return data.warnings
+    .filter((w) => evalCondition(w.if, ctx, user))
+    .map((w) => {
+      const guessed = p.estimated?.some((k) => JSON.stringify(w.if ?? null).includes(`"product":"${k}"`));
+      return guessed ? `${w.text} (예시 값 기준)` : w.text;
+    });
 }
 
 /** 사례별 "확인했어요" 체크 상태로 가입 결정 준비가 됐는지 알려줘요. */

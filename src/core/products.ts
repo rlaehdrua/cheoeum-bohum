@@ -1,21 +1,28 @@
 // 참고 보험료, 내 조건과 안 맞는 점, 상품 고르기 목록을 만들어요. 순위는 매기지 않아요.
 import { buildDisputes, buildWarnings } from './disputes';
-import { deductText, man, UNKNOWN, won } from './format';
-import type { Config, Dataset, PricedProduct, Product, ProductEntry, RealProduct, UserInput } from './types';
+import { deductText, ESTIMATE_NOTE, man, UNKNOWN, won } from './format';
+import type { Config, Dataset, PricedProduct, Product, ProductEntry, ProductFactKey, ProductsFile, RealProduct, UserInput } from './types';
 
 /**
- * 검색으로 찾은 실제 상품을 앱 상품으로 바꿔요. 근거 문장을 확인한 값만 쓰고 나머지는 null(확인 필요)이에요.
+ * 검색으로 찾은 실제 상품을 앱 상품으로 바꿔요. 근거 문장을 확인한 값만 쓰고 나머지는 null 이에요.
+ * 보험료는 공시 기준 조건(config.premium.reference)의 금액으로 보고, 여행 조건에 맞춰 다시 계산할 수 있게 base 로 바꿔요.
  * 확인한 값이 하나도 없으면 null 을 돌려줘서 목록에 넣지 않아요.
  */
-export function fromRealProduct(id: string, r: RealProduct, sources: Record<string, string>): Product | null {
+export function fromRealProduct(
+  id: string,
+  r: RealProduct,
+  sources: Record<string, string>,
+  config: Config,
+): Product | null {
   const f = r.facts;
   if (r.status !== 'found' || !f || !r.co || !r.name || !r.url || !Object.values(f).some(Boolean)) return null;
+  const entries = Object.entries(f) as [ProductFactKey, (typeof f)[ProductFactKey]][];
   return {
     id,
     co: r.co,
     name: [r.name, r.plan].filter(Boolean).join(' · '),
     tier: null,
-    base: null,
+    base: f.premium ? f.premium.value / premiumFactor(config.premium.reference, config) : null,
     medical: f.medical?.value ?? null,
     baggage: f.baggage?.value ?? null,
     deduct: f.deduct?.value ?? null,
@@ -31,30 +38,81 @@ export function fromRealProduct(id: string, r: RealProduct, sources: Record<stri
       url: r.url,
       checkedAt: (r.fetchedAt ?? '').slice(0, 10),
     },
+    factSources: Object.fromEntries(entries.flatMap(([k, v]) => (v?.source ? [[k, sources[v.source] ?? v.source]] : []))),
   };
 }
 
-/** 참고 보험료 = base × 지역계수 × (0.45 + 0.55 × 일수/7) × 나이계수, 10원 단위 반올림. base 를 모르면 null */
-export function premium(
-  p: Product,
-  user: Pick<UserInput, 'region' | 'days' | 'age'>,
-  config: Config,
-): number | null {
-  if (p.base === null) return null;
+/** 확인한 값들의 가운데 값. 짝수 개면 낮은 쪽이라, 항상 실제로 있는 회사의 값이에요. */
+function lowMedian(values: number[]): number | null {
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.floor((sorted.length - 1) / 2)] ?? null;
+}
+
+const FILLABLE = ['medical', 'baggage', 'deduct', 'liability', 'delay', 'repat', 'maxDays'] as const;
+
+/**
+ * 확인하지 못한 값(null)을 다른 보험사에서 확인한 값의 가운데 값으로 채우고 estimated 에 적어요.
+ * 채운 값은 다른 값을 채울 때 쓰지 않아요. 참고할 회사가 하나도 없으면 null 그대로 둬요.
+ */
+export function fillEstimates(products: Product[]): Product[] {
+  return products.map((p) => {
+    const out: Product = { ...p };
+    const estimated: ProductFactKey[] = [];
+    for (const k of FILLABLE) {
+      if (p[k] !== null) continue;
+      out[k] = lowMedian(products.flatMap((o) => o[k] ?? []));
+      if (out[k] !== null) estimated.push(k);
+    }
+    if (p.base === null) {
+      out.base = lowMedian(products.flatMap((o) => o.base ?? []));
+      if (out.base !== null) estimated.push('premium');
+    }
+    if (p.domestic === null) {
+      const m = lowMedian(products.flatMap((o) => (o.domestic === null ? [] : Number(o.domestic))));
+      if (m !== null) {
+        out.domestic = m > 0;
+        estimated.push('domestic');
+      }
+    }
+    return { ...out, estimated };
+  });
+}
+
+/** 상품 파일(기본 JSON 또는 실시간 서버 응답)을 앱 상품 목록으로 바꿔요. 순서는 insurers 순서 그대로예요. */
+export function toProducts(file: ProductsFile, config: Config): Product[] {
+  return fillEstimates(
+    file._meta.insurers.flatMap(({ id }) => {
+      const r = file.products[id];
+      return (r && fromRealProduct(id, r, file._meta.sources, config)) || [];
+    }),
+  );
+}
+
+type TripFor = Pick<UserInput, 'region' | 'days' | 'age'>;
+
+/** 지역계수 × (0.45 + 0.55 × 일수/7) × 나이계수 */
+function premiumFactor(user: TripFor, config: Config): number {
   const c = config.premium;
   const rf = c.regionFactor[user.region] ?? 1;
   const df = c.dayIntercept + (c.daySlope * user.days) / c.baseDays;
-  const af = user.age >= c.ageCutoff ? c.ageFactor : 1;
-  return Math.round((p.base * rf * df * af) / c.roundTo) * c.roundTo;
+  return rf * df * (user.age >= c.ageCutoff ? c.ageFactor : 1);
+}
+
+/** 참고 보험료 = base × 여행 조건 계수, 10원 단위 반올림. base 를 모르면 null */
+export function premium(p: Product, user: TripFor, config: Config): number | null {
+  if (p.base === null) return null;
+  const { roundTo } = config.premium;
+  return Math.round((p.base * premiumFactor(user, config)) / roundTo) * roundTo;
 }
 
 /** 내 조건과 안 맞는 점. 비어 있으면 조건에 맞는 상품이에요. */
 export function fitIssues(p: Product, user: UserInput, data: Pick<Dataset, 'config'>): string[] {
   const issues: string[] = [];
-  if (p.maxDays !== null && user.days > p.maxDays) issues.push(`최대 ${p.maxDays}일까지만 가입돼요`);
+  const guess = (k: ProductFactKey) => (p.estimated?.includes(k) ? ' (예시 값 기준)' : '');
+  if (p.maxDays !== null && user.days > p.maxDays) issues.push(`최대 ${p.maxDays}일까지만 가입돼요${guess('maxDays')}`);
   const { overDays, minRepat } = data.config.longStay;
   if (user.days > overDays && p.repat !== null && p.repat < minRepat) {
-    issues.push(`의료 후송 보장이 부족해요 (${overDays}일 넘는 여행 예시 기준 ${man(minRepat)})`);
+    issues.push(`의료 후송 보장이 부족해요 (${overDays}일 넘는 여행 예시 기준 ${man(minRepat)})${guess('repat')}`);
   }
   return issues;
 }
@@ -71,25 +129,38 @@ export function listProducts(user: UserInput, data: Dataset): ProductEntry[] {
   });
 }
 
+/** 카드·상세에 보이는 보험료 한 줄. 공시 값을 여행 조건에 맞춰 계산한 것이라 "약"을 붙여요. */
+export function priceText(q: PricedProduct): string {
+  if (q.price === null) return '보험료는 보험사에서 확인해 주세요';
+  return `참고 보험료 약 ${won(q.price)}${q.estimated?.includes('premium') ? ' (예시)' : ''}`;
+}
+
 export interface SummaryItem {
   label: string;
   value: string;
+  /** 값을 확인한 곳, 또는 다른 보험사를 참고한 예시라는 표시 */
+  note?: string;
+  estimated?: boolean;
 }
 
 /** 상품 상세 "한눈에 보기" 항목 */
 export function productSummary(q: PricedProduct, data: Pick<Dataset, 'activities'>): SummaryItem[] {
   const act = (k: string) => data.activities.find((a) => a.key === k)?.label ?? k;
   const show = <V,>(v: V | null, fmt: (v: V) => string) => (v === null ? UNKNOWN : fmt(v));
+  const row = (label: string, value: string, key?: ProductFactKey): SummaryItem => {
+    const estimated = key !== undefined && Boolean(q.estimated?.includes(key));
+    return { label, value, estimated, note: estimated ? ESTIMATE_NOTE : key && q.factSources?.[key] };
+  };
   return [
-    { label: '참고 보험료', value: show(q.price, won) },
-    { label: '해외 의료비', value: show(q.medical, man) },
-    { label: '휴대품', value: show(q.baggage, man) },
-    { label: '자기부담금', value: show(q.deduct, deductText) },
-    { label: '배상책임', value: show(q.liability, man) },
-    { label: '항공 지연', value: show(q.delay, man) },
-    { label: '의료 후송', value: show(q.repat, man) },
-    { label: '최대 가입 기간', value: show(q.maxDays, (d) => `${d}일`) },
-    { label: '레저 보장', value: show(q.covers, (c) => c.map(act).join(', ')) },
-    { label: '국내 의료비 보장', value: show(q.domestic, (d) => (d ? '있음' : '없음')) },
+    row('참고 보험료', show(q.price, won), 'premium'),
+    row('해외 의료비', show(q.medical, man), 'medical'),
+    row('휴대품', show(q.baggage, man), 'baggage'),
+    row('자기부담금', show(q.deduct, deductText), 'deduct'),
+    row('배상책임', show(q.liability, man), 'liability'),
+    row('항공 지연', show(q.delay, man), 'delay'),
+    row('의료 후송', show(q.repat, man), 'repat'),
+    row('최대 가입 기간', show(q.maxDays, (d) => `${d}일`), 'maxDays'),
+    row('레저 보장', show(q.covers, (c) => c.map(act).join(', '))),
+    row('국내 의료비 보장', show(q.domestic, (d) => (d ? '있음' : '없음')), 'domestic'),
   ];
 }
