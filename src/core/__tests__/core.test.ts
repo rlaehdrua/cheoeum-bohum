@@ -137,7 +137,9 @@ describe('buildDisputes', () => {
     expect(ex.find((c) => c.id === 'repatlimit')!.hot).toBe(true);
   });
   it('문장에 이 상품의 한도·자기부담금을 채워요', () => {
-    const limit = (id: string) => buildDisputes(byId(id), sample, data).find((c) => c.id === 'limit')!;
+    // 샘플 문장을 확인하는 테스트라서, 실제 사례가 문장을 덮어쓰지 않게 비워요.
+    const samplesOnly = { ...data, realCases: {} };
+    const limit = (id: string) => buildDisputes(byId(id), sample, samplesOnly).find((c) => c.id === 'limit')!;
     expect(limit('B').insurer).toBe('물건 1개당 한도가 20만 원이라 그만큼만 인정했어요. 여기서 자기부담금 10,000원도 뺐어요.');
     expect(limit('B').here).toContain('모두 합쳐 50만 원');
     expect(limit('F').insurer).toBe('물건 1개당 한도가 20만 원이라 그만큼만 인정했어요.');
