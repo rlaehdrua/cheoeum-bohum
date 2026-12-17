@@ -280,9 +280,9 @@
         "value": 0
       },
       "hotIf": {
-        "user": "situation",
-        "op": "eq",
-        "value": "exchange"
+        "user": "days",
+        "op": "gt",
+        "value": 90
       },
       "story": "현지에서 크게 다쳐 의료진과 함께 한국으로 이송됐어요. 이송 비용이 3,000만 원 나왔어요.",
       "customer": "치료 때문에 든 비용이니 해외 의료비로 받아야 한다고 주장했어요.",
@@ -320,9 +320,9 @@
         ]
       },
       "hotIf": {
-        "user": "situation",
-        "op": "eq",
-        "value": "exchange"
+        "user": "days",
+        "op": "gt",
+        "value": 90
       },
       "story": "현지에서 크게 다쳐 의료진과 함께 한국으로 이송됐어요. 이송 비용이 3,000만 원 나왔어요.",
       "customer": "의료 후송 보장에 가입했으니 이송 비용 전부를 받아야 한다고 주장했어요.",

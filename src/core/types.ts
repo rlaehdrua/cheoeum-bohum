@@ -4,7 +4,6 @@
 export type TierKey = 'basic' | 'standard' | 'premium';
 export type RegionKey = 'asia' | 'europe' | 'americas';
 export type ActivityKey = 'ski' | 'scuba' | 'sky';
-export type Situation = 'trip' | 'exchange';
 export type Silson = 'yes' | 'no' | 'unknown';
 
 export interface Product {
@@ -124,7 +123,12 @@ export interface WarningRule {
 }
 
 export interface Config {
-  exchangeMinRepat: number;
+  /** 오래 머무는 여행: 이 일수를 넘으면 의료 후송 보장을 확인해요 */
+  longStay: {
+    overDays: number;
+    /** 권장 의료 후송 보장, 만 원 */
+    minRepat: number;
+  };
   premium: {
     regionFactor: Record<RegionKey, number>;
     dayIntercept: number;
@@ -154,7 +158,6 @@ export interface Dataset {
 // ── 입력·출력 ─────────────────────────────────────────────
 
 export interface UserInput {
-  situation: Situation;
   age: number;
   region: RegionKey;
   days: number;
@@ -185,6 +188,9 @@ export interface DisputeCase {
   /** 내 조건에서 특히 생기기 쉬운지 (주황 강조, 맨 위) */
   hot: boolean;
 }
+
+/** 첫 화면에서 미리 보여주는 사례 (상품을 고르기 전이라 상품별 문장은 없어요) */
+export type DisputePreview = Pick<DisputeCase, 'id' | 'category' | 'title' | 'outcome' | 'outcomeLabel' | 'source'>;
 
 /** 상품 고르기 화면의 한 줄 */
 export interface ProductEntry {

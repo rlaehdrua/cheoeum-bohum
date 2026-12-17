@@ -2,7 +2,10 @@
   "_meta": {
     "note": "참고 보험료 계산과 조건 확인에 쓰는 상수예요."
   },
-  "exchangeMinRepat": 1000,
+  "longStay": {
+    "overDays": 90,
+    "minRepat": 1000
+  },
   "premium": {
     "regionFactor": {
       "asia": 1,

@@ -1,57 +1,41 @@
-// ① 상황 선택 (분쟁 사례집 소개)
+// ① 첫 화면: 분쟁 사례집 소개 + 자주 생기는 분쟁 미리보기
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { previewDisputes, type DisputePreview } from '@/core';
 import { useTrip } from '@/state/trip';
-import { Disclaimer, T } from '@/ui/components';
-import { Icon, type IconName } from '@/ui/icons';
-import { isHovered, useWide } from '@/ui/layout';
-import { color, radius } from '@/ui/theme';
+import { Badge, CASE_NOTE, DISCLAIMER, Disclaimer, PrimaryButton, T } from '@/ui/components';
+import { Icon } from '@/ui/icons';
+import { useWide } from '@/ui/layout';
+import { color, radius, touch } from '@/ui/theme';
 
-function Option({
-  icon,
-  title,
-  desc,
-  onPress,
-  trailing = 'chevronRight',
-  neutral,
-  expanded,
-}: {
-  icon: IconName;
-  title: string;
-  desc: string;
-  onPress: () => void;
-  trailing?: IconName;
-  neutral?: boolean;
-  expanded?: boolean;
-}) {
+/** 첫 화면에 미리 보여줄 사례 수 */
+const PREVIEW = 4;
+
+function PreviewCase({ c }: { c: DisputePreview }) {
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={expanded === undefined ? undefined : { expanded }}
-      onPress={onPress}
-      style={(st) => [s.option, (st.pressed || isHovered(st)) && { borderColor: color.primary }]}
-    >
-      <View style={[s.optIcon, { backgroundColor: neutral ? color.neutralSoft : color.primarySoft }]}>
-        <Icon name={icon} color={neutral ? color.textSub : color.primary} />
+    <View style={s.case}>
+      <View style={s.badges}>
+        <Badge label={c.source ? '실제 분쟁 사례' : '샘플 사례'} tone={c.source ? 'primary' : 'neutral'} />
+        <Badge label={c.category} tone="neutral" />
+        <Badge label={c.outcomeLabel} tone={c.outcome === 'paid' ? 'primary' : 'warn'} />
       </View>
-      <View style={{ flex: 1, gap: 4 }}>
-        <T w="bold" size={16}>
-          {title}
+      <T w="bold" size={16} lh={1.45}>
+        {c.title}
+      </T>
+      {c.source ? (
+        <T size={12} c={color.textMuted} lh={1.5}>
+          출처: {[c.source.publisher, c.source.date].filter(Boolean).join(' · ')}
         </T>
-        <T size={13} c={color.textMuted} lh={1.5}>
-          {desc}
-        </T>
-      </View>
-      <Icon name={trailing} size={20} color={color.textMuted} />
-    </Pressable>
+      ) : null}
+    </View>
   );
 }
 
 export default function Home() {
-  const { update } = useTrip();
+  const { data } = useTrip();
   const [showMyIns, setShowMyIns] = useState(false);
 
   const wide = useWide();
@@ -68,67 +52,60 @@ export default function Home() {
     </>
   );
 
-  const options = (
-    <>
-      <T w="bold" size={wide ? 17 : 15} style={{ marginTop: wide ? 0 : 18 }}>
-        어떤 상황이에요?
-      </T>
+  const start = <PrimaryButton label="상품별 분쟁 사례 보러 가기" onPress={() => router.push('/info')} />;
 
-      <Option
-        icon="plane"
-        title="단기 해외여행"
-        desc="방학·졸업 여행처럼 며칠에서 몇 주 다녀올 때"
-        onPress={() => {
-          update({ situation: 'trip', days: 7 });
-          router.push('/info');
-        }}
-      />
-      <Option
-        icon="cap"
-        title="교환학생·어학연수"
-        desc="한 학기 이상 머물러서 학교 보험 기준도 챙겨야 할 때"
-        onPress={() => {
-          update({ situation: 'exchange', days: 120 });
-          router.push('/info');
-        }}
-      />
-      <Option
-        icon="search"
-        title="내 보험 먼저 확인하기"
-        desc="부모님이 들어둔 보험이 있는지 궁금할 때"
-        trailing="chevronDown"
-        neutral
-        expanded={showMyIns}
-        onPress={() => setShowMyIns((v) => !v)}
-      />
-      {showMyIns ? (
-        <View style={s.myIns}>
-          <T w="bold">부모님이 들어둔 보험이 있을 수 있어요</T>
-          <T size={14} c={color.textSub} lh={1.6}>
-            어릴 때 가입한 실손·어린이보험이 아직 유지되는 경우가 많아요. 생명·손해보험협회의 「내보험찾아줌」에서
-            본인 인증으로 조회할 수 있어요.
-          </T>
-          <T w="medium" size={13} c={color.primaryDeep} lh={1.5}>
-            앱 안에서 바로 조회하는 기능은 다음 버전에 들어가요.
-          </T>
-        </View>
-      ) : null}
+  const preview = (
+    <>
+      <T w="bold" size={wide ? 17 : 15} style={{ marginTop: wide ? 0 : 18 }} accessibilityRole="header">
+        이런 분쟁이 자주 생겨요
+      </T>
+      {previewDisputes(data, PREVIEW).map((c) => (
+        <PreviewCase key={c.id} c={c} />
+      ))}
     </>
   );
 
-  const disclaimer = (
-    <Disclaimer text="샘플 데이터로 만든 프로토타입이에요. 실제 보험료·약관과 다르며, 가입 권유가 아닌 정보 제공 목적이에요." />
+  // 실손 중복 분쟁을 막으려면 이미 든 보험부터 알아야 해서 남겨둬요.
+  const myIns = (
+    <View style={{ gap: 8 }}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: showMyIns }}
+        onPress={() => setShowMyIns((v) => !v)}
+        style={s.toggle}
+      >
+        <Icon name="search" size={18} color={color.primaryDeep} />
+        <T w="semibold" size={14} c={color.primaryDeep}>
+          이미 가입한 보험이 있는지 모르겠어요
+        </T>
+        <Icon name="chevronDown" size={18} color={color.primaryDeep} />
+      </Pressable>
+      {showMyIns ? (
+        <View style={s.myIns}>
+          <T size={14} c={color.textSub} lh={1.6}>
+            실손보험이 있으면 국내 의료비는 두 번 받지 못해서 분쟁이 생기기도 해요. 생명·손해보험협회의
+            「내보험찾아줌」에서 본인 인증으로 내 보험을 먼저 확인해보세요.
+          </T>
+        </View>
+      ) : null}
+    </View>
   );
 
-  // 웹 넓은 화면: 왼쪽 소개 + 오른쪽 선택지 2단. 로고는 상단 바에 있어요.
+  const disclaimer = <Disclaimer text={CASE_NOTE + ' ' + DISCLAIMER} />;
+
+  // 웹 넓은 화면: 왼쪽 소개·시작 버튼 + 오른쪽 사례 미리보기 2단. 로고는 상단 바에 있어요.
   if (wide) {
     return (
       <View style={{ flex: 1, backgroundColor: color.bg }}>
         <ScrollView contentContainerStyle={s.wideContent}>
           <View style={s.wideInner}>
             <View style={s.hero}>
-              <View style={{ flex: 1, gap: 18, paddingTop: 8 }}>{intro}</View>
-              <View style={{ flex: 1, maxWidth: 500, gap: 14 }}>{options}</View>
+              <View style={{ flex: 1, gap: 18, paddingTop: 8 }}>
+                {intro}
+                {start}
+                {myIns}
+              </View>
+              <View style={{ flex: 1, maxWidth: 500, gap: 14 }}>{preview}</View>
             </View>
             {disclaimer}
           </View>
@@ -147,7 +124,9 @@ export default function Home() {
           </T>
         </View>
         {intro}
-        {options}
+        {start}
+        {preview}
+        {myIns}
         <View style={{ marginTop: 12 }}>{disclaimer}</View>
       </ScrollView>
     </SafeAreaView>
@@ -158,17 +137,16 @@ const s = StyleSheet.create({
   wideContent: { paddingHorizontal: 32, paddingTop: 72, paddingBottom: 64, alignItems: 'center' },
   wideInner: { width: '100%', maxWidth: 1120, gap: 56 },
   hero: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 64 },
-  option: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
-    padding: 18,
+  case: {
+    padding: 16,
     borderRadius: radius.lg,
     borderWidth: 1.5,
     borderColor: color.border,
     backgroundColor: color.surface,
+    gap: 10,
   },
-  optIcon: { width: 44, height: 44, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center' },
+  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  toggle: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: touch, alignSelf: 'flex-start' },
   myIns: {
     padding: 16,
     borderRadius: radius.lg,

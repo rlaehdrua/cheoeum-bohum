@@ -8,6 +8,7 @@ import {
   listProducts,
   man,
   premium,
+  previewDisputes,
   productSummary,
   renderTemplate,
   sampleData as data,
@@ -20,7 +21,6 @@ import {
 
 // 샘플 조건: 유럽 7일, 22세, 실손 있음, 스키
 const sample: UserInput = {
-  situation: 'trip',
   age: 22,
   region: 'europe',
   days: 7,
@@ -71,11 +71,11 @@ describe('fitIssues', () => {
   it('샘플 조건이면 모든 상품이 조건에 맞아요', () => {
     for (const p of data.products) expect(fitIssues(p, sample, data)).toEqual([]);
   });
-  it('교환학생 120일: 기간·의료 후송 미달을 이유로 알려줘요', () => {
-    const u: UserInput = { ...sample, situation: 'exchange', days: 120, activities: [] };
+  it('120일 여행: 기간·의료 후송 미달을 이유로 알려줘요', () => {
+    const u: UserInput = { ...sample, days: 120, activities: [] };
     expect(fitIssues(byId('A'), u, data)).toEqual([
       '최대 90일까지만 가입돼요',
-      '의료 후송 보장이 부족해요 (교환학생 예시 기준 1천만 원)',
+      '의료 후송 보장이 부족해요 (90일 넘는 여행 예시 기준 1천만 원)',
     ]);
     expect(fitIssues(byId('F'), u, data)).toEqual([]);
     expect(fitIssues(byId('E'), u, data)).toEqual([]);
@@ -130,11 +130,19 @@ describe('buildDisputes', () => {
     expect(cases[2].id).toBe('delay'); // 그다음은 일부 상품에만 있는 사례
     expect(cases[3].id).toBe('start');
   });
-  it('미주면 의료비 한도, 교환학생이면 의료 후송 사례가 강조돼요', () => {
+  it('미주면 의료비 한도, 90일 넘게 머물면 의료 후송 사례가 강조돼요', () => {
     const us = buildDisputes(byId('A'), { ...sample, region: 'americas', activities: [] }, data);
     expect(us.find((c) => c.id === 'medlimit')!.hot).toBe(true);
-    const ex = buildDisputes(byId('C'), { ...sample, situation: 'exchange', activities: [] }, data);
+    const ex = buildDisputes(byId('C'), { ...sample, days: 120, activities: [] }, data);
     expect(ex.find((c) => c.id === 'repatlimit')!.hot).toBe(true);
+    // 경계값: rules.json의 90과 config.longStay.overDays가 같아야 해요
+    const edge = data.config.longStay.overDays;
+    const hotAt = (id: string, days: number) =>
+      buildDisputes(byId(id), { ...sample, days }, data).find((c) => c.category === '의료 후송')!.hot;
+    for (const id of ['A', 'C']) {
+      expect(hotAt(id, edge)).toBe(false);
+      expect(hotAt(id, edge + 1)).toBe(true);
+    }
   });
   it('문장에 이 상품의 한도·자기부담금을 채워요', () => {
     const limit = (id: string) => buildDisputes(byId(id), sample, data).find((c) => c.id === 'limit')!;
@@ -208,6 +216,32 @@ describe('실제 분쟁 사례', () => {
   });
 });
 
+describe('previewDisputes', () => {
+  it('유형이 겹치지 않게 limit건까지 골라요', () => {
+    const list = previewDisputes({ ...data, realCases: {} }, 4);
+    expect(list.map((c) => c.id)).toEqual(['start', 'lost', 'preexisting', 'leisure']);
+    expect(list.every((c) => !c.source && c.outcomeLabel)).toBe(true);
+  });
+  it('쓸 수 있는 실제 사례가 있으면 먼저 보여줘요', () => {
+    const real: RealCase = {
+      status: 'found',
+      verified: true,
+      confidence: 'high',
+      headline: '테스트용 제목',
+      story: '경위',
+      customer: '주장',
+      insurer: '판단',
+      outcome: 'partial',
+      source: { publisher: '테스트 기관', title: '', caseNo: '', date: '', url: 'https://example.com' },
+    };
+    const ok = previewDisputes({ ...data, realCases: { claim: real } }, 2);
+    expect(ok.map((c) => c.id)).toEqual(['claim', 'start']);
+    expect(ok[0]).toMatchObject({ title: '테스트용 제목', outcome: 'partial' });
+    const bad = previewDisputes({ ...data, realCases: { claim: { ...real, verified: false } } }, 2);
+    expect(bad.map((c) => c.id)).toEqual(['start', 'lost']);
+  });
+});
+
 describe('buildWarnings', () => {
   it('국내 특약 + 실손 있음 → 중복 경고', () => {
     expect(buildWarnings(byId('B'), sample, data)).toEqual(['국내 의료비 특약이 내 실손보험과 겹쳐요']);
@@ -224,7 +258,7 @@ describe('buildWarnings', () => {
 
 describe('listProducts', () => {
   it('순위를 매기지 않고 data 순서 그대로, 조건에 안 맞아도 빼지 않아요', () => {
-    const u: UserInput = { ...sample, situation: 'exchange', days: 120, activities: [] };
+    const u: UserInput = { ...sample, days: 120, activities: [] };
     const list = listProducts(u, data);
     expect(list.map((e) => e.product.id)).toEqual(data.products.map((p) => p.id));
     expect(list.find((e) => e.product.id === 'A')!.issues).toHaveLength(2);

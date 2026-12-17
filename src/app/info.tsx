@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import type { Silson } from '@/core';
 import { useTrip } from '@/state/trip';
-import { Badge, Card, Chip, ChipRow, PrimaryButton, Screen, Section, Stepper, T } from '@/ui/components';
+import { Card, Chip, ChipRow, PrimaryButton, Screen, Section, Stepper, T } from '@/ui/components';
 import { useWide } from '@/ui/layout';
 import { color } from '@/ui/theme';
 
@@ -48,9 +48,7 @@ export default function Info() {
           onInc={() => update({ days: Math.min(365, days + (days >= 30 ? 10 : 1)) })}
         />
         <T size={13} c={color.textMuted} lh={1.5}>
-          {input.situation === 'exchange'
-            ? '교환학생은 출국부터 귀국까지 체류 기간 전체를 보장받아야 해요.'
-            : '출국일부터 귀국일까지의 날짜 수예요.'}
+          출국일부터 귀국일까지의 날짜 수예요. 기간이 길면 가입 기간과 의료 후송 보장도 함께 확인해드려요.
         </T>
       </Section>
     </>
@@ -97,7 +95,9 @@ export default function Info() {
   return (
     <Screen maxWidth={960} footer={<PrimaryButton label="다음" onPress={() => router.push('/products')} />}>
       <Stack.Screen options={{ headerRight: () => <T size={13} c={color.textMuted}>1 / 4</T> }} />
-      <Badge label={input.situation === 'exchange' ? '교환학생·어학연수' : '단기 해외여행'} />
+      <T size={14} c={color.textSub} lh={1.5}>
+        알려주신 내용은 내 여행에서 특히 조심할 분쟁 사례를 표시하는 데 써요.
+      </T>
       {wide ? (
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 20 }}>
           <Card style={{ flex: 1, padding: 24, gap: 24 }}>{basics}</Card>

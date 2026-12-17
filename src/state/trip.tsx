@@ -4,7 +4,6 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from 're
 import { listProducts, sampleData, type Dataset, type ProductEntry, type UserInput } from '@/core';
 
 const initialInput: UserInput = {
-  situation: 'trip',
   age: 22,
   region: 'europe',
   days: 7,

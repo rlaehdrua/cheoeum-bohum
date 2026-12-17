@@ -17,8 +17,9 @@ export function fitIssues(p: Product, user: UserInput, data: Pick<Dataset, 'acti
   const actLabel = (k: string) => data.activities.find((a) => a.key === k)?.label ?? k;
   const issues: string[] = [];
   if (user.days > p.maxDays) issues.push(`최대 ${p.maxDays}일까지만 가입돼요`);
-  if (user.situation === 'exchange' && p.repat < data.config.exchangeMinRepat) {
-    issues.push('의료 후송 보장이 부족해요 (교환학생 예시 기준 1천만 원)');
+  const { overDays, minRepat } = data.config.longStay;
+  if (user.days > overDays && p.repat < minRepat) {
+    issues.push(`의료 후송 보장이 부족해요 (${overDays}일 넘는 여행 예시 기준 ${man(minRepat)})`);
   }
   for (const a of user.activities) {
     if (!p.covers.includes(a)) issues.push(`${actLabel(a)} 사고는 보장 안 돼요`);

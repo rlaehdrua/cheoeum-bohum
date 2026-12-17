@@ -81,7 +81,6 @@ export default function Products() {
   const summary = (
     <View style={s.summary}>
       <T w="bold" size={15} lh={1.5}>
-        {input.situation === 'exchange' ? '교환학생·어학연수' : '단기 해외여행'} ·{' '}
         {[label(input.region, data.regions), `${input.days}일`, `${input.age}세`, silsonText].join(' · ')}
       </T>
       <T size={13} c={color.textMuted}>
