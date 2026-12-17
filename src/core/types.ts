@@ -189,9 +189,6 @@ export interface DisputeCase {
   hot: boolean;
 }
 
-/** 첫 화면에서 미리 보여주는 사례 (상품을 고르기 전이라 상품별 문장은 없어요) */
-export type DisputePreview = Pick<DisputeCase, 'id' | 'category' | 'title' | 'outcome' | 'outcomeLabel' | 'source'>;
-
 /** 상품 고르기 화면의 한 줄 */
 export interface ProductEntry {
   product: PricedProduct;

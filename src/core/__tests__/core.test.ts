@@ -8,7 +8,6 @@ import {
   listProducts,
   man,
   premium,
-  previewDisputes,
   productSummary,
   renderTemplate,
   sampleData as data,
@@ -215,32 +214,6 @@ describe('실제 분쟁 사례', () => {
       expect(ruleIds.has(id)).toBe(true);
       if (usableRealCase(c)) expect(c.source!.url).toMatch(/^https?:\/\//);
     }
-  });
-});
-
-describe('previewDisputes', () => {
-  it('유형이 겹치지 않게 limit건까지 골라요', () => {
-    const list = previewDisputes({ ...data, realCases: {} }, 4);
-    expect(list.map((c) => c.id)).toEqual(['start', 'lost', 'preexisting', 'leisure']);
-    expect(list.every((c) => !c.source && c.outcomeLabel)).toBe(true);
-  });
-  it('쓸 수 있는 실제 사례가 있으면 먼저 보여줘요', () => {
-    const real: RealCase = {
-      status: 'found',
-      verified: true,
-      confidence: 'high',
-      headline: '테스트용 제목',
-      story: '경위',
-      customer: '주장',
-      insurer: '판단',
-      outcome: 'partial',
-      source: { publisher: '테스트 기관', title: '', caseNo: '', date: '', url: 'https://example.com' },
-    };
-    const ok = previewDisputes({ ...data, realCases: { claim: real } }, 2);
-    expect(ok.map((c) => c.id)).toEqual(['claim', 'start']);
-    expect(ok[0]).toMatchObject({ title: '테스트용 제목', outcome: 'partial' });
-    const bad = previewDisputes({ ...data, realCases: { claim: { ...real, verified: false } } }, 2);
-    expect(bad.map((c) => c.id)).toEqual(['start', 'lost']);
   });
 });
 

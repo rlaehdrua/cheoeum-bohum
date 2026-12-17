@@ -1,41 +1,15 @@
-// ① 첫 화면: 분쟁 사례집 소개 + 자주 생기는 분쟁 미리보기
+// ① 첫 화면: 서비스 소개. 분쟁 사례는 여기서 보여주지 않고, 상품 고르기부터 상품별로 보여줘요.
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { previewDisputes, type DisputePreview } from '@/core';
-import { useTrip } from '@/state/trip';
-import { Badge, CASE_NOTE, DISCLAIMER, Disclaimer, PrimaryButton, T } from '@/ui/components';
+import { DISCLAIMER, Disclaimer, PrimaryButton, T } from '@/ui/components';
 import { Icon } from '@/ui/icons';
 import { useWide } from '@/ui/layout';
 import { color, radius, touch } from '@/ui/theme';
 
-/** 첫 화면에 미리 보여줄 사례 수 */
-const PREVIEW = 4;
-
-function PreviewCase({ c }: { c: DisputePreview }) {
-  return (
-    <View style={s.case}>
-      <View style={s.badges}>
-        <Badge label={c.source ? '실제 분쟁 사례' : '샘플 사례'} tone={c.source ? 'primary' : 'neutral'} />
-        <Badge label={c.category} tone="neutral" />
-        <Badge label={c.outcomeLabel} tone={c.outcome === 'paid' ? 'primary' : 'warn'} />
-      </View>
-      <T w="bold" size={16} lh={1.45}>
-        {c.title}
-      </T>
-      {c.source ? (
-        <T size={12} c={color.textMuted} lh={1.5}>
-          출처: {[c.source.publisher, c.source.date].filter(Boolean).join(' · ')}
-        </T>
-      ) : null}
-    </View>
-  );
-}
-
 export default function Home() {
-  const { data } = useTrip();
   const [showMyIns, setShowMyIns] = useState(false);
 
   const wide = useWide();
@@ -43,7 +17,7 @@ export default function Home() {
   const intro = (
     <>
       <T w="bold" size={wide ? 44 : 28} lh={1.38} style={{ marginTop: 8 }} accessibilityRole="header">
-        {'가입하기 전에,\n분쟁 사례부터\n보여드릴게요'}
+        {wide ? '가입하기 전에,\n분쟁 사례부터 보여드릴게요' : '가입하기 전에,\n분쟁 사례부터\n보여드릴게요'}
       </T>
       <T size={wide ? 17 : 15} c={color.textMuted} lh={1.6}>
         해외여행자보험 상품을 고르면 그 상품에서 자주 생기는 분쟁 사례를 쉬운 말로 풀어드려요. 미리 알고 나서 가입
@@ -52,18 +26,7 @@ export default function Home() {
     </>
   );
 
-  const start = <PrimaryButton label="상품별 분쟁 사례 보러 가기" onPress={() => router.push('/info')} />;
-
-  const preview = (
-    <>
-      <T w="bold" size={wide ? 17 : 15} style={{ marginTop: wide ? 0 : 18 }} accessibilityRole="header">
-        이런 분쟁이 자주 생겨요
-      </T>
-      {previewDisputes(data, PREVIEW).map((c) => (
-        <PreviewCase key={c.id} c={c} />
-      ))}
-    </>
-  );
+  const start = <PrimaryButton label="보험 상품 찾아보기" onPress={() => router.push('/info')} />;
 
   // 실손 중복 분쟁을 막으려면 이미 든 보험부터 알아야 해서 남겨둬요.
   const myIns = (
@@ -91,21 +54,18 @@ export default function Home() {
     </View>
   );
 
-  const disclaimer = <Disclaimer text={CASE_NOTE + ' ' + DISCLAIMER} />;
+  const disclaimer = <Disclaimer text={DISCLAIMER} />;
 
-  // 웹 넓은 화면: 왼쪽 소개·시작 버튼 + 오른쪽 사례 미리보기 2단. 로고는 상단 바에 있어요.
+  // 웹 넓은 화면: 소개와 시작 버튼을 가운데 한 단으로 보여줘요. 로고는 상단 바에 있어요.
   if (wide) {
     return (
       <View style={{ flex: 1, backgroundColor: color.bg }}>
         <ScrollView contentContainerStyle={s.wideContent}>
           <View style={s.wideInner}>
-            <View style={s.hero}>
-              <View style={{ flex: 1, gap: 18, paddingTop: 8 }}>
-                {intro}
-                {start}
-                {myIns}
-              </View>
-              <View style={{ flex: 1, maxWidth: 500, gap: 14 }}>{preview}</View>
+            <View style={{ gap: 18 }}>
+              {intro}
+              {start}
+              {myIns}
             </View>
             {disclaimer}
           </View>
@@ -125,7 +85,6 @@ export default function Home() {
         </View>
         {intro}
         {start}
-        {preview}
         {myIns}
         <View style={{ marginTop: 12 }}>{disclaimer}</View>
       </ScrollView>
@@ -135,17 +94,7 @@ export default function Home() {
 
 const s = StyleSheet.create({
   wideContent: { paddingHorizontal: 32, paddingTop: 72, paddingBottom: 64, alignItems: 'center' },
-  wideInner: { width: '100%', maxWidth: 1120, gap: 56 },
-  hero: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 64 },
-  case: {
-    padding: 16,
-    borderRadius: radius.lg,
-    borderWidth: 1.5,
-    borderColor: color.border,
-    backgroundColor: color.surface,
-    gap: 10,
-  },
-  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  wideInner: { width: '100%', maxWidth: 640, gap: 56 },
   toggle: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: touch, alignSelf: 'flex-start' },
   myIns: {
     padding: 16,
