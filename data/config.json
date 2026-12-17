@@ -1,6 +1,9 @@
 {
   "_meta": {
-    "note": "참고 보험료 계산과 조건 확인에 쓰는 상수예요."
+    "note": "참고 보험료 계산과 조건 확인에 쓰는 상수, 외부 서비스 주소예요."
+  },
+  "links": {
+    "myInsurance": "https://cont.insure.or.kr/"
   },
   "longStay": {
     "overDays": 90,

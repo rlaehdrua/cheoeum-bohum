@@ -123,6 +123,10 @@ export interface WarningRule {
 }
 
 export interface Config {
+  links: {
+    /** 내보험찾아줌 (생명·손해보험협회) */
+    myInsurance: string;
+  };
   /** 오래 머무는 여행: 이 일수를 넘으면 의료 후송 보장을 확인해요 */
   longStay: {
     overDays: number;

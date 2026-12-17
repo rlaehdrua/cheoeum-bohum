@@ -1,15 +1,17 @@
 // ① 첫 화면: 서비스 소개. 분쟁 사례는 여기서 보여주지 않고, 상품 고르기부터 상품별로 보여줘요.
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useTrip } from '@/state/trip';
 import { DISCLAIMER, Disclaimer, PrimaryButton, T } from '@/ui/components';
 import { Icon } from '@/ui/icons';
 import { useWide } from '@/ui/layout';
 import { color, radius, touch } from '@/ui/theme';
 
 export default function Home() {
+  const { data } = useTrip();
   const [showMyIns, setShowMyIns] = useState(false);
 
   const wide = useWide();
@@ -49,6 +51,16 @@ export default function Home() {
             실손보험이 있으면 국내 의료비는 두 번 받지 못해서 분쟁이 생기기도 해요. 생명·손해보험협회의
             「내보험찾아줌」에서 본인 인증으로 내 보험을 먼저 확인해보세요.
           </T>
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => Linking.openURL(data.config.links.myInsurance)}
+            style={s.toggle}
+          >
+            <T w="semibold" size={14} c={color.primaryDeep}>
+              내보험찾아줌 바로 가기
+            </T>
+            <Icon name="chevronRight" size={18} color={color.primaryDeep} />
+          </Pressable>
         </View>
       ) : null}
     </View>
