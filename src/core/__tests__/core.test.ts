@@ -18,12 +18,11 @@ import {
   won,
 } from '..';
 
-// 샘플 조건: 유럽 7일, 22세, 실손 있음, 스키
+// 샘플 조건: 유럽 7일, 22세, 실손 있음
 const sample: UserInput = {
   age: 22,
   region: 'europe',
   days: 7,
-  activities: ['ski'],
   silson: 'yes',
 };
 
@@ -71,7 +70,7 @@ describe('fitIssues', () => {
     for (const p of data.products) expect(fitIssues(p, sample, data)).toEqual([]);
   });
   it('120일 여행: 기간·의료 후송 미달을 이유로 알려줘요', () => {
-    const u: UserInput = { ...sample, days: 120, activities: [] };
+    const u: UserInput = { ...sample, days: 120 };
     expect(fitIssues(byId('A'), u, data)).toEqual([
       '최대 90일까지만 가입돼요',
       '의료 후송 보장이 부족해요 (90일 넘는 여행 예시 기준 1천만 원)',
@@ -79,16 +78,11 @@ describe('fitIssues', () => {
     expect(fitIssues(byId('F'), u, data)).toEqual([]);
     expect(fitIssues(byId('E'), u, data)).toEqual([]);
   });
-  it('고른 레저를 보장하지 않으면 알려줘요', () => {
-    const u: UserInput = { ...sample, activities: ['scuba'] };
-    expect(fitIssues(byId('A'), u, data)).toEqual(['스쿠버다이빙 사고는 보장 안 돼요']);
-    expect(fitIssues(byId('B'), u, data)).toEqual([]);
-  });
 });
 
 describe('buildDisputes', () => {
   it('A: 보장이 얇은 만큼 한도·미보장 분쟁이 많고, 이 상품에만 있는 사례가 맨 위예요 (9건)', () => {
-    expect(ids('A', { ...sample, activities: [], silson: 'no' })).toEqual([
+    expect(ids('A', { ...sample, silson: 'no' })).toEqual([
       'medlimit',
       'norepat',
       'nodelay',
@@ -101,7 +95,7 @@ describe('buildDisputes', () => {
     ]);
   });
   it('E: 세 레저를 모두 보장하고 국내 특약이 없으면 해당 사례를 안 만들어요 (6건)', () => {
-    expect(ids('E', { ...sample, activities: [], silson: 'no' })).toEqual([
+    expect(ids('E', { ...sample, silson: 'no' })).toEqual([
       'nodelay',
       'start',
       'lost',
@@ -124,15 +118,14 @@ describe('buildDisputes', () => {
   });
   it('내 조건에서 생기기 쉬운 사례는 주황 강조하고 맨 위로 올려요', () => {
     const cases = buildDisputes(byId('F'), sample, data);
-    expect(cases.filter((c) => c.hot).map((c) => c.id)).toEqual(['duplicate', 'leisure']);
-    expect(cases.slice(0, 2).map((c) => c.id)).toEqual(['duplicate', 'leisure']);
-    expect(cases[2].id).toBe('delay'); // 그다음은 일부 상품에만 있는 사례
-    expect(cases[3].id).toBe('start');
+    expect(cases.filter((c) => c.hot).map((c) => c.id)).toEqual(['duplicate']);
+    // 강조 사례 다음은 일부 상품에만 있는 사례, 그다음이 모든 상품 공통 사례
+    expect(cases.slice(0, 4).map((c) => c.id)).toEqual(['duplicate', 'delay', 'leisure', 'start']);
   });
   it('미주면 의료비 한도, 90일 넘게 머물면 의료 후송 사례가 강조돼요', () => {
-    const us = buildDisputes(byId('A'), { ...sample, region: 'americas', activities: [] }, data);
+    const us = buildDisputes(byId('A'), { ...sample, region: 'americas' }, data);
     expect(us.find((c) => c.id === 'medlimit')!.hot).toBe(true);
-    const ex = buildDisputes(byId('C'), { ...sample, days: 120, activities: [] }, data);
+    const ex = buildDisputes(byId('C'), { ...sample, days: 120 }, data);
     expect(ex.find((c) => c.id === 'repatlimit')!.hot).toBe(true);
     // 경계값: rules.json의 90과 config.longStay.overDays가 같아야 해요
     const edge = data.config.longStay.overDays;
@@ -233,7 +226,7 @@ describe('buildWarnings', () => {
 
 describe('listProducts', () => {
   it('순위를 매기지 않고 data 순서 그대로, 조건에 안 맞아도 빼지 않아요', () => {
-    const u: UserInput = { ...sample, days: 120, activities: [] };
+    const u: UserInput = { ...sample, days: 120 };
     const list = listProducts(u, data);
     expect(list.map((e) => e.product.id)).toEqual(data.products.map((p) => p.id));
     expect(list.find((e) => e.product.id === 'A')!.issues).toHaveLength(2);
@@ -242,13 +235,13 @@ describe('listProducts', () => {
     const f = listProducts(sample, data).find((e) => e.product.id === 'F')!;
     expect(f.product.price).toBe(13130);
     expect(f.cases).toHaveLength(8);
-    expect(f.hotCount).toBe(2);
+    expect(f.hotCount).toBe(1);
     expect(f.warnings).toEqual(['국내 의료비 특약이 내 실손보험과 겹쳐요']);
   });
 });
 
 describe('decisionSummary', () => {
-  const cases = buildDisputes(byId('E'), { ...sample, activities: [] }, data);
+  const cases = buildDisputes(byId('E'), sample, data);
   it('모든 사례를 확인해야 결정할 수 있어요', () => {
     const none = decisionSummary(cases, []);
     expect(none).toMatchObject({ total: 6, done: 0, ready: false });

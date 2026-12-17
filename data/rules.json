@@ -166,10 +166,6 @@
         "product": "notCovers",
         "op": "nonEmpty"
       },
-      "hotIf": {
-        "user": "activities",
-        "op": "nonEmpty"
-      },
       "story": "현지에서 즉흥적으로 레저 체험을 예약했다가 착지하면서 발목이 부러졌어요.",
       "customer": "여행 중 다친 것이니 상해 의료비를 받아야 한다고 주장했어요.",
       "insurer": [

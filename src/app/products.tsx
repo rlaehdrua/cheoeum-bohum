@@ -83,11 +83,6 @@ export default function Products() {
       <T w="bold" size={15} lh={1.5}>
         {[label(input.region, data.regions), `${input.days}일`, `${input.age}세`, silsonText].join(' · ')}
       </T>
-      <T size={13} c={color.textMuted}>
-        {input.activities.length
-          ? '레저: ' + input.activities.map((a) => label(a, data.activities)).join(', ')
-          : '레저 활동 없음'}
-      </T>
       <Pressable accessibilityRole="button" onPress={() => router.back()} style={s.change}>
         <T w="semibold" size={12} c={color.primaryDeep}>
           여행 조건 바꾸기

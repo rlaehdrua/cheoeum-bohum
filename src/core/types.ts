@@ -161,7 +161,6 @@ export interface UserInput {
   age: number;
   region: RegionKey;
   days: number;
-  activities: ActivityKey[];
   silson: Silson;
 }
 
@@ -194,7 +193,7 @@ export interface ProductEntry {
   product: PricedProduct;
   cases: DisputeCase[];
   hotCount: number;
-  /** 내 조건과 안 맞는 점 (기간·의료 후송·레저) */
+  /** 내 조건과 안 맞는 점 (기간·의료 후송) */
   issues: string[];
   warnings: string[];
 }

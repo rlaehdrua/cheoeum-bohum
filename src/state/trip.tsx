@@ -7,7 +7,6 @@ const initialInput: UserInput = {
   age: 22,
   region: 'europe',
   days: 7,
-  activities: [],
   silson: 'unknown',
 };
 

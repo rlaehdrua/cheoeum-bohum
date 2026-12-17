@@ -13,16 +13,12 @@ export function premium(p: Product, user: Pick<UserInput, 'region' | 'days' | 'a
 }
 
 /** 내 조건과 안 맞는 점. 비어 있으면 조건에 맞는 상품이에요. */
-export function fitIssues(p: Product, user: UserInput, data: Pick<Dataset, 'activities' | 'config'>): string[] {
-  const actLabel = (k: string) => data.activities.find((a) => a.key === k)?.label ?? k;
+export function fitIssues(p: Product, user: UserInput, data: Pick<Dataset, 'config'>): string[] {
   const issues: string[] = [];
   if (user.days > p.maxDays) issues.push(`최대 ${p.maxDays}일까지만 가입돼요`);
   const { overDays, minRepat } = data.config.longStay;
   if (user.days > overDays && p.repat < minRepat) {
     issues.push(`의료 후송 보장이 부족해요 (${overDays}일 넘는 여행 예시 기준 ${man(minRepat)})`);
-  }
-  for (const a of user.activities) {
-    if (!p.covers.includes(a)) issues.push(`${actLabel(a)} 사고는 보장 안 돼요`);
   }
   return issues;
 }

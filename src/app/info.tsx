@@ -38,7 +38,11 @@ export default function Info() {
           ))}
         </ChipRow>
       </Section>
+    </>
+  );
 
+  const extras = (
+    <>
       <Section title="여행 기간">
         <Stepper
           label="기간"
@@ -49,33 +53,6 @@ export default function Info() {
         />
         <T size={13} c={color.textMuted} lh={1.5}>
           출국일부터 귀국일까지의 날짜 수예요. 기간이 길면 가입 기간과 의료 후송 보장도 함께 확인해드려요.
-        </T>
-      </Section>
-    </>
-  );
-
-  const extras = (
-    <>
-      <Section title="계획한 레저 활동" hint="여러 개 선택">
-        <ChipRow>
-          {data.activities.map((a) => {
-            const on = input.activities.includes(a.key);
-            return (
-              <Chip
-                key={a.key}
-                label={a.label}
-                selected={on}
-                onPress={() =>
-                  update({
-                    activities: on ? input.activities.filter((x) => x !== a.key) : [...input.activities, a.key],
-                  })
-                }
-              />
-            );
-          })}
-        </ChipRow>
-        <T size={13} c={color.textMuted} lh={1.5}>
-          해당 없으면 비워두세요. 레저 사고는 분쟁이 잦고, 상품마다 보장 여부가 달라요.
         </T>
       </Section>
 
