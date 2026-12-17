@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'rea
 import { priceText, type ProductEntry } from '@/core';
 import { useTrip } from '@/state/trip';
 import { Badge, Card, Disclaimer, OutlineButton, PRODUCT_NOTE, Screen, T, WarnLine } from '@/ui/components';
+import { CompanyName } from '@/ui/company-name';
 import { sticky, useWide } from '@/ui/layout';
 import { color, radius } from '@/ui/theme';
 
@@ -16,10 +17,8 @@ function ProductCard({ entry, style }: { entry: ProductEntry; style?: StyleProp<
 
   return (
     <Card style={style}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <T size={13} c={color.textMuted}>
-          {q.co}
-        </T>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+        <CompanyName id={q.id} name={q.co} />
         {tier ? <Badge label={tier} tone="neutral" /> : null}
         {q.estimated?.length ? <Badge label="예시 포함" tone="neutral" /> : null}
       </View>

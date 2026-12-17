@@ -6,6 +6,7 @@ import { Linking, Pressable, StyleSheet, View } from 'react-native';
 import { priceText, productSummary, type Clause, type DisputeCase } from '@/core';
 import { useTrip } from '@/state/trip';
 import { Badge, Card, CASE_NOTE, PRODUCT_NOTE, Disclaimer, PrimaryButton, Screen, T, WarnLine } from '@/ui/components';
+import { CompanyName } from '@/ui/company-name';
 import { Icon } from '@/ui/icons';
 import { sticky, useWide } from '@/ui/layout';
 import { color, radius } from '@/ui/theme';
@@ -191,9 +192,7 @@ export default function ProductDetail() {
 
   const head = (
     <View style={{ gap: 6, flex: wide ? 1 : undefined }}>
-      <T size={13} c={color.textMuted}>
-        {[q.co, tierLabel].filter(Boolean).join(' · ')}
-      </T>
+      <CompanyName id={q.id} name={[q.co, tierLabel].filter(Boolean).join(' · ')} />
       <T w="bold" size={wide ? 28 : 22} accessibilityRole="header">
         {q.name}
       </T>

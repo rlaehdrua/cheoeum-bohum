@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { decisionSummary } from '@/core';
 import { useTrip } from '@/state/trip';
 import { Badge, Card, CASE_NOTE, PRODUCT_NOTE, Disclaimer, OutlineButton, PrimaryButton, Screen, T, WarnLine } from '@/ui/components';
+import { CompanyName } from '@/ui/company-name';
 import { Icon } from '@/ui/icons';
 import { isHovered, useWide } from '@/ui/layout';
 import { color, radius } from '@/ui/theme';
@@ -86,9 +87,7 @@ export default function Decide() {
 
   const head = (
     <View style={{ gap: 6 }}>
-      <T size={13} c={color.textMuted}>
-        {q.co}
-      </T>
+      <CompanyName id={q.id} name={q.co} />
       <T w="bold" size={wide ? 28 : 22} accessibilityRole="header">
         {q.name}, 가입할까요?
       </T>
