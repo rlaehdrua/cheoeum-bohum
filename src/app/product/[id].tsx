@@ -3,7 +3,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
-import { productSummary, won, type DisputeCase } from '@/core';
+import { productSummary, won, type Clause, type DisputeCase } from '@/core';
 import { useTrip } from '@/state/trip';
 import { Badge, Card, CASE_NOTE, DISCLAIMER, Disclaimer, PrimaryButton, Screen, T, WarnLine } from '@/ui/components';
 import { Icon } from '@/ui/icons';
@@ -25,10 +25,21 @@ function Row({ label, text }: { label: string; text: string }) {
   );
 }
 
-function CaseCard({ c, index, onClause }: { c: DisputeCase; index: number; onClause: () => void }) {
+function CaseCard({
+  c,
+  index,
+  open,
+  onClause,
+}: {
+  c: DisputeCase;
+  index: number;
+  /** 근거 조항 팝업이 열려 있는지. 팝업 없이 탭으로 옮겨 가는 화면에서는 넘기지 않아요. */
+  open?: boolean;
+  onClause: () => void;
+}) {
   const source = c.source;
   return (
-    <Card style={c.hot ? { borderColor: color.warnLine } : undefined}>
+    <Card style={open ? { borderColor: color.clauseLine } : c.hot ? { borderColor: color.warnLine } : undefined}>
       <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
         <View style={[s.num, { backgroundColor: c.hot ? color.warnStrong : color.primary }]}>
           <T w="bold" size={13} c="#FFFFFF">
@@ -60,10 +71,16 @@ function CaseCard({ c, index, onClause }: { c: DisputeCase; index: number; onCla
         </T>
       ) : null}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 20 }}>
-        <Pressable accessibilityRole="button" onPress={onClause} style={s.link}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={open === undefined ? undefined : { expanded: open }}
+          aria-expanded={open}
+          onPress={onClause}
+          style={s.link}
+        >
           <Icon name="doc" size={16} color={color.primaryDeep} />
           <T w="semibold" size={13} c={color.primaryDeep}>
-            근거 조항 보기
+            {open ? '근거 조항 닫기' : '근거 조항 보기'}
           </T>
         </Pressable>
         {source ? (
@@ -79,11 +96,36 @@ function CaseCard({ c, index, onClause }: { c: DisputeCase; index: number; onCla
   );
 }
 
+/** 넓은 화면에서 사례 오른쪽에 뜨는 근거 조항 팝업 */
+function ClausePopup({ index, clause, onClose }: { index: number; clause: Clause; onClose: () => void }) {
+  return (
+    <View style={s.popup} accessibilityLiveRegion="polite">
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <T w="semibold" size={13} c={color.textSub}>
+          사례 {index + 1}의 근거 조항
+        </T>
+        <Pressable accessibilityRole="button" accessibilityLabel="근거 조항 닫기" onPress={onClose} style={s.close}>
+          <Icon name="close" size={20} color={color.textSub} />
+        </Pressable>
+      </View>
+      <T w="bold" size={16} lh={1.4} accessibilityRole="header">
+        {clause.title}
+      </T>
+      <T size={15} c={color.text} lh={1.7}>
+        {clause.text}
+      </T>
+      <T size={12} c={color.textMuted} lh={1.5}>
+        샘플 약관이에요. 실제 상품 약관 문구와 다를 수 있어요.
+      </T>
+    </View>
+  );
+}
+
 export default function ProductDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data, entry } = useTrip();
   const [tab, setTab] = useState<Tab>('cases');
-  const [highlight, setHighlight] = useState<string | null>(null);
+  const [openCase, setOpenCase] = useState<string | null>(null);
   const wide = useWide();
 
   const e = entry(String(id));
@@ -98,7 +140,10 @@ export default function ProductDetail() {
   const cases = e.cases;
   const tierLabel = data.tiers.find((t) => t.key === q.tier)?.label;
 
-  // 사례 순서대로 근거 조항, 강조된 조항을 맨 위로
+  const openIndex = cases.findIndex((c) => c.id === openCase);
+  const highlight = cases[openIndex]?.clauseId ?? null;
+
+  // 좁은 화면의 약관 원문 탭: 사례 순서대로 근거 조항, 강조된 조항을 맨 위로
   const clauseIds = [...new Set(cases.map((c) => c.clauseId))];
   if (highlight) clauseIds.sort((a, b) => Number(b === highlight) - Number(a === highlight));
 
@@ -152,9 +197,14 @@ export default function ProductDetail() {
           key={c.id}
           c={c}
           index={i}
+          open={wide ? c.id === openCase : undefined}
           onClause={() => {
-            setHighlight(c.clauseId);
-            setTab('clauses');
+            if (wide) {
+              setOpenCase(c.id === openCase ? null : c.id);
+            } else {
+              setOpenCase(c.id);
+              setTab('clauses');
+            }
           }}
         />
       ))}
@@ -164,7 +214,7 @@ export default function ProductDetail() {
   const summaryBlock = (
     <View style={s.grid}>
       {productSummary(q, data).map((kv) => (
-        <View key={kv.label} style={[s.cell, wide && { width: '23.5%' }]}>
+        <View key={kv.label} style={[s.cell, wide && { width: '47%' }]}>
           <T size={12} c={color.textMuted}>
             {kv.label}
           </T>
@@ -200,7 +250,7 @@ export default function ProductDetail() {
 
   const stepOpt = <Stack.Screen options={{ headerRight: () => <T size={13} c={color.textMuted}>3 / 4</T> }} />;
 
-  // 웹 넓은 화면: 탭 없이 한 화면에. 분쟁 사례와 약관 원문을 나란히 두고, 근거 조항은 오른쪽 맨 위에 강조돼요.
+  // 웹 넓은 화면: 탭 없이 한 화면에. 왼쪽은 분쟁 사례, 오른쪽은 한눈에 보기예요. "근거 조항 보기"를 누르면 그 조항만 오른쪽 위에 떠요.
   if (wide) {
     return (
       <Screen maxWidth={1120}>
@@ -218,17 +268,14 @@ export default function ProductDetail() {
             {casesBlock}
           </View>
           <View style={[{ flex: 1, gap: 12 }, sticky(24)]}>
+            {highlight ? (
+              <ClausePopup index={openIndex} clause={data.clauses[highlight]} onClose={() => setOpenCase(null)} />
+            ) : null}
             <T w="bold" size={17} accessibilityRole="header">
-              {tabs[2].label}
+              {tabs[1].label}
             </T>
-            {clausesBlock}
+            {summaryBlock}
           </View>
-        </View>
-        <View style={{ gap: 12 }}>
-          <T w="bold" size={17} accessibilityRole="header">
-            {tabs[1].label}
-          </T>
-          {summaryBlock}
         </View>
         <View style={{ alignSelf: 'flex-end', minWidth: 280 }}>{decideButton}</View>
         <Disclaimer text={DISCLAIMER} />
@@ -286,5 +333,17 @@ const s = StyleSheet.create({
   },
   num: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   here: { padding: 12, borderRadius: radius.sm, backgroundColor: color.primaryTint, gap: 4 },
+  popup: {
+    padding: 20,
+    paddingTop: 10,
+    marginBottom: 8,
+    borderRadius: radius.lg,
+    borderWidth: 1.5,
+    borderColor: color.clauseLine,
+    backgroundColor: color.clauseBg,
+    boxShadow: '0 8px 24px rgba(21, 25, 43, 0.14)',
+    gap: 10,
+  },
+  close: { width: 44, height: 44, marginRight: -12, alignItems: 'center', justifyContent: 'center' },
   link: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, alignSelf: 'flex-start' },
 });

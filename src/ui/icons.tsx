@@ -17,6 +17,7 @@ const paths = {
   info: ['M12 16v-4', 'M12 8h.01'],
   plus: ['M12 5v14', 'M5 12h14'],
   minus: ['M5 12h14'],
+  close: ['M18 6L6 18', 'M6 6l12 12'],
 } as const;
 
 // 아이콘은 장식이라 스크린리더에서 숨겨요. 웹은 RN 전용 속성을 모르기 때문에 aria-hidden을 써요.
