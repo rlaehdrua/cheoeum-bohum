@@ -33,7 +33,7 @@ function ProductCard({ entry, style }: { entry: ProductEntry; style?: StyleProp<
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 'auto' }}>
         <View style={{ flex: 1 }}>
-          <T size={12} c={color.textMuted}>
+          <T size={12} c={color.primary}>
             참고 보험료 {won(q.price)}
           </T>
           {done ? (

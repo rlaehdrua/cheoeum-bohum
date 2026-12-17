@@ -198,7 +198,7 @@ export default function ProductDetail() {
       <T size={14} c={color.textSub} lh={1.5}>
         {q.oneLine}
       </T>
-      <T size={13} c={color.textMuted}>
+      <T size={13} c={color.primary}>
         참고 보험료 {won(q.price)}
       </T>
     </View>
