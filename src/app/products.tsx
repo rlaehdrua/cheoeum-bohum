@@ -96,9 +96,6 @@ export default function Products() {
       <T w="bold" size={wide ? 20 : 22} accessibilityRole="header">
         어떤 상품이 궁금해요?
       </T>
-      <T size={14} c={color.textMuted} lh={1.5}>
-        순위는 매기지 않아요. 상품을 고르면 그 상품에서 자주 생기는 분쟁 사례를 보여드려요.
-      </T>
     </View>
   );
 
