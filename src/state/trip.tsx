@@ -10,6 +10,7 @@ const initialInput: UserInput = {
   region: 'europe',
   days: 7,
   silson: 'unknown',
+  priorities: [],
 };
 
 interface TripState {

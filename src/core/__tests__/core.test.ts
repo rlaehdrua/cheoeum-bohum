@@ -11,6 +11,7 @@ import {
   man,
   premium,
   priceText,
+  priorityScore,
   productSummary,
   renderTemplate,
   appData,
@@ -35,6 +36,7 @@ const sample: UserInput = {
   region: 'europe',
   days: 7,
   silson: 'yes',
+  priorities: [],
 };
 
 const byId = (id: string) => {
@@ -47,6 +49,31 @@ const priced = (id: string, u: UserInput = sample): PricedProduct => ({
   price: premium(byId(id), u, data.config),
 });
 const ids = (id: string, u: UserInput = sample) => buildDisputes(byId(id), u, data).map((c) => c.id);
+
+describe('챙기고 싶은 보장', () => {
+  it('안 고르면 data 순서 그대로예요', () => {
+    expect(listProducts(sample, data).map((e) => e.product.id)).toEqual(data.products.map((p) => p.id));
+  });
+  it('휴대품을 고르면 휴대품 한도가 큰 순서이고, 카드에 값을 보여줘요', () => {
+    const list = listProducts({ ...sample, priorities: ['phone'] }, data);
+    const values = list.map((e) => e.product.baggage ?? -1);
+    expect(values).toEqual([...values].sort((a, b) => b - a));
+    expect(list[0].matches).toEqual([{ key: 'phone', label: '휴대품', value: man(values[0]), estimated: false }]);
+  });
+  it('예시로 채운 값은 아무리 커도 순서에 쓰지 않아요', () => {
+    const big = { ...byId('A'), id: 'X', baggage: 999999, estimated: ['baggage' as const] };
+    const list = listProducts({ ...sample, priorities: ['phone'] }, { ...data, products: [big, ...data.products] });
+    expect(list.at(-1)!.product.id).toBe('X');
+    expect(list.at(-1)!.matches[0].estimated).toBe(true);
+  });
+  it('여러 개를 고르면 점수를 더해요', () => {
+    const products = data.products;
+    const chosen = data.priorities.filter((p) => p.key === 'phone' || p.key === 'medical');
+    const order = listProducts({ ...sample, priorities: ['phone', 'medical'] }, data).map((e) => e.product.id);
+    const scores = order.map((id) => priorityScore(products.find((p) => p.id === id)!, products, chosen));
+    expect(scores).toEqual([...scores].sort((a, b) => b - a));
+  });
+});
 
 describe('format', () => {
   it('won은 천 단위 쉼표를 붙여요', () => {

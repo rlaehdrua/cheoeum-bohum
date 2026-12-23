@@ -29,6 +29,14 @@ function ProductCard({ entry, style }: { entry: ProductEntry; style?: StyleProp<
         {q.oneLine}
       </T>
 
+      {entry.matches.length ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+          {entry.matches.map((m) => (
+            <Badge key={m.key} label={`${m.label} ${m.value}${m.estimated ? ' (예시)' : ''}`} tone={m.estimated ? 'neutral' : 'primary'} />
+          ))}
+        </View>
+      ) : null}
+
       {entry.issues.length ? <WarnLine text={'내 조건과 안 맞아요: ' + entry.issues.join(' · ')} /> : null}
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 'auto' }}>
@@ -80,10 +88,14 @@ export default function Products() {
   const label = (k: string, list: { key: string; label: string }[]) => list.find((x) => x.key === k)?.label ?? k;
   const silsonText = { yes: '실손 있음', no: '실손 없음', unknown: '실손 모름' }[input.silson];
 
+  const chosen = data.priorities.filter((p) => input.priorities.includes(p.key));
   const summary = (
     <View style={s.summary}>
       <T w="bold" size={15} lh={1.5}>
         {[label(input.region, data.regions), `${input.days}일`, `${input.age}세`, silsonText].join(' · ')}
+      </T>
+      <T size={13} c={color.textSub} lh={1.5}>
+        챙기는 보장: {chosen.length ? chosen.map((p) => p.label).join(', ') : '고르지 않았어요'}
       </T>
       <Pressable accessibilityRole="button" onPress={() => router.back()} style={s.change}>
         <T w="semibold" size={12} c={color.primaryDeep}>
@@ -97,6 +109,11 @@ export default function Products() {
     <View style={{ gap: 6 }}>
       <T w="bold" size={wide ? 20 : 22} accessibilityRole="header">
         어떤 상품이 궁금해요?
+      </T>
+      <T size={13} c={color.textSub} lh={1.5}>
+        {chosen.length
+          ? `${chosen.map((p) => p.short).join('·')} 보장이 큰 순서예요. 확인하지 못한 ‘예시’ 값은 순서에 넣지 않았어요. 보험료 순서가 아니에요.`
+          : '챙기고 싶은 보장을 고르면 그 보장이 큰 상품부터 보여드려요.'}
       </T>
     </View>
   );

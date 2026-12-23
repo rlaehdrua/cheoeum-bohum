@@ -57,5 +57,44 @@
       "key": "paid",
       "label": "보험금을 받았어요"
     }
+  ],
+  "priorities": [
+    {
+      "key": "phone",
+      "label": "휴대폰·소지품 도난·파손",
+      "short": "휴대품",
+      "fact": "baggage",
+      "note": "휴대폰을 잃어버린 ‘분실’은 거의 모든 상품에서 보상되지 않아요. 도난·파손만 보상돼요."
+    },
+    {
+      "key": "medical",
+      "label": "해외 병원비",
+      "short": "해외 의료비",
+      "fact": "medical"
+    },
+    {
+      "key": "delay",
+      "label": "항공기 지연·결항",
+      "short": "항공 지연",
+      "fact": "delay"
+    },
+    {
+      "key": "liability",
+      "label": "남에게 입힌 피해",
+      "short": "배상책임",
+      "fact": "liability"
+    },
+    {
+      "key": "repat",
+      "label": "큰 사고 때 구조·이송",
+      "short": "의료 후송",
+      "fact": "repat"
+    },
+    {
+      "key": "domestic",
+      "label": "귀국 후 국내 치료",
+      "short": "국내 의료비",
+      "fact": "domestic"
+    }
   ]
 }

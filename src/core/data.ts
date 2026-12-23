@@ -19,6 +19,7 @@ export const appData: Dataset = {
   warnings: rulesJson.warnings as Dataset['warnings'],
   activities: taxonomyJson.activities as Dataset['activities'],
   regions: taxonomyJson.regions as Dataset['regions'],
+  priorities: taxonomyJson.priorities as Dataset['priorities'],
   tiers: taxonomyJson.tiers as Dataset['tiers'],
   outcomes: taxonomyJson.outcomes as Dataset['outcomes'],
   config: configJson as unknown as Dataset['config'],

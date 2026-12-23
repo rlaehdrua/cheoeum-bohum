@@ -1,7 +1,7 @@
 // 참고 보험료, 내 조건과 안 맞는 점, 상품 고르기 목록을 만들어요. 순위는 매기지 않아요.
 import { buildDisputes, buildWarnings } from './disputes';
 import { deductText, ESTIMATE_NOTE, man, UNKNOWN, won } from './format';
-import type { Config, Dataset, PricedProduct, Product, ProductEntry, ProductFactKey, ProductsFile, RealProduct, UserInput } from './types';
+import type { Config, Dataset, PricedProduct, Priority, PriorityMatch, Product, ProductEntry, ProductFactKey, ProductsFile, RealProduct, UserInput } from './types';
 
 /**
  * 검색으로 찾은 실제 상품을 앱 상품으로 바꿔요. 근거 문장을 확인한 값만 쓰고 나머지는 null 이에요.
@@ -117,16 +117,54 @@ export function fitIssues(p: Product, user: UserInput, data: Pick<Dataset, 'conf
   return issues;
 }
 
-/** 모든 상품을 data 순서 그대로 돌려줘요. 조건에 안 맞아도 빼지 않고 이유를 함께 보여줘요. */
+/** 비교에 쓸 숫자. 확인하지 못해 예시로 채운 값이나 모르는 값은 null 이에요. */
+function confirmedValue(p: Product, pr: Priority): number | null {
+  if (p.estimated?.includes(pr.fact)) return null;
+  const v = p[pr.fact];
+  return v === null ? null : Number(v);
+}
+
+function matchText(p: Product, pr: Priority): PriorityMatch {
+  const v = p[pr.fact];
+  const value = v === null ? UNKNOWN : typeof v === 'boolean' ? (v ? '있음' : '없음') : man(v);
+  return { key: pr.key, label: pr.short, value, estimated: Boolean(p.estimated?.includes(pr.fact)) };
+}
+
+/**
+ * 고른 보장이 큰 순서로 정렬할 점수. 보장마다 "이 상품보다 확인된 값이 작은 상품 비율"(0~1)을 더해요.
+ * 예시 값과 모르는 값은 0점이라 확인된 상품보다 앞서지 않아요. 보험료는 점수에 넣지 않아요.
+ */
+export function priorityScore(p: Product, products: Product[], chosen: Priority[]): number {
+  return chosen.reduce((sum, pr) => {
+    const mine = confirmedValue(p, pr);
+    if (mine === null) return sum;
+    const others = products.filter((o) => o !== p);
+    if (!others.length) return sum;
+    const below = others.filter((o) => {
+      const v = confirmedValue(o, pr);
+      return v === null || v < mine;
+    }).length;
+    return sum + below / others.length;
+  }, 0);
+}
+
+/**
+ * 모든 상품을 돌려줘요. 조건에 안 맞아도 빼지 않고 이유를 함께 보여줘요.
+ * 챙기고 싶은 보장을 고르면 그 보장이 큰 순서로, 안 고르면 data 순서 그대로예요 (점수가 같아도 data 순서).
+ */
 export function listProducts(user: UserInput, data: Dataset): ProductEntry[] {
-  return data.products.map((p) => {
-    return {
+  const chosen = data.priorities.filter((pr) => user.priorities.includes(pr.key));
+  const entries = data.products.map((p) => ({
+    entry: {
       product: { ...p, price: premium(p, user, data.config) },
       cases: buildDisputes(p, user, data),
       issues: fitIssues(p, user, data),
       warnings: buildWarnings(p, user, data),
-    };
-  });
+      matches: chosen.map((pr) => matchText(p, pr)),
+    },
+    score: chosen.length ? priorityScore(p, data.products, chosen) : 0,
+  }));
+  return entries.sort((a, b) => b.score - a.score).map((x) => x.entry);
 }
 
 /** 카드·상세에 보이는 보험료 한 줄. 공시 값을 여행 조건에 맞춰 계산한 것이라 "약"을 붙여요. */

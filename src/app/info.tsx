@@ -2,9 +2,9 @@
 import { router, Stack } from 'expo-router';
 import { View } from 'react-native';
 
-import type { Silson } from '@/core';
+import type { PriorityKey, Silson } from '@/core';
 import { useTrip } from '@/state/trip';
-import { Card, Chip, ChipRow, PrimaryButton, Screen, Section, Stepper, T } from '@/ui/components';
+import { Card, Chip, ChipRow, PrimaryButton, Screen, Section, Stepper, T, WarnLine } from '@/ui/components';
 import { useWide } from '@/ui/layout';
 import { color } from '@/ui/theme';
 
@@ -18,6 +18,25 @@ export default function Info() {
   const { data, input, update } = useTrip();
   const { age, days } = input;
   const wide = useWide();
+  const toggle = (k: PriorityKey) =>
+    update({ priorities: input.priorities.includes(k) ? input.priorities.filter((x) => x !== k) : [...input.priorities, k] });
+  const notes = data.priorities.filter((p) => p.note && input.priorities.includes(p.key));
+
+  const priorities = (
+    <Section title="가장 챙기고 싶은 보장은 뭐예요?">
+      <ChipRow>
+        {data.priorities.map((p) => (
+          <Chip key={p.key} label={p.label} selected={input.priorities.includes(p.key)} onPress={() => toggle(p.key)} />
+        ))}
+      </ChipRow>
+      <T size={13} c={color.textMuted} lh={1.5}>
+        여러 개 골라도 돼요. 고른 보장이 큰 상품부터 보여드려요.
+      </T>
+      {notes.map((p) => (
+        <WarnLine key={p.key} text={p.note!} />
+      ))}
+    </Section>
+  );
 
   const basics = (
     <>
@@ -73,15 +92,19 @@ export default function Info() {
     <Screen maxWidth={960} footer={<PrimaryButton label="다음" onPress={() => router.push('/products')} />}>
       <Stack.Screen options={{ headerRight: () => <T size={13} c={color.textMuted}>1 / 4</T> }} />
       <T size={14} c={color.textSub} lh={1.5}>
-        알려주신 내용은 내 여행에서 특히 조심할 분쟁 사례를 표시하는 데 써요.
+        알려주신 내용으로 챙기고 싶은 보장이 큰 상품부터 보여드리고, 내 여행에서 특히 조심할 분쟁 사례를 표시해요.
       </T>
       {wide ? (
-        <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 20 }}>
-          <Card style={{ flex: 1, padding: 24, gap: 24 }}>{basics}</Card>
-          <Card style={{ flex: 1, padding: 24, gap: 24 }}>{extras}</Card>
-        </View>
+        <>
+          <Card style={{ padding: 24, gap: 24 }}>{priorities}</Card>
+          <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 20 }}>
+            <Card style={{ flex: 1, padding: 24, gap: 24 }}>{basics}</Card>
+            <Card style={{ flex: 1, padding: 24, gap: 24 }}>{extras}</Card>
+          </View>
+        </>
       ) : (
         <>
+          {priorities}
           {basics}
           {extras}
         </>

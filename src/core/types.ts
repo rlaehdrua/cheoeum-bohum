@@ -3,6 +3,7 @@
 
 export type TierKey = 'basic' | 'standard' | 'premium';
 export type RegionKey = 'asia' | 'europe' | 'americas';
+export type PriorityKey = 'phone' | 'medical' | 'delay' | 'liability' | 'repat' | 'domestic';
 export type ActivityKey = 'ski' | 'scuba' | 'sky';
 export type Silson = 'yes' | 'no' | 'unknown';
 
@@ -100,6 +101,16 @@ export interface Clause {
 export interface Labeled<K extends string> {
   key: K;
   label: string;
+}
+
+/** 가장 챙기고 싶은 보장 선택지 (data/taxonomy.json) */
+export interface Priority extends Labeled<PriorityKey> {
+  /** 카드에 붙는 짧은 이름 */
+  short: string;
+  /** 비교할 상품 값 */
+  fact: Exclude<ProductFactKey, 'premium' | 'maxDays' | 'deduct'>;
+  /** 고르면 함께 보여줄 주의할 점 */
+  note?: string;
 }
 
 export interface Tier extends Labeled<TierKey> {
@@ -219,6 +230,7 @@ export interface Dataset {
   warnings: WarningRule[];
   activities: Labeled<ActivityKey>[];
   regions: Labeled<RegionKey>[];
+  priorities: Priority[];
   tiers: Tier[];
   outcomes: Labeled<Outcome>[];
   config: Config;
@@ -231,6 +243,8 @@ export interface UserInput {
   region: RegionKey;
   days: number;
   silson: Silson;
+  /** 가장 챙기고 싶은 보장. 고르면 그 보장이 큰 상품부터 보여줘요. */
+  priorities: PriorityKey[];
 }
 
 export interface PricedProduct extends Product {
@@ -266,6 +280,16 @@ export interface ProductEntry {
   /** 내 조건과 안 맞는 점 (기간·의료 후송) */
   issues: string[];
   warnings: string[];
+  /** 고른 보장마다 이 상품의 값 (카드에 보여줘요) */
+  matches: PriorityMatch[];
+}
+
+export interface PriorityMatch {
+  key: PriorityKey;
+  label: string;
+  value: string;
+  /** 확인하지 못해 다른 보험사를 참고한 값이에요. 순서에는 쓰지 않아요. */
+  estimated: boolean;
 }
 
 /** 가입 결정 체크리스트 진행 상황 */
