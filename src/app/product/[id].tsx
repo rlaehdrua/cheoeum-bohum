@@ -5,7 +5,7 @@ import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
 import { priceText, productSummary, type Clause, type DisputeCase } from '@/core';
 import { useTrip } from '@/state/trip';
-import { Badge, Card, CASE_NOTE, PRODUCT_NOTE, Disclaimer, PrimaryButton, Screen, T, WarnLine } from '@/ui/components';
+import { Badge, Card, CASE_NOTE, PRODUCT_NOTE, Disclaimer, PrimaryButton, Screen, T } from '@/ui/components';
 import { CompanyName } from '@/ui/company-name';
 import { Icon } from '@/ui/icons';
 import { sticky, useWide } from '@/ui/layout';
@@ -213,21 +213,6 @@ export default function ProductDetail() {
     </View>
   );
 
-  const fit =
-    e.issues.length || e.warnings.length ? (
-      <View style={{ gap: 6 }}>
-        <T w="bold" size={14}>
-          내 조건과 맞춰보면
-        </T>
-        {e.issues.map((w) => (
-          <WarnLine key={w} text={w} />
-        ))}
-        {e.warnings.map((w) => (
-          <WarnLine key={w} text={w} />
-        ))}
-      </View>
-    ) : null;
-
   const casesBlock = (
     <View style={{ gap: 10 }}>
       <T size={13} c={color.textMuted} lh={1.5}>
@@ -311,7 +296,6 @@ export default function ProductDetail() {
           {head}
           <View style={{ minWidth: 220 }}>{decideButton}</View>
         </View>
-        {fit}
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 28 }}>
           <View style={{ flex: 1.15, gap: 12 }}>
             <T w="bold" size={17} accessibilityRole="header">
@@ -339,7 +323,6 @@ export default function ProductDetail() {
     <Screen footer={decideButton}>
       {stepOpt}
       {head}
-      {fit}
 
       <View style={s.tabs} accessibilityRole="tablist">
         {tabs.map((t) => {
