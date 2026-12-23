@@ -8,8 +8,16 @@ import { color } from './theme';
 const LOGOS: Record<string, ImageSourcePropType | undefined> = {
   db: require('../../assets/images/insurers/db.png'),
   kb: require('../../assets/images/insurers/kb.png'),
+  nh: require('../../assets/images/insurers/nh.png'),
   lina: require('../../assets/images/insurers/lina.png'),
+  lotte: require('../../assets/images/insurers/lotte.png'),
+  meritz: require('../../assets/images/insurers/meritz.png'),
+  samsung: require('../../assets/images/insurers/samsung.png'),
+  shinhanez: require('../../assets/images/insurers/shinhanez.png'),
+  axa: require('../../assets/images/insurers/axa.png'),
   kakaopay: require('../../assets/images/insurers/kakaopay.png'),
+  hana: require('../../assets/images/insurers/hana.png'),
+  hanwha: require('../../assets/images/insurers/hanwha.png'),
   hyundai: require('../../assets/images/insurers/hyundai.png'),
 };
 

@@ -32,6 +32,11 @@
             "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
             "type": "disclosure"
           }
+        ],
+        "names": [
+          "DB손해보험",
+          "DB손보",
+          "프로미"
         ]
       },
       {
@@ -49,6 +54,32 @@
             "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
             "type": "disclosure"
           }
+        ],
+        "names": [
+          "KB손해보험",
+          "KB손보"
+        ]
+      },
+      {
+        "id": "nh",
+        "co": "NH농협손해보험",
+        "domains": [
+          "nhfire.co.kr"
+        ],
+        "pages": [
+          {
+            "url": "https://www.nhfire.co.kr/products/general-entry-design/product-notice/FMPDTDR0011",
+            "type": "official"
+          },
+          {
+            "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+            "type": "disclosure"
+          }
+        ],
+        "names": [
+          "농협손해보험",
+          "농협손보",
+          "NH손보"
         ]
       },
       {
@@ -67,6 +98,100 @@
             "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
             "type": "disclosure"
           }
+        ],
+        "names": [
+          "라이나",
+          "Chubb",
+          "처브"
+        ]
+      },
+      {
+        "id": "lotte",
+        "co": "롯데손해보험",
+        "domains": [
+          "lotteins.co.kr"
+        ],
+        "pages": [
+          {
+            "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+            "type": "disclosure"
+          }
+        ],
+        "names": [
+          "롯데손해보험",
+          "롯데손보",
+          "let:click"
+        ]
+      },
+      {
+        "id": "meritz",
+        "co": "메리츠화재",
+        "domains": [
+          "meritzfire.com"
+        ],
+        "pages": [
+          {
+            "url": "https://trvins.meritzfire.com/lnk/dirc",
+            "type": "official"
+          },
+          {
+            "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+            "type": "disclosure"
+          }
+        ],
+        "names": [
+          "메리츠"
+        ]
+      },
+      {
+        "id": "samsung",
+        "co": "삼성화재",
+        "domains": [
+          "samsungfire.com"
+        ],
+        "pages": [
+          {
+            "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+            "type": "disclosure"
+          }
+        ],
+        "names": [
+          "삼성화재"
+        ]
+      },
+      {
+        "id": "shinhanez",
+        "co": "신한EZ손해보험",
+        "domains": [
+          "shinhanez.co.kr"
+        ],
+        "pages": [
+          {
+            "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+            "type": "disclosure"
+          }
+        ],
+        "names": [
+          "신한EZ",
+          "신한 EZ",
+          "신한이지"
+        ]
+      },
+      {
+        "id": "axa",
+        "co": "AXA손해보험",
+        "domains": [
+          "axa.co.kr"
+        ],
+        "pages": [
+          {
+            "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+            "type": "disclosure"
+          }
+        ],
+        "names": [
+          "AXA",
+          "악사"
         ]
       },
       {
@@ -84,6 +209,49 @@
             "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
             "type": "disclosure"
           }
+        ],
+        "names": [
+          "카카오페이"
+        ]
+      },
+      {
+        "id": "hana",
+        "co": "하나손해보험",
+        "domains": [
+          "hanainsure.co.kr"
+        ],
+        "pages": [
+          {
+            "url": "https://www.hanainsure.co.kr/w/product/travelLeisure/abroadTravelIntro",
+            "type": "official"
+          },
+          {
+            "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+            "type": "disclosure"
+          }
+        ],
+        "names": [
+          "하나손해보험",
+          "하나손보"
+        ]
+      },
+      {
+        "id": "hanwha",
+        "co": "한화손해보험",
+        "domains": [
+          "hwgeneralins.com",
+          "carrotins.com"
+        ],
+        "pages": [
+          {
+            "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+            "type": "disclosure"
+          }
+        ],
+        "names": [
+          "한화손해보험",
+          "한화손보",
+          "캐롯"
         ]
       },
       {
@@ -105,13 +273,18 @@
             "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
             "type": "disclosure"
           }
+        ],
+        "names": [
+          "현대해상"
         ]
       }
     ],
-    "fetchedAt": "2026-12-17T09:52:35.583Z",
+    "fetchedAt": "2026-12-23T04:20:29.988Z",
     "model": "claude-opus-5-5",
     "blocked": [
+      "hwgeneralins.com",
       "kbinsure.co.kr",
+      "lotteins.co.kr",
       "samsungfire.com"
     ]
   },
@@ -410,6 +583,415 @@
       "extra": [],
       "note": "플랜별 보장금액(의료비·휴대품·배상·구조송환·국내실손)은 공식 페이지가 아닌 제3자 블로그(krtraveler) 표의 스탠다드 플랜 값이에요. 항공기 지연은 공식 페이지의 지수형 특약 최대 정액(10만원)을 썼으며, 블로그 표의 실손형 항공기 및 수하물 지연비용은 20만원이에요. 휴대품은 1개(1쌍)당 20만원 한도가 따로 있어요. 대부분 담보가 특약 가입 시 보장돼요.",
       "fetchedAt": "2026-12-17T09:50:16.684Z"
+    },
+    "nh": {
+      "status": "found",
+      "co": "NH농협손해보험",
+      "name": "해외여행보험",
+      "plan": "",
+      "oneLine": "해외여행 중 24시간 한국어 전화 의료 상담과 수하물·여권 분실 안내 등 여행·보상 지원 서비스를 함께 제공해요.",
+      "source": "official",
+      "url": "https://www.nhfire.co.kr/products/general-entry-design/product-notice/FMPDTDR0011",
+      "facts": {
+        "medical": null,
+        "baggage": null,
+        "deduct": null,
+        "liability": null,
+        "delay": null,
+        "repat": null,
+        "maxDays": null,
+        "premium": {
+          "value": 3090,
+          "quote": "4 농협손보 농협해외여행자보험 3,090원 15~80",
+          "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+          "source": "disclosure"
+        },
+        "domestic": null
+      },
+      "extra": [],
+      "note": "NH농협손해보험 공식 페이지에는 담보별 보장 금액이 없어 한도 항목은 모두 비워 뒀어요. 보험료는 보험다모아 공시(만 30세 남성, 표준보장)를 옮긴 블로그 표의 '농협해외여행자보험' 금액이에요.",
+      "fetchedAt": "2026-12-23T04:18:27.783Z"
+    },
+    "lotte": {
+      "status": "found",
+      "co": "롯데손해보험",
+      "name": "let:click 해외여행보험III",
+      "plan": "",
+      "oneLine": "롯데손해보험의 개인용 단기 해외여행보험으로, 비교 표에 가입연령 16~79세로 나와 있어요.",
+      "source": "disclosure",
+      "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+      "facts": {
+        "medical": null,
+        "baggage": null,
+        "deduct": null,
+        "liability": null,
+        "delay": {
+          "value": 10,
+          "quote": "롯데손해보험의 ‘간편 가입형’ 상품은 항공기 지연 시 식비나 숙박비 등의 추가 비용을 최대 10만원까지 보상합니다.",
+          "url": "https://unirepublics.com/%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89%EC%9E%90%EB%B3%B4%ED%97%98-%ED%95%84%EC%88%98-%EB%B3%B4%EC%9E%A5-%ED%95%AD%EB%AA%A9-%EC%9D%98%EB%A3%8C%EB%B9%84-%ED%9C%B4%EB%8C%80%ED%92%88-%ED%95%AD%EA%B3%B5/",
+          "source": "web"
+        },
+        "repat": null,
+        "maxDays": null,
+        "premium": {
+          "value": 2840,
+          "quote": "3 롯데손보 let:click 해외여행보험III 2,840원 16~79",
+          "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+          "source": "disclosure"
+        },
+        "domestic": null
+      },
+      "extra": [
+        {
+          "url": "https://unirepublics.com/%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89%EC%9E%90%EB%B3%B4%ED%97%98-%ED%95%84%EC%88%98-%EB%B3%B4%EC%9E%A5-%ED%95%AD%EB%AA%A9-%EC%9D%98%EB%A3%8C%EB%B9%84-%ED%9C%B4%EB%8C%80%ED%92%88-%ED%95%AD%EA%B3%B5/",
+          "type": "web"
+        }
+      ],
+      "note": "페이지는 보험다모아 공시 보험료(만 30세 남성, 표준보장) 비교 표만 담고 있어요. 표에 나온 의료비 1,000만·휴대품 20만·배상책임 500만은 공통 비교 조건이라 플랜 한도로 쓰지 않았어요. 개별 플랜 보장 한도는 페이지에 없어요. [추가 검색: 플랜 표시 없음] 롯데손해보험 상품 정보는 개인 블로그(2025-12-05) 글에 항공기 지연 보장 한 줄만 있어 근거가 약해요. 롯데카드 법인카드 부가 여행자보험은 일반 개인 해외여행보험이 아니어서 쓰지 않았어요. 롯데손해보험 '물놀이 갈땐 보험'도 해외여행보험이 아니어서 제외했어요.",
+      "fetchedAt": "2026-12-23T04:07:55.673Z"
+    },
+    "meritz": {
+      "status": "found",
+      "co": "메리츠화재",
+      "name": "다이렉트 해외여행보험",
+      "plan": "",
+      "oneLine": "직업·직무·동호회 목적의 익스트림 스포츠를 특약으로 보상하고, 통역사·변호사 알선과 현지병원 안내·예약을 24시간 지원해요.",
+      "source": "official",
+      "url": "https://trvins.meritzfire.com/lnk/dirc",
+      "facts": {
+        "medical": {
+          "value": 2000,
+          "quote": "실속형 사망/후유장해 2억, 해외질병의료비 2천만",
+          "url": "https://www.tripandinsu.com/Insurance/TourSelect.aspx?af_key=8C2D86F3A6074ECB9&af_code=AF00000011",
+          "source": "web"
+        },
+        "baggage": {
+          "value": 60,
+          "quote": "휴대품,항공수하물 파손/도난 60만",
+          "url": "https://www.tripandinsu.com/Insurance/TourSelect.aspx?af_key=8C2D86F3A6074ECB9&af_code=AF00000011",
+          "source": "web"
+        },
+        "deduct": null,
+        "liability": {
+          "value": 2000,
+          "quote": "항공기지연/결항 30만, 배상책임 2천만 원",
+          "url": "https://www.tripandinsu.com/Insurance/TourSelect.aspx?af_key=8C2D86F3A6074ECB9&af_code=AF00000011",
+          "source": "web"
+        },
+        "delay": {
+          "value": 30,
+          "quote": "항공기지연/결항 30만, 배상책임 2천만 원",
+          "url": "https://www.tripandinsu.com/Insurance/TourSelect.aspx?af_key=8C2D86F3A6074ECB9&af_code=AF00000011",
+          "source": "web"
+        },
+        "repat": null,
+        "maxDays": null,
+        "premium": {
+          "value": 2550,
+          "quote": "2 메리츠화재 다이렉트 해외여행보험 2,550원 20~80",
+          "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+          "source": "disclosure"
+        },
+        "domestic": {
+          "value": 1,
+          "quote": "국내 국내의료비(급여) 200,000,000원",
+          "url": "https://www.tripandinsu.com/Insurance/TourSelect.aspx?af_key=8C2D86F3A6074ECB9&af_code=AF00000011",
+          "source": "web"
+        }
+      },
+      "extra": [
+        {
+          "url": "https://www.tripandinsu.com/Insurance/TourSelect.aspx?af_key=8C2D86F3A6074ECB9&af_code=AF00000011",
+          "type": "web"
+        }
+      ],
+      "note": "메리츠화재 페이지는 가입 화면이라 플랜별 보장 한도 금액이 나와 있지 않아요. 보험료는 제3자 블로그(2026.06.23)에 옮긴 보험다모아 공시(만 30세 남성, 표준보장) 기준이에요. 페이지에 전쟁·무력행사 등으로 인한 손해는 보상하지 않는다는 안내가 있어요. [추가 검색: 실속형] 첫 페이지는 보험대리점(제이원솔루션) 판매 페이지예요. 페이지 안의 담보 표는 금액이 일괄 2억·350만 원으로 채워진 예시라서 쓰지 않고, 실속형/고급형 플랜 요약의 금액을 썼어요. 휴대품 자기부담금, 구조송환비용, 최대 여행기간은 이 페이지에 없어요. krtraveler 블로그의 플랜(실속/보장이 큰/추천)은 금액 구성이 달라 섞지 않았어요. 투어모즈 상품은 '현재 판매중인 상품이 아닙니다'로 표시되어 있어 제외했어요.",
+      "fetchedAt": "2026-12-23T04:08:55.749Z"
+    },
+    "samsung": {
+      "status": "found",
+      "co": "삼성화재",
+      "name": "해외여행보험",
+      "plan": "",
+      "oneLine": "만 0세부터 79세까지 가입할 수 있는 단기 해외여행보험이에요.",
+      "source": "disclosure",
+      "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+      "facts": {
+        "medical": {
+          "value": 500,
+          "quote": "해외의료비 5,000 5,000 5,000 5,000 5,000",
+          "url": "https://m.verygoodtour.com/TravelInfo/TravelInsurance",
+          "source": "web"
+        },
+        "baggage": {
+          "value": 70,
+          "quote": "휴대품손해(분실제외) *품목당 최대 20만원) 500 500 500 700 1,000",
+          "url": "https://m.verygoodtour.com/TravelInfo/TravelInsurance",
+          "source": "web"
+        },
+        "deduct": null,
+        "liability": {
+          "value": 500,
+          "quote": "배상책임 5,000 5,000 5,000 5,000 5,000 휴대품손해(분실제외)",
+          "url": "https://m.verygoodtour.com/TravelInfo/TravelInsurance",
+          "source": "web"
+        },
+        "delay": null,
+        "repat": {
+          "value": 2000,
+          "quote": "중대사고 구조송환비용 20,000 20,000 20,000 20,000 20,000",
+          "url": "https://m.verygoodtour.com/TravelInfo/TravelInsurance",
+          "source": "web"
+        },
+        "maxDays": null,
+        "premium": {
+          "value": 3470,
+          "quote": "6 삼성화재 해외여행보험 3,470원 0~79",
+          "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+          "source": "disclosure"
+        },
+        "domestic": {
+          "value": 1,
+          "quote": "국내급여의료비 5,000 5,000 5,000 5,000 5,000",
+          "url": "https://m.verygoodtour.com/TravelInfo/TravelInsurance",
+          "source": "web"
+        }
+      },
+      "extra": [
+        {
+          "url": "https://m.verygoodtour.com/TravelInfo/TravelInsurance",
+          "type": "web"
+        }
+      ],
+      "note": "보험다모아 공시 보험료 비교표(만 30세 남성, 표준보장)만 나와 있어요. 플랜별 보장 한도나 여행 기간 정보는 페이지에 없어요. 표준보장 금액(의료비 각 1,000만 원, 휴대품 20만 원, 배상책임 500만 원)은 비교 조건이라 쓰지 않았어요. [추가 검색: 만15세~79세 Ⅱ] 값은 참좋은여행(여행사) 페이지의 삼성화재 해외여행 보상한도표(단위: 천원)에서 성인 플랜 3개(만15세~79세, Ⅱ, Ⅲ) 중 가운데인 Ⅱ 플랜 값이에요. 여행사 고객용(단체 성격일 수 있음) 보험이라 개인 다이렉트 상품과 다를 수 있어요. 휴대품은 품목당 최대 20만원 한도예요. 항공기 및 수하물 지연비용은 보장 항목으로만 나오고 금액이 없어요. 투어모즈 페이지는 '현재 판매중인 상품이 아닙니다'로 표시되어 제외했고, 블로그의 '다이렉트 해외여행보험' 수치는 다른 상품이라 쓰지 않았어요.",
+      "fetchedAt": "2026-12-23T04:10:31.426Z"
+    },
+    "shinhanez": {
+      "status": "found",
+      "co": "신한EZ손해보험",
+      "name": "신한 SOL 처음해외여행보험",
+      "plan": "",
+      "oneLine": "해외여행 중 생기는 사고와 질병 위험을 대비하는 단기 해외여행보험이에요.",
+      "source": "disclosure",
+      "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+      "facts": {
+        "medical": {
+          "value": 3000,
+          "quote": "해외 상해/질병 치료비 : 각 3,000만원",
+          "url": "https://ezsilbi.co.kr/%EC%8B%A0%ED%95%9C-%EC%97%AC%ED%96%89%EC%9E%90%EB%B3%B4%ED%97%98/",
+          "source": "web"
+        },
+        "baggage": {
+          "value": 50,
+          "quote": "휴대품 손해 : 50만원 (1품목 20만원 한도)",
+          "url": "https://ezsilbi.co.kr/%EC%8B%A0%ED%95%9C-%EC%97%AC%ED%96%89%EC%9E%90%EB%B3%B4%ED%97%98/",
+          "source": "web"
+        },
+        "deduct": null,
+        "liability": {
+          "value": 2000,
+          "quote": "배상책임 : 2,000만원",
+          "url": "https://ezsilbi.co.kr/%EC%8B%A0%ED%95%9C-%EC%97%AC%ED%96%89%EC%9E%90%EB%B3%B4%ED%97%98/",
+          "source": "web"
+        },
+        "delay": null,
+        "repat": {
+          "value": 3000,
+          "quote": "중대사고 구조송환비용 : 3,000만원",
+          "url": "https://ezsilbi.co.kr/%EC%8B%A0%ED%95%9C-%EC%97%AC%ED%96%89%EC%9E%90%EB%B3%B4%ED%97%98/",
+          "source": "web"
+        },
+        "maxDays": null,
+        "premium": {
+          "value": 3600,
+          "quote": "7 신한EZ손해보험 신한 SOL 처음해외여행보험 3,600원",
+          "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+          "source": "disclosure"
+        },
+        "domestic": {
+          "value": 1,
+          "quote": "국내 급여 실손의료비 : 5,000만원 (상해/질병 각)",
+          "url": "https://ezsilbi.co.kr/%EC%8B%A0%ED%95%9C-%EC%97%AC%ED%96%89%EC%9E%90%EB%B3%B4%ED%97%98/",
+          "source": "web"
+        }
+      },
+      "extra": [
+        {
+          "url": "https://ezsilbi.co.kr/%EC%8B%A0%ED%95%9C-%EC%97%AC%ED%96%89%EC%9E%90%EB%B3%B4%ED%97%98/",
+          "type": "web"
+        }
+      ],
+      "note": "페이지는 보험다모아 공시 보험료(만 30세 남성, 표준보장) 비교표로, 이 상품의 플랜별 보장 한도는 나오지 않아요. 같은 보험사의 '신한 SOL 일본여행보험'(3,600원)도 표에 있지만 일반 해외여행보험인 처음해외여행보험을 골랐어요. [추가 검색: 기본플랜] 첫 페이지(블로그)의 '신한 SOL 처음해외여행보험' 값만 사용했어요. 두 번째 페이지(투어모즈 '신한EZ 해외 여행 보험' 기본형)는 보장 금액 구성이 달라 같은 상품인지 확실하지 않아, 자기부담금(1사고당 1만원)과 항공기·수하물 지연비용(20만원)은 섞지 않고 비워 두었어요. 하나투어 페이지는 보험사가 표시되지 않았고, 네 번째 페이지는 장기체류보험이라 제외했어요. '3개월 이내 해외 출국 예정자'는 가입 대상 조건이라 최대 여행 기간으로 보지 않았어요.",
+      "fetchedAt": "2026-12-23T04:11:46.994Z"
+    },
+    "axa": {
+      "status": "found",
+      "co": "AXA손해보험",
+      "name": "AXA해외여행보험",
+      "plan": "",
+      "oneLine": "만 19~79세가 가입할 수 있는 단기 해외여행보험이에요.",
+      "source": "disclosure",
+      "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+      "facts": {
+        "medical": {
+          "value": 5000,
+          "quote": "해외의료비 5천만원 7천만원",
+          "url": "https://kr.trip.com/insurance/destination/axa-international-travel-insurance",
+          "source": "web"
+        },
+        "baggage": {
+          "value": 30,
+          "quote": "해외여행중휴대품손해(분실제외) 30만원 50만원",
+          "url": "https://kr.trip.com/insurance/destination/axa-international-travel-insurance",
+          "source": "web"
+        },
+        "deduct": null,
+        "liability": {
+          "value": 5000,
+          "quote": "해외여행중배상책임 5천만원",
+          "url": "https://kr.trip.com/insurance/destination/axa-international-travel-insurance",
+          "source": "web"
+        },
+        "delay": {
+          "value": 10,
+          "quote": "항공기및수하물지연보상 10만원",
+          "url": "https://kr.trip.com/insurance/destination/axa-international-travel-insurance",
+          "source": "web"
+        },
+        "repat": {
+          "value": 5000,
+          "quote": "해외여행중중대사고구조송환비용(7일이상) 5천만원",
+          "url": "https://kr.trip.com/insurance/destination/axa-international-travel-insurance",
+          "source": "web"
+        },
+        "maxDays": {
+          "value": 90,
+          "quote": "해외여행보험 기간은 최대 90일 전까지, 국내여행보험 기간은 최대 60일 전까지 가입이 가능하며",
+          "url": "https://kr.trip.com/insurance/destination/axa-international-travel-insurance",
+          "source": "web"
+        },
+        "premium": {
+          "value": 3710,
+          "quote": "AXA손보 AXA해외여행보험 3,710원",
+          "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+          "source": "disclosure"
+        },
+        "domestic": {
+          "value": 1,
+          "quote": "국내의료비 5천만원",
+          "url": "https://kr.trip.com/insurance/destination/axa-international-travel-insurance",
+          "source": "web"
+        }
+      },
+      "extra": [
+        {
+          "url": "https://kr.trip.com/insurance/destination/axa-international-travel-insurance",
+          "type": "web"
+        }
+      ],
+      "note": "페이지는 보험다모아 공시(만 30세 남성, 표준보장 기준)를 옮긴 비교 글이라 보험료만 확인돼요. 표준보장 금액(의료비 각 1,000만원, 휴대품 20만원, 배상책임 500만원)은 공통 비교 조건이므로 플랜 한도로 쓰지 않았어요. [추가 검색: 실속형] Trip.com 제휴 판매 상품으로, 계약자를 CTRIP.com (Hong Kong) Limited로 하는 단체여행보험계약 형태예요. 표가 펼쳐진 형태라 금액이 하나만 적힌 담보(국내의료비, 배상책임, 구조송환비용, 항공기 지연 등)가 실속형에도 해당하는지는 페이지 구조로만 판단했어요. 휴대품 자기부담금은 페이지에 없어요.",
+      "fetchedAt": "2026-12-23T04:12:53.586Z"
+    },
+    "hana": {
+      "status": "found",
+      "co": "하나손해보험",
+      "name": "하나 해외여행보험",
+      "plan": "",
+      "oneLine": "해외에서 생긴 질병·상해 치료비, 휴대품 손해(분실 제외), 배상책임을 보장하고, 특약으로 폭력 피해 변호사선임 비용과 여권 도난·분실 시 추가 체류비용(3일 한도)도 보장해요.",
+      "source": "official",
+      "url": "https://www.hanainsure.co.kr/w/product/travelLeisure/abroadTravelIntro",
+      "facts": {
+        "medical": null,
+        "baggage": null,
+        "deduct": {
+          "value": 10000,
+          "quote": "1사고당 휴대품손해(분실제외) 보험가입금액을 한도로 실제 손해액을 보상합니다.(1사고당 자기부담금 1만원)",
+          "url": "https://www.hanainsure.co.kr/cal/travel/overseas",
+          "source": "official"
+        },
+        "liability": null,
+        "delay": null,
+        "repat": null,
+        "maxDays": {
+          "value": 90,
+          "quote": "해외여행보험의 여행기간은 3개월까지 가능(보험시작일로부터 89일까지)",
+          "url": "https://www.hanainsure.co.kr/w/product/travelLeisure/abroadTravelIntro",
+          "source": "official"
+        },
+        "premium": {
+          "value": 5070,
+          "quote": "12 하나손보 해외여행보험 5,070원 0~79",
+          "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+          "source": "disclosure"
+        },
+        "domestic": {
+          "value": 1,
+          "quote": "5세대 상해 급여의료비 피보험자가 해외여행 중 입은 상해로 인하여 국내 의료기관에 입원 또는 통원(외래 및 처방조제) 치료를 받은 경우",
+          "url": "https://www.hanainsure.co.kr/cal/travel/overseas",
+          "source": "official"
+        }
+      },
+      "extra": [
+        {
+          "url": "https://www.hanainsure.co.kr/cal/travel/overseas",
+          "type": "official"
+        }
+      ],
+      "note": "하나손해보험 페이지에는 담보별 보장 한도 금액이 없어 금액 항목은 비워 두었어요. 보험료는 보험다모아 공시(만 30세 남성, 표준보장)를 옮긴 인포다이브 표의 하나손보 금액이에요. 여행기간은 '3개월까지(보험시작일로부터 89일까지)'로 적혀 있어 90일로 적었어요. [추가 검색: 플랜 표시 없음] 페이지에 플랜별 가입금액(의료비·휴대품 총한도·배상책임·지연·구조송환)이 나와 있지 않아 null로 두었어요. 일반 여행자 플랜과 신혼부부 여행자 플랜이 있지만 금액 차이는 안내되지 않았어요. 휴대품은 물품당 20만원(휴대폰형은 휴대폰 10만원) 한도예요. 보험기간은 '최대 3개월(보험시작일로부터 89일까지)'로 적혀 있어 규칙에 따라 90일로 기록했어요.",
+      "fetchedAt": "2026-12-23T04:19:29.690Z"
+    },
+    "hanwha": {
+      "status": "found",
+      "co": "한화손해보험",
+      "name": "캐롯 해외여행보험",
+      "plan": "",
+      "oneLine": "만 19~79세가 가입할 수 있는 단기 해외여행보험이에요.",
+      "source": "disclosure",
+      "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+      "facts": {
+        "medical": {
+          "value": 5000,
+          "quote": "해외질병 해외실손의료비 최대 5,000만원 실손 보장",
+          "url": "https://www.carrotins.com/product/overseas/?afccd=PA00826&afcDtcd=NAVER_BS_PC_SUB_overseas&afcDtFlgcd=%ED%83%80%EC%9D%B4%ED%8B%80&main=y",
+          "source": "official"
+        },
+        "baggage": {
+          "value": 200,
+          "quote": "여행 중 휴대품 손해 (분실 제외) 최대 200만원 실손 보장",
+          "url": "https://www.carrotins.com/product/overseas/?afccd=PA00826&afcDtcd=NAVER_BS_PC_SUB_overseas&afcDtFlgcd=%ED%83%80%EC%9D%B4%ED%8B%80&main=y",
+          "source": "official"
+        },
+        "deduct": {
+          "value": 10000,
+          "quote": "물품당 최대 20만원 자기부담금 1만원",
+          "url": "https://www.carrotins.com/product/overseas/?afccd=PA00826&afcDtcd=NAVER_BS_PC_SUB_overseas&afcDtFlgcd=%ED%83%80%EC%9D%B4%ED%8B%80&main=y",
+          "source": "official"
+        },
+        "liability": null,
+        "delay": {
+          "value": 20,
+          "quote": "항공기 및 수하물 지연 비용 최대 20만원 실손 보장",
+          "url": "https://www.carrotins.com/product/overseas/?afccd=PA00826&afcDtcd=NAVER_BS_PC_SUB_overseas&afcDtFlgcd=%ED%83%80%EC%9D%B4%ED%8B%80&main=y",
+          "source": "official"
+        },
+        "repat": null,
+        "maxDays": null,
+        "premium": {
+          "value": 8740,
+          "quote": "14 한화손보 캐롯 해외여행보험 8,740원 19~79",
+          "url": "https://info.diveinsight.net/overseas-travel-insurance-compare/",
+          "source": "disclosure"
+        },
+        "domestic": null
+      },
+      "extra": [
+        {
+          "url": "https://www.carrotins.com/product/overseas/?afccd=PA00826&afcDtcd=NAVER_BS_PC_SUB_overseas&afcDtFlgcd=%ED%83%80%EC%9D%B4%ED%8B%80&main=y",
+          "type": "official"
+        }
+      ],
+      "note": "페이지는 보험다모아 공시(만 30세 남성, 표준보장 담보 1회 가입 기준)의 보험료 비교표뿐이라 보험료만 확인돼요. 표에 나온 상해·질병의료비 각 1,000만원, 휴대품 20만원, 배상책임 500만원은 표준보장 조건이라 플랜 한도로 쓰지 않았어요. 표에는 회사가 '한화손보'로, 상품명이 '캐롯 해외여행보험'으로 적혀 있어요. [추가 검색: 프리미엄] 페이지 금액은 모두 프리미엄 플랜 기준 최대 금액이에요. 의료비는 해외질병 실손의료비만 나와 있고 상해 의료비 한도는 없어요. 항공기 지연은 실손형(최대 20만원)과 지수형(예시상 10만원 한도) 중 선택 가입이에요.",
+      "fetchedAt": "2026-12-23T04:20:29.988Z"
     }
   }
 }

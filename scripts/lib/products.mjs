@@ -64,6 +64,7 @@ const SYSTEM = `한국 보험사의 해외여행보험 페이지 글을 읽고 �
 - 페이지가 여러 개면 앞에 나온 페이지의 값을 먼저 써요. 뒤 페이지는 앞에서 못 찾은 항목에만 써요.
 - 값마다 quote 에 근거 문장을 페이지 글에서 한 글자도 바꾸지 않고 이어진 그대로 옮겨요 (120자 이내). 항목 이름(보험료는 보험사 이름)과 숫자가 함께 들어 있어야 해요. 표라서 떨어져 있으면 숫자가 들어간 이어진 부분을 옮겨요.
 - 보험다모아·손해보험협회 공시의 "표준보장"(예: 상해사망 1억, 의료비 각 1,000만, 휴대품 20만, 배상책임 500만)은 보험료를 비교하려고 정한 공통 조건이에요. 어느 플랜의 한도도 아니니 premium 말고는 쓰지 않아요. "표준형" 플랜과 헷갈리지 않아요.
+- 보험사 이름이 적혀 있지 않은 표(여행사 안내 등)는 어느 회사 상품인지 알 수 없으니 쓰지 않아요.
 - 판매가 끝났다고 적힌 상품("현재 판매중인 상품이 아닙니다" 등)이나 2년 넘게 지난 자료의 값은 쓰지 않아요. 서로 다른 상품의 값을 섞지도 않아요.
 - 글에 없는 항목은 value 를 null, quote 를 빈 문자열로 둬요. 특약이 있다는 말만 있고 금액이 없으면 null 이에요.
 - oneLine 은 페이지에서 확인한 이 상품의 특징을 "~해요" 말투로 쓴 중립적인 한 문장이에요. 무엇을 보장하는지를 중심으로 쓰고 할인·환급·보험료 얘기는 넣지 않아요. 추천·우열 표현과 "확인하지 못했다"는 말은 쓰지 않아요.
@@ -150,7 +151,7 @@ async function searchPages(ins, missing, blocked, known) {
         betas: BETAS,
         fallbacks: 'default',
         output_config: { effort: 'low' },
-        tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 2, blocked_domains: blocked }],
+        tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 3, blocked_domains: blocked }],
         messages: [
           {
             role: 'user',
@@ -168,7 +169,7 @@ async function searchPages(ins, missing, blocked, known) {
     .flatMap((b) => b.content.map((r) => r.url));
   return [...new Set(urls)]
     .filter((u) => !known.some((p) => p.url === u) && !/\.pdf($|\?)/i.test(u))
-    .slice(0, 3)
+    .slice(0, 4)
     .map((url) => ({ url, type: ins.domains.some((d) => new URL(url).hostname.endsWith(d)) ? 'official' : 'web' }));
 }
 
@@ -208,6 +209,9 @@ function verify(f, pages) {
   return page ? { value: f.value, quote: f.quote, url: page.url, source: page.type } : null;
 }
 
+/** 그 보험사 이름(insurers 의 names)이 적힌 페이지만 남겨요. 이름 없는 여행사 안내 페이지 값이 여러 회사에 붙는 걸 막아요. */
+const mentions = (ins, pages) => pages.filter((p) => (ins.names ?? [ins.co]).some((n) => p.text.includes(n)));
+
 export async function readPages(list) {
   const pages = [];
   for (const { url, type } of list) {
@@ -223,7 +227,7 @@ const checked = (p, pages) => Object.fromEntries(Object.keys(FIELDS).map((k) => 
 /** 보험사 하나의 상품 정보. extra 는 지난번 검색에서 찾아 둔 페이지예요. */
 export async function fetchProduct(ins, { search = false, blocked = [], extra = [] } = {}) {
   const fetchedAt = new Date().toISOString();
-  const first = await readPages(ins.pages);
+  const first = mentions(ins, await readPages(ins.pages));
   const p = first.length ? await extract(ins, first) : { found: false, note: '페이지를 읽지 못했어요 (비어 있거나 접속이 막혔어요)' };
   if (!p.found) return { status: 'not_found', note: p.note, fetchedAt };
   const facts = checked(p, first);
@@ -233,7 +237,7 @@ export async function fetchProduct(ins, { search = false, blocked = [], extra = 
   if (search && missing.length) found = await searchPages(ins, missing, blocked, ins.pages);
   let note = p.note;
   if (missing.length && found.length) {
-    const more = await readPages(found);
+    const more = mentions(ins, await readPages(found));
     if (more.length) {
       const q = await extract(ins, more);
       if (q.found) {
@@ -278,7 +282,7 @@ export async function updateProduct(ins, old, { blocked = [], tried = {}, read =
     }
   };
 
-  const pages = await read([...ins.pages, ...extra]);
+  const pages = mentions(ins, await read([...ins.pages, ...extra]));
   const lost = Object.keys(facts).filter((k) => {
     const page = pages.find((p) => p.url === facts[k]?.url);
     return page && !squash(page.text).includes(squash(facts[k].quote)) && !recent(`${ins.id}:${k}`);
@@ -292,7 +296,7 @@ export async function updateProduct(ins, old, { blocked = [], tried = {}, read =
   if (missing.length) {
     const hits = await searchPages(ins, missing, blocked, [...ins.pages, ...extra]);
     const fresh = hits.filter((h) => !recent(`${ins.id}:${h.url}`));
-    const more = fresh.length ? await read(fresh) : [];
+    const more = fresh.length ? mentions(ins, await read(fresh)) : [];
     if (more.length) {
       const p = await extract(ins, more, old.plan);
       for (const h of more) tried[`${ins.id}:${h.url}`] = now;
