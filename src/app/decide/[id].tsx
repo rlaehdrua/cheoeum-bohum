@@ -1,7 +1,7 @@
 // ④ 가입 결정: 사례마다 "확인했어요"를 누른 뒤에 가입 여부를 정해요.
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
 import { decisionSummary } from '@/core';
 import { useTrip } from '@/state/trip';
@@ -29,13 +29,33 @@ export default function Decide() {
   const sum = decisionSummary(e.cases, checked(q.id));
   const joined = decided && sum.ready;
 
+  // 사례를 모두 확인하고 "가입할래요"를 누른 뒤에만 보험사 가입 페이지로 보내요.
+  const join = q.join;
+  const goJoin = join ? (
+    <View style={{ gap: 6 }}>
+      <PrimaryButton
+        label={join.product ? `${q.co}에서 가입하기` : `${q.co} 홈페이지로 가기`}
+        onPress={() => Linking.openURL(join.url)}
+      />
+      <T size={12} c={color.textMuted} lh={1.5}>
+        {join.product
+          ? '보험사 공식 해외여행보험 페이지가 열려요. 플랜과 보장 금액은 이 앱의 값과 다를 수 있어요.'
+          : '해외여행보험 상품 페이지를 찾지 못해 공식 홈페이지가 열려요. 해외여행보험 메뉴에서 찾아 주세요.'}
+      </T>
+    </View>
+  ) : null;
+
   const actions = (
     <View style={{ gap: 8 }}>
-      <PrimaryButton
-        label={sum.ready ? '이 상품으로 가입할래요' : `확인할 사례가 ${sum.total - sum.done}건 남았어요`}
-        disabled={!sum.ready}
-        onPress={() => setDecided(true)}
-      />
+      {joined && goJoin ? (
+        goJoin
+      ) : (
+        <PrimaryButton
+          label={sum.ready ? '이 상품으로 가입할래요' : `확인할 사례가 ${sum.total - sum.done}건 남았어요`}
+          disabled={!sum.ready}
+          onPress={() => setDecided(true)}
+        />
+      )}
       <OutlineButton label="다른 상품 볼래요" onPress={() => router.navigate('/products')} />
     </View>
   );
@@ -76,7 +96,7 @@ export default function Decide() {
           </View>
           <T size={14} c={color.textSub} lh={1.6}>
             나중에 보험금을 청구할 때 다툼이 생기기 쉬운 부분을 미리 알고 결정했어요. 이 앱은 가입을 대신하지 않아요.
-            실제 가입은 보험사에서 약관을 다시 확인하고 진행해 주세요.
+            아래 버튼으로 보험사 페이지에서 약관을 다시 확인하고 가입해 주세요.
           </T>
         </Card>
       ) : null}

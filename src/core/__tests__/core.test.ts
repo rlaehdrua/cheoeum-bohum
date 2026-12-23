@@ -12,6 +12,7 @@ import {
   premium,
   priceText,
   priorityScore,
+  toProducts,
   productSummary,
   renderTemplate,
   appData,
@@ -398,6 +399,13 @@ describe('실제 상품', () => {
     expect(premium(p, ref, data.config)).toBe(4000);
     expect(premium(p, { ...ref, region: 'europe' }, data.config)).toBe(5000); // 4000 × 1.25
     expect(priceText({ ...p, price: 3300 })).toBe('참고 보험료 약 3,300원');
+  });
+  it('가입 페이지 주소는 보험사 목록(insurers)에서 붙여요', () => {
+    const file = {
+      _meta: { insurers: [{ id: 'x', join: { url: 'https://example.com/travel', product: true } }], sources: {} },
+      products: { x: real({ medical: fact(3000) }) },
+    };
+    expect(toProducts(file, data.config)[0].join).toEqual({ url: 'https://example.com/travel', product: true });
   });
   it('못 찾은 값은 다른 회사의 확인된 값 중 가운데 값으로 채우고 예시로 표시해요', () => {
     const mk = (id: string, facts: Partial<RealProduct['facts']>) => ({ ...make(facts), id });

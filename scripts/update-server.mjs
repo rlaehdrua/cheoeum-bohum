@@ -127,7 +127,7 @@ export function startUpdateServer() {
     if (req.method === 'POST') void update();
     const { insurers, sources, fetchedAt } = file._meta;
     const body = {
-      file: { _meta: { insurers: insurers.map(({ id }) => ({ id })), sources, fetchedAt }, products: file.products },
+      file: { _meta: { insurers: insurers.map(({ id, join }) => ({ id, join })), sources, fetchedAt }, products: file.products },
       updating,
       changes,
       error,

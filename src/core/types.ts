@@ -35,10 +35,18 @@ export interface Product {
   oneLine: string;
   /** 상품 정보를 확인한 페이지 */
   source?: ProductSource;
+  /** 가입하러 가는 보험사 공식 페이지 */
+  join?: JoinLink;
   /** 값마다 확인한 곳 (예: 보험사 공식 페이지) */
   factSources?: Partial<Record<ProductFactKey, string>>;
   /** 확인하지 못해 다른 보험사 값을 참고해 채운 항목. 화면에 꼭 "예시"라고 표시해요. */
   estimated?: ProductFactKey[];
+}
+
+/** 보험사 공식 페이지. product 가 false 면 상품 페이지를 못 찾아 홈페이지예요. */
+export interface JoinLink {
+  url: string;
+  product: boolean;
 }
 
 export interface ProductSource {
@@ -85,7 +93,7 @@ export interface RealProduct {
 /** data/real-products.json 전체. 업데이트 서버(scripts/update-server.mjs)도 같은 모양으로 보내요. */
 export interface ProductsFile {
   _meta: {
-    insurers: { id: string }[];
+    insurers: { id: string; join?: JoinLink }[];
     /** 출처 종류 → 화면에 보이는 이름 */
     sources: Record<string, string>;
     fetchedAt?: string;

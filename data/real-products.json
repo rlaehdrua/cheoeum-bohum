@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "note": "npm run fetch:products 가 채워요. 앱을 열 때 새로 찾은 값은 .cache/products.json 에 따로 저장돼요. insurers 는 찾을 보험사 목록이에요 (순위가 아니라 가나다순). 출처 페이지에서 근거 문장을 확인한 값만 들어가고, 확인하지 못한 값은 null 이에요. 앱은 null 을 다른 보험사 값으로 채우고 '예시'라고 표시해요 (src/core/products.ts 의 fillEstimates).",
+    "note": "npm run fetch:products 가 채워요. 앱을 열 때 새로 찾은 값은 .cache/products.json 에 따로 저장돼요. insurers 는 찾을 보험사 목록이에요 (순위가 아니라 가나다순). 출처 페이지에서 근거 문장을 확인한 값만 들어가고, 확인하지 못한 값은 null 이에요. 앱은 null 을 다른 보험사 값으로 채우고 '예시'라고 표시해요 (src/core/products.ts 의 fillEstimates). join 은 가입 결정 화면의 버튼이 여는 보험사 공식 페이지예요 (product: true 는 해외여행보험 상품 페이지, false 는 상품 페이지를 못 찾아 홈페이지). 2026-12-23 확인.",
     "units": {
       "medical·baggage·liability·delay·repat": "만 원",
       "deduct": "원",
@@ -37,7 +37,11 @@
           "DB손해보험",
           "DB손보",
           "프로미"
-        ]
+        ],
+        "join": {
+          "url": "https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?searchPdcCd=10543&searchPdcTrtHistCd=00&pdcDvcd=g_ov_trvl",
+          "product": true
+        }
       },
       {
         "id": "kb",
@@ -58,7 +62,11 @@
         "names": [
           "KB손해보험",
           "KB손보"
-        ]
+        ],
+        "join": {
+          "url": "https://www.kbinsure.co.kr/",
+          "product": false
+        }
       },
       {
         "id": "nh",
@@ -80,7 +88,11 @@
           "농협손해보험",
           "농협손보",
           "NH손보"
-        ]
+        ],
+        "join": {
+          "url": "https://www.nhfire.co.kr/products/general-entry-design/product-notice/FMPDTDR0011",
+          "product": true
+        }
       },
       {
         "id": "lina",
@@ -103,7 +115,11 @@
           "라이나",
           "Chubb",
           "처브"
-        ]
+        ],
+        "join": {
+          "url": "https://www.acedirect.co.kr/servlets/common/commonForward.ace?target=pc%2Fproducts%2Fproduct&layout=type7&productGroup=CM&productType=OTA",
+          "product": true
+        }
       },
       {
         "id": "lotte",
@@ -121,7 +137,11 @@
           "롯데손해보험",
           "롯데손보",
           "let:click"
-        ]
+        ],
+        "join": {
+          "url": "https://www.lotteins.co.kr/",
+          "product": false
+        }
       },
       {
         "id": "meritz",
@@ -141,7 +161,11 @@
         ],
         "names": [
           "메리츠"
-        ]
+        ],
+        "join": {
+          "url": "https://trvins.meritzfire.com/lnk/dirc",
+          "product": true
+        }
       },
       {
         "id": "samsung",
@@ -157,7 +181,11 @@
         ],
         "names": [
           "삼성화재"
-        ]
+        ],
+        "join": {
+          "url": "https://direct.samsungfire.com/",
+          "product": false
+        }
       },
       {
         "id": "shinhanez",
@@ -175,7 +203,11 @@
           "신한EZ",
           "신한 EZ",
           "신한이지"
-        ]
+        ],
+        "join": {
+          "url": "https://www.shinhanez.co.kr/",
+          "product": false
+        }
       },
       {
         "id": "axa",
@@ -192,7 +224,11 @@
         "names": [
           "AXA",
           "악사"
-        ]
+        ],
+        "join": {
+          "url": "https://www.axa.co.kr/",
+          "product": false
+        }
       },
       {
         "id": "kakaopay",
@@ -212,7 +248,11 @@
         ],
         "names": [
           "카카오페이"
-        ]
+        ],
+        "join": {
+          "url": "https://kakaopayinscorp.co.kr/products/FAA001",
+          "product": true
+        }
       },
       {
         "id": "hana",
@@ -233,7 +273,11 @@
         "names": [
           "하나손해보험",
           "하나손보"
-        ]
+        ],
+        "join": {
+          "url": "https://www.hanainsure.co.kr/cal/travel/overseas",
+          "product": true
+        }
       },
       {
         "id": "hanwha",
@@ -252,7 +296,11 @@
           "한화손해보험",
           "한화손보",
           "캐롯"
-        ]
+        ],
+        "join": {
+          "url": "https://www.carrotins.com/product/overseas/",
+          "product": true
+        }
       },
       {
         "id": "hyundai",
@@ -276,7 +324,11 @@
         ],
         "names": [
           "현대해상"
-        ]
+        ],
+        "join": {
+          "url": "https://direct.hi.co.kr/service.do?m=7435d816d2",
+          "product": true
+        }
       }
     ],
     "fetchedAt": "2026-12-23T04:20:29.988Z",
