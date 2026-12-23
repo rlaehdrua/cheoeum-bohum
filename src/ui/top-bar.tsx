@@ -2,6 +2,7 @@
 import { router, usePathname } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { BRAND, BrandMark } from './brand';
 import { T } from './components';
 import { Icon } from './icons';
 import { color } from './theme';
@@ -24,14 +25,11 @@ export function TopBar() {
       <View style={s.inner}>
         <Pressable
           accessibilityRole="link"
-          accessibilityLabel="처음보험 홈"
+          accessibilityLabel={`${BRAND} 홈`}
           onPress={() => router.navigate('/')}
           style={s.logo}
         >
-          <Icon name="shield" color={color.primary} />
-          <T w="bold" size={17} c={color.primary}>
-            처음보험
-          </T>
+          <BrandMark size={17} />
         </Pressable>
 
         {idx >= 0 ? (
@@ -46,7 +44,10 @@ export function TopBar() {
                     style={[
                       s.num,
                       on || done
-                        ? { backgroundColor: on ? color.primary : color.primarySoft, borderColor: on ? color.primary : color.primaryLine }
+                        ? {
+                            backgroundColor: on ? color.primary : color.primarySoft,
+                            borderColor: on ? color.primary : color.primaryLine,
+                          }
                         : { backgroundColor: color.surface, borderColor: color.borderStrong },
                     ]}
                   >
