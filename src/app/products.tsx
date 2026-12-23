@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'rea
 
 import { priceText, type ProductEntry } from '@/core';
 import { useTrip } from '@/state/trip';
-import { Badge, Card, Disclaimer, OutlineButton, PRODUCT_NOTE, Screen, T, WarnLine } from '@/ui/components';
+import { Badge, Card, OutlineButton, Screen, T, WarnLine } from '@/ui/components';
 import { CompanyName } from '@/ui/company-name';
 import { sticky, useWide } from '@/ui/layout';
 import { color, radius } from '@/ui/theme';
@@ -105,13 +105,7 @@ export default function Products() {
     <ProductCard key={e.product.id} entry={e} style={wide ? s.gridItem : undefined} />
   ));
 
-  const guessed = entries.some((e) => e.product.estimated?.length);
-  const notes = (
-    <View style={{ gap: 10 }}>
-      <UpdateNote />
-      <Disclaimer text={PRODUCT_NOTE + (guessed ? ' 카드에 ‘예시 포함’이라고 적힌 상품은 일부 값을 다른 보험사 값으로 채웠어요.' : '')} />
-    </View>
-  );
+  const notes = <UpdateNote />;
 
   return (
     <>

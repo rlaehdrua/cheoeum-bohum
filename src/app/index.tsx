@@ -31,7 +31,7 @@ export default function Home() {
         {wide ? '가입하기 전에,\n분쟁 사례부터 보여드릴게요' : '가입하기 전에,\n분쟁 사례부터\n보여드릴게요'}
       </T>
       <T size={wide ? 17 : 15} c={color.textMuted} lh={1.6} style={{ textAlign: 'center' }}>
-        해외여행자보험 상품을 고르면 그 상품에서 자주 생기는 분쟁 사례를 쉬운 말로 풀어드려요.{'\n'}
+        이 상품 어떤 게 문제될까?{'\n'}
         미리 알고 나서 가입 여부를 정해보세요.
       </T>
     </>

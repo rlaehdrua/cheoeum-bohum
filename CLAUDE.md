@@ -8,7 +8,7 @@
 - 상품·약관·분쟁 사례 문구·상수는 `data/*.json`. 코드에 하드코딩하지 않아요.
 - UI 문구는 친절한 "~해요" 말투. 이모지 대신 `src/ui/icons.tsx`의 선형 SVG 아이콘. 터치 영역 44px 이상.
 - 상품은 `npm run fetch:products`(`scripts/fetch-products.mjs`)가 찾은 실제 상품이에요(`data/real-products.json`). 근거 문장이 출처 페이지와 맞는 값만 쓰고, 모르는 값은 파일에 `null`로 둬요. 앱이 다른 보험사의 확인된 값으로 채우고(`fillEstimates`) `estimated`에 적어요. 이 값은 화면에 꼭 "예시"라고 표시하고, 확인한 값처럼 쓰거나 JSON에 사실로 넣지 않아요. 가상 상품은 테스트용(`src/core/__tests__/fixtures/products.json`)이에요.
-- 상품·약관 화면에는 `PRODUCT_NOTE`(출처, 예시 값, 보험료 기준, 샘플 약관, 가입 권유 아님)를 유지해요. 첫 화면에는 붙이지 않아요. 분쟁 사례가 나오는 화면에는 `CASE_NOTE`를 붙이고, 사례마다 "실제 분쟁 사례"(출처 있음) / "샘플 사례"를 표시해요.
+- 상품 안내 문구(`PRODUCT_NOTE`)는 2026-12-23에 사용자가 뺐어요. 대신 값마다 출처나 "예시 · 다른 보험사 참고"를 표시해요. 분쟁 사례가 나오는 화면에는 `CASE_NOTE`를 붙이고, 사례마다 "실제 분쟁 사례"(출처 있음) / "샘플 사례"를 표시해요.
 - 앱을 열 때 한 번, `scripts/update-server.mjs`가 새로 반영할 상품 정보를 검색해요(`npm start`·`npm run web`이 같이 켜요) → `src/state/product-update.ts`. 계속 확인하는 실시간 방식은 쓰지 않아요. 키는 서버에만 있고 앱은 결과만 받아요. 서버가 없어도 앱이 돌아가야 해요.
 - 실제 사례는 `npm run fetch:cases`(`scripts/fetch-cases.mjs`, Claude API)가 `data/real-cases.json`에 채워요. 사례를 지어내서 실제 사례로 넣지 않아요. API 키는 `.env.local`의 `ANTHROPIC_API_KEY`에만 두고, 앱 코드에서 읽거나 `EXPO_PUBLIC_`을 붙이지 않아요.
 - 끝내기 전에: `npm run typecheck && npm run lint && npm test`.

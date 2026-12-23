@@ -5,7 +5,7 @@ import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
 import { priceText, productSummary, type Clause, type DisputeCase } from '@/core';
 import { useTrip } from '@/state/trip';
-import { Badge, Card, CASE_NOTE, PRODUCT_NOTE, Disclaimer, PrimaryButton, Screen, T } from '@/ui/components';
+import { Badge, Card, CASE_NOTE, PrimaryButton, Screen, T } from '@/ui/components';
 import { CompanyName } from '@/ui/company-name';
 import { Icon } from '@/ui/icons';
 import { sticky, useWide } from '@/ui/layout';
@@ -188,7 +188,7 @@ export default function ProductDetail() {
     { key: 'clauses', label: '약관 원문' },
   ];
 
-  const decideButton = <PrimaryButton label="가입 여부 정하기" onPress={() => router.push(`/decide/${q.id}`)} />;
+  const decideButton = <PrimaryButton label="가입하기" onPress={() => router.push(`/decide/${q.id}`)} />;
 
   const head = (
     <View style={{ gap: 6, flex: wide ? 1 : undefined }}>
@@ -314,7 +314,6 @@ export default function ProductDetail() {
           </View>
         </View>
         <View style={{ alignSelf: 'flex-end', minWidth: 280 }}>{decideButton}</View>
-        <Disclaimer text={PRODUCT_NOTE} />
       </Screen>
     );
   }
@@ -346,7 +345,6 @@ export default function ProductDetail() {
       {tab === 'cases' ? casesBlock : null}
       {tab === 'summary' ? summaryBlock : null}
       {tab === 'clauses' ? clausesBlock : null}
-      <Disclaimer text={PRODUCT_NOTE} />
     </Screen>
   );
 }

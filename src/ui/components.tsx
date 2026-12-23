@@ -249,10 +249,6 @@ export function Disclaimer({ text }: { text: string }) {
 export const CASE_NOTE =
   '사례는 해외여행보험 전반에서 모은 것으로, 이 보험사에서 생긴 분쟁이라는 뜻이 아니에요. ‘샘플 사례’는 자주 생기는 분쟁 유형을 바탕으로 만든 것이고, ‘실제 분쟁 사례’는 출처의 내용을 AI가 요약한 거예요. 정확한 내용은 원문을 확인해 주세요.';
 
-/** 상품 정보·약관이 나오는 화면마다 붙여요. */
-export const PRODUCT_NOTE =
-  '상품 정보는 보험사·제휴사 페이지, 언론 보도, 비교 글에서 AI로 찾아 정리한 거예요. 찾지 못한 값은 다른 보험사를 참고한 ‘예시’예요. 참고 보험료는 보험다모아 공시(만 30세 남성, 표준보장)를 여행 조건에 맞춰 어림한 금액이고, 위 플랜의 실제 보험료가 아니에요. 약관 문구는 샘플이에요. 가입 권유가 아니니, 가입 전에 보험사에서 꼭 확인해 주세요.';
-
 const s = StyleSheet.create({
   wideContent: { paddingHorizontal: 32, paddingTop: 24, paddingBottom: 64, alignItems: 'center' },
   back: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: touch, alignSelf: 'flex-start', paddingRight: 8 },
