@@ -42,7 +42,7 @@ export function phase(p: number, from: number, to: number) {
 const FLY = [0.46, 0.74] as const;
 const LAND = [0.74, 0.82] as const;
 /** 첫 화면 안내 문구·버튼·나머지가 나타나는 구간 */
-export const REVEAL = { intro: [0.72, 0.88], start: [0.8, 1], rest: [0.88, 1] } as const;
+export const REVEAL = { intro: [0.72, 0.88], start: [0.8, 1] } as const;
 
 /** 날아갈 곳: 지금 보이는 헤더 이름의 자리. 넓은 화면은 상단 바, 좁은 화면은 첫 화면 위쪽이에요. */
 type Box = ComponentRef<typeof View>;

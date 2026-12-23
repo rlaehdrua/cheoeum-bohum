@@ -1,12 +1,13 @@
 // ② 기본 정보
 import { router, Stack } from 'expo-router';
-import { View } from 'react-native';
+import { Linking, Pressable, View } from 'react-native';
 
 import type { PriorityKey, Silson } from '@/core';
 import { useTrip } from '@/state/trip';
 import { Card, Chip, ChipRow, PrimaryButton, Screen, Section, Stepper, T, WarnLine } from '@/ui/components';
-import { useWide } from '@/ui/layout';
-import { color } from '@/ui/theme';
+import { Icon } from '@/ui/icons';
+import { isHovered, useWide } from '@/ui/layout';
+import { color, touch } from '@/ui/theme';
 
 const silsons: { key: Silson; label: string }[] = [
   { key: 'yes', label: '있어요' },
@@ -19,7 +20,9 @@ export default function Info() {
   const { age, days } = input;
   const wide = useWide();
   const toggle = (k: PriorityKey) =>
-    update({ priorities: input.priorities.includes(k) ? input.priorities.filter((x) => x !== k) : [...input.priorities, k] });
+    update({
+      priorities: input.priorities.includes(k) ? input.priorities.filter((x) => x !== k) : [...input.priorities, k],
+    });
   const notes = data.priorities.filter((p) => p.note && input.priorities.includes(p.key));
 
   const priorities = (
@@ -53,7 +56,12 @@ export default function Info() {
       <Section title="여행지">
         <ChipRow>
           {data.regions.map((r) => (
-            <Chip key={r.key} label={r.label} selected={input.region === r.key} onPress={() => update({ region: r.key })} />
+            <Chip
+              key={r.key}
+              label={r.label}
+              selected={input.region === r.key}
+              onPress={() => update({ region: r.key })}
+            />
           ))}
         </ChipRow>
       </Section>
@@ -78,19 +86,56 @@ export default function Info() {
       <Section title="국내 실손보험이 있나요?">
         <ChipRow>
           {silsons.map((o) => (
-            <Chip key={o.key} label={o.label} selected={input.silson === o.key} onPress={() => update({ silson: o.key })} />
+            <Chip
+              key={o.key}
+              label={o.label}
+              selected={input.silson === o.key}
+              onPress={() => update({ silson: o.key })}
+            />
           ))}
         </ChipRow>
         <T size={13} c={color.textMuted} lh={1.5}>
           실손이 있으면 여행자보험의 국내 의료비 특약이 중복될 수 있어서 물어봐요.
         </T>
+        {/* 이미 든 보험을 모르면 실손 중복 분쟁이 생기기 쉬워서, 여기서 바로 확인하게 해요. */}
+        <View style={{ gap: 2, paddingTop: 4 }}>
+          <T size={13} c={color.textSub} lh={1.5}>
+            있는지 모르겠다면 생명·손해보험협회의 「내보험찾아줌」에서 본인 인증으로 가입한 보험을 확인할 수 있어요.
+          </T>
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => Linking.openURL(data.config.links.myInsurance)}
+            style={(st) => ({
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 6,
+              minHeight: touch,
+              alignSelf: 'flex-start',
+              opacity: isHovered(st) || st.pressed ? 0.7 : 1,
+            })}
+          >
+            <Icon name="search" size={18} color={color.primaryDeep} />
+            <T w="semibold" size={14} c={color.primaryDeep}>
+              내보험찾아줌 바로 가기
+            </T>
+            <Icon name="chevronRight" size={18} color={color.primaryDeep} />
+          </Pressable>
+        </View>
       </Section>
     </>
   );
 
   return (
     <Screen maxWidth={960} footer={<PrimaryButton label="다음" onPress={() => router.push('/products')} />}>
-      <Stack.Screen options={{ headerRight: () => <T size={13} c={color.textMuted}>1 / 4</T> }} />
+      <Stack.Screen
+        options={{
+          headerRight: () => (
+            <T size={13} c={color.textMuted}>
+              1 / 4
+            </T>
+          ),
+        }}
+      />
       <T size={14} c={color.textSub} lh={1.5}>
         알려주신 내용으로 챙기고 싶은 보장이 큰 상품부터 보여드리고, 내 여행에서 특히 조심할 분쟁 사례를 표시해요.
       </T>
