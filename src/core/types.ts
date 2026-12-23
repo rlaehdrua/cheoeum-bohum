@@ -1,4 +1,4 @@
-// 처음보험 도메인 타입. UI·React와 무관한 순수 데이터 모양이에요.
+// 보험과 분쟁 도메인 타입. UI·React와 무관한 순수 데이터 모양이에요.
 // 단위는 data/real-products.json 의 _meta.units 를 따라요.
 
 export type TierKey = 'basic' | 'standard' | 'premium';
