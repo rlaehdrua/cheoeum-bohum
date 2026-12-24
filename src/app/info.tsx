@@ -102,8 +102,8 @@ export default function Info() {
           <T size={13} c={color.textSub} lh={1.5}>
             있는지 모르겠다면 생명·손해보험협회의 「내보험찾아줌」에서 본인 인증으로 가입한 보험을 확인할 수 있어요.
           </T>
-          {/* "없어요"를 고르면 정말 없는지 한 번 더 확인해 보도록 링크가 반짝여요. */}
-          <MyInsuranceLink url={data.config.links.myInsurance} glow={input.silson === 'no'} />
+          {/* "몰라요"를 고르면 내 보험을 확인해 보도록 링크가 반짝여요. */}
+          <MyInsuranceLink url={data.config.links.myInsurance} glow={input.silson === 'unknown'} />
         </View>
       </Section>
     </>
