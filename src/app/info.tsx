@@ -1,13 +1,13 @@
 // ② 기본 정보
 import { router, Stack } from 'expo-router';
-import { Linking, Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import type { PriorityKey, Silson } from '@/core';
 import { useTrip } from '@/state/trip';
 import { Card, Chip, ChipRow, PrimaryButton, Screen, Section, Stepper, T, WarnLine } from '@/ui/components';
-import { Icon } from '@/ui/icons';
-import { isHovered, useWide } from '@/ui/layout';
-import { color, touch } from '@/ui/theme';
+import { useWide } from '@/ui/layout';
+import { MyInsuranceLink } from '@/ui/my-insurance-link';
+import { color } from '@/ui/theme';
 
 const silsons: { key: Silson; label: string }[] = [
   { key: 'yes', label: '있어요' },
@@ -102,24 +102,8 @@ export default function Info() {
           <T size={13} c={color.textSub} lh={1.5}>
             있는지 모르겠다면 생명·손해보험협회의 「내보험찾아줌」에서 본인 인증으로 가입한 보험을 확인할 수 있어요.
           </T>
-          <Pressable
-            accessibilityRole="link"
-            onPress={() => Linking.openURL(data.config.links.myInsurance)}
-            style={(st) => ({
-              flexDirection: 'row',
-              alignItems: 'center',
-              gap: 6,
-              minHeight: touch,
-              alignSelf: 'flex-start',
-              opacity: isHovered(st) || st.pressed ? 0.7 : 1,
-            })}
-          >
-            <Icon name="search" size={18} color={color.primaryDeep} />
-            <T w="semibold" size={14} c={color.primaryDeep}>
-              내보험찾아줌 바로 가기
-            </T>
-            <Icon name="chevronRight" size={18} color={color.primaryDeep} />
-          </Pressable>
+          {/* "없어요"를 고르면 정말 없는지 한 번 더 확인해 보도록 링크가 반짝여요. */}
+          <MyInsuranceLink url={data.config.links.myInsurance} glow={input.silson === 'no'} />
         </View>
       </Section>
     </>
