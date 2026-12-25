@@ -19,6 +19,7 @@ import Animated, {
 import { T } from './components';
 import { Icon } from './icons';
 import { useWide } from './layout';
+import { Wordmark } from './wordmark';
 import { color, touch } from './theme';
 
 export const BRAND = '보험과 분쟁';
@@ -48,7 +49,7 @@ export const REVEAL = { intro: [0.72, 0.88], start: [0.8, 1] } as const;
 type Box = ComponentRef<typeof View>;
 const target: { node: Box | null; size: number } = { node: null, size: 17 };
 
-/** 헤더의 서비스 이름. 날아온 글자가 닿으면 도장 찍듯 새겨져요. */
+/** 헤더의 서비스 이름(글자 로고: 'ㅁ'은 방패, 'ㅐ'는 번개). 날아온 글자가 닿으면 도장 찍듯 새겨져요. */
 export function BrandMark({ size = 17 }: { size?: number }) {
   const ref = useRef<Box>(null);
   useEffect(() => {
@@ -79,9 +80,7 @@ export function BrandMark({ size = 17 }: { size?: number }) {
       <View ref={ref} collapsable={false}>
         <Animated.View style={[s.glow, glow]} pointerEvents="none" />
         <Animated.View style={text}>
-          <T w="bold" size={size} c={color.primary}>
-            {BRAND}
-          </T>
+          <Wordmark size={size} label={BRAND} />
         </Animated.View>
       </View>
     </View>
