@@ -32,9 +32,6 @@ export default function Info() {
           <Chip key={p.key} label={p.label} selected={input.priorities.includes(p.key)} onPress={() => toggle(p.key)} />
         ))}
       </ChipRow>
-      <T size={13} c={color.textMuted} lh={1.5}>
-        여러 개 골라도 돼요. 고른 보장이 큰 상품부터 보여드려요.
-      </T>
       {notes.map((p) => (
         <WarnLine key={p.key} text={p.note!} />
       ))}
@@ -78,9 +75,6 @@ export default function Info() {
           onDec={() => update({ days: Math.max(1, days - (days > 30 ? 10 : 1)) })}
           onInc={() => update({ days: Math.min(365, days + (days >= 30 ? 10 : 1)) })}
         />
-        <T size={13} c={color.textMuted} lh={1.5}>
-          출국일부터 귀국일까지의 날짜 수예요. 기간이 길면 가입 기간과 의료 후송 보장도 함께 확인해드려요.
-        </T>
       </Section>
 
       <Section title="국내 실손보험이 있나요?">
@@ -94,13 +88,10 @@ export default function Info() {
             />
           ))}
         </ChipRow>
-        <T size={13} c={color.textMuted} lh={1.5}>
-          실손이 있으면 여행자보험의 국내 의료비 특약이 중복될 수 있어서 물어봐요.
-        </T>
         {/* 이미 든 보험을 모르면 실손 중복 분쟁이 생기기 쉬워서, 여기서 바로 확인하게 해요. */}
         <View style={{ gap: 2, paddingTop: 4 }}>
           <T size={13} c={color.textSub} lh={1.5}>
-            있는지 모르겠다면 생명·손해보험협회의 「내보험찾아줌」에서 본인 인증으로 가입한 보험을 확인할 수 있어요.
+            있는지 모르겠다면 생명·손해보험협회의 「내보험찾아줌」에서 {'\n'}본인 인증으로 가입한 보험을 확인할 수 있어요.
           </T>
           {/* "몰라요"를 고르면 내 보험을 확인해 보도록 링크가 반짝여요. */}
           <MyInsuranceLink url={data.config.links.myInsurance} glow={input.silson === 'unknown'} />
