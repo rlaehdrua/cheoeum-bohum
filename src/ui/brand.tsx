@@ -48,7 +48,7 @@ export const REVEAL = { intro: [0.72, 0.88], start: [0.8, 1] } as const;
 type Box = ComponentRef<typeof View>;
 const target: { node: Box | null; size: number } = { node: null, size: 17 };
 
-/** 헤더의 서비스 이름(글자 로고: 'ㅁ'은 방패, 'ㅐ'는 번개). 날아온 글자가 닿으면 도장 찍듯 새겨져요. */
+/** 헤더의 서비스 이름(글자 로고: '쟁'의 'ㅐ'는 번개). 날아온 글자가 닿으면 도장 찍듯 새겨져요. */
 export function BrandMark({ size = 17 }: { size?: number }) {
   const ref = useRef<Box>(null);
   useEffect(() => {

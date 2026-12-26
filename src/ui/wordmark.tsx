@@ -1,5 +1,5 @@
-// 서비스 이름 "보험과 분쟁" 글자 로고. '험'의 ㅁ 은 방패, '쟁'의 ㅐ 는 번개 모양이에요.
-// 글자와 방패는 파란색(보험), 번개만 주황색(분쟁)이에요.
+// 서비스 이름 "보험과 분쟁" 글자 로고. '쟁'의 ㅐ 가 번개 모양이에요.
+// 글자는 파란색, 번개만 주황색(분쟁)이에요.
 // 경로는 scripts/make-wordmark.py 가 앱 글꼴에서 만들어요(src/ui/wordmark-paths.ts).
 import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
@@ -27,7 +27,6 @@ export function Wordmark({
         {WORDMARK.glyphs.map((d, i) => (
           <Path key={i} d={d} fill={fill} />
         ))}
-        <Path d={WORDMARK.shield} fill={fill} />
         <Path d={WORDMARK.bolt} fill={boltFill} />
       </Svg>
     </View>
