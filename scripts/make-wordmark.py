@@ -133,7 +133,7 @@ def main():
     font = TTFont(FONT)
     ascent, descent = font["hhea"].ascent, font["hhea"].descent  # 1085, -415 → 줄 높이 1.5em
     x = 0
-    glyphs, marks = [], []
+    glyphs, shield_d, bolt_d = [], '', ''
     for ch in TEXT:
         if ch == " ":
             x += font["hmtx"]["space"][0]
@@ -143,10 +143,10 @@ def main():
             p = clip(p, rect(-100, HEOM_CUT, adv + 100, 1200))
             x0, y0, x1, y1 = HEOM_MIEUM
             cx, w = (x0 + x1) / 2 + 10, 420
-            marks.append(to_svg(shield((cx - w / 2, y0 - 70, cx + w / 2, y1 + 25), 84), x, ascent))
+            shield_d = to_svg(shield((cx - w / 2, y0 - 70, cx + w / 2, y1 + 25), 84), x, ascent)
         if ch == "쟁":
             p = clip(p, rect(-100, JAENG_CUT_Y, JAENG_CUT_X, 1200), rect(-100, -400, adv + 100, JAENG_CUT_Y))
-            marks.append(to_svg(bolt(JAENG_AE), x, ascent))
+            bolt_d = to_svg(bolt(JAENG_AE), x, ascent)
         glyphs.append(to_svg(p, x, ascent))
         x += adv
     width, height = x, ascent - descent
@@ -155,7 +155,7 @@ def main():
         "// 앱 글꼴 IBM Plex Sans KR Bold(SIL OFL 1.1)의 글자 윤곽에서 '험'의 ㅁ 을 방패로, '쟁'의 ㅐ 를 번개로 바꿨어요.\n"
         f"export const WORDMARK = {{\n  width: {width},\n  height: {height},\n"
         f"  /** 글자 부분 */\n  glyphs: {glyphs!r},\n"
-        f"  /** 방패(ㅁ 자리)와 번개(ㅐ 자리) */\n  marks: {marks!r},\n}} as const;\n".replace("'", '"'),
+        f"  /** '험'의 ㅁ 자리 방패 */\n  shield: {shield_d!r},\n  /** '쟁'의 ㅐ 자리 번개 */\n  bolt: {bolt_d!r},\n}} as const;\n".replace("'", '"'),
         encoding="utf-8",
     )
     print("wrote", OUT.relative_to(ROOT), width, "x", height)

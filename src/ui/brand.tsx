@@ -17,7 +17,6 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { T } from './components';
-import { Icon } from './icons';
 import { useWide } from './layout';
 import { Wordmark } from './wordmark';
 import { color, touch } from './theme';
@@ -76,7 +75,6 @@ export function BrandMark({ size = 17 }: { size?: number }) {
 
   return (
     <View style={s.mark}>
-      <Icon name="shield" color={color.primary} />
       <View ref={ref} collapsable={false}>
         <Animated.View style={[s.glow, glow]} pointerEvents="none" />
         <Animated.View style={text}>
