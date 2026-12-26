@@ -1,0 +1,46 @@
+# main 에 올라오면 웹 버전을 만들어 GitHub Pages 에 배포해요.
+# 주소: https://rlaehdrua.github.io/cheoeum-bohum/ (app.json 의 experiments.baseUrl 과 맞춰요)
+# API 키는 쓰지 않아요. 상품 업데이트 서버 없이 data/*.json 만으로 돌아가요.
+name: Deploy web to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npx expo export --platform web --output-dir dist
+      # 한 페이지 앱이라, 주소를 바로 열거나 새로 고침해도 앱이 뜨게 404.html 을 index.html 로 둬요.
+      - run: cp dist/index.html dist/404.html && touch dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

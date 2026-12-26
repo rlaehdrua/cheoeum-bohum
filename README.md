@@ -27,6 +27,14 @@ npm run export:web # dist/ 정적 웹 빌드 (포트폴리오 링크용)
 npm run fetch:cases # 실제 분쟁 사례 가져오기 (Claude API 키 필요, 아래 참고)
 ```
 
+### 웹 배포 (GitHub Pages)
+
+`main`에 올라오면 GitHub Actions(`.github/workflows/deploy-web.yml`)가 테스트를 돌리고 웹 버전을 만들어 **https://rlaehdrua.github.io/cheoeum-bohum/** 에 배포해요. Actions 탭에서 "Run workflow"로 직접 다시 배포할 수도 있어요.
+
+- 주소 앞부분 `/cheoeum-bohum`은 `app.json`의 `experiments.baseUrl`이에요. 배포용 빌드에만 쓰이고, `npm run web`은 그대로 `localhost:8081/`에서 열려요. 저장소 이름을 바꾸면 이 값도 같이 바꿔야 해요.
+- 한 페이지 앱이라 `/info` 같은 주소를 바로 열어도 뜨도록 `404.html`을 `index.html`과 똑같이 둬요.
+- 배포판에는 API 키도 업데이트 서버도 없어요. `data/*.json`에 들어 있는 상품·사례만으로 돌아가요.
+
 > 이 폴더는 iCloud Drive 안에 있어요. `node_modules`는 iCloud 동기화에서 빠지도록
 > `xattr -w 'com.apple.fileprovider.ignore#P' 1 node_modules` 를 걸어뒀어요. 폴더를 지우고 다시 설치하면 이 명령을 다시 실행해 주세요.
 
