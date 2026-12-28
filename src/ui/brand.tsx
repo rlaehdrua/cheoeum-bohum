@@ -27,7 +27,13 @@ export const BRAND = '보험과 분쟁';
 const INTRO_MS = 2600;
 
 // 첫 화면으로 앱을 열 때만 재생해요. 다른 주소로 바로 들어오면 처음부터 끝난 상태(1)예요.
-const opensAtHome = Platform.OS !== 'web' || (typeof window !== 'undefined' && window.location.pathname === '/');
+// GitHub Pages 처럼 주소 앞에 저장소 이름이 붙으면(app.json 의 baseUrl), 그 부분을 떼고 비교해요.
+function isHomePath(pathname: string) {
+  const base = process.env.EXPO_BASE_URL ?? '';
+  const path = base && pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
+  return path === '' || path === '/' || path === '/index.html';
+}
+const opensAtHome = Platform.OS !== 'web' || (typeof window !== 'undefined' && isHomePath(window.location.pathname));
 
 /** 애니메이션 진행도(0~1). 헤더 이름, 첫 화면 문구·버튼이 같은 값을 보고 움직여요. */
 export const introProgress = makeMutable(opensAtHome ? 0 : 1);
@@ -125,7 +131,6 @@ export function BrandIntro() {
     introProgress.set(0);
     introProgress.set(withTiming(1, { duration: INTRO_MS, easing: Easing.linear }));
     const done = setTimeout(() => setPlaying(false), INTRO_MS + 50);
-    // 글자와 헤더 이름의 화면 위치를 재서, 글자가 헤더의 "보험"·"분쟁" 자리에 정확히 닿게 해요.
     // 글자와 헤더 이름의 화면 위치를 재서, 글자가 헤더의 "보험"·"분쟁" 자리에 정확히 닿게 해요.
     // 화면이 아직 자리 잡기 전일 수 있어서, 날아가기 직전까지 몇 번 다시 재요.
     const measure = () => {
