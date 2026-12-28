@@ -1,7 +1,7 @@
 // 서비스 이름 "보험과 분쟁"과 앱을 열 때의 첫 화면 애니메이션.
-// 큰 "보험과 분쟁"이 양옆으로 갈라졌다가 헤더(상단 바)의 이름 자리로 날아가 새겨지고,
-// 그 뒤에 첫 화면의 안내 문구와 시작 버튼이 나타나요. 화면을 누르면 건너뛰어요.
-import { useEffect, useRef, useState, type ComponentRef } from 'react';
+// 큰 "보험과 분쟁"이 양옆으로 갈라지고, 그 사이에 방패가 나타나면 방패 안의 로고 자리로 모여 새겨져요.
+// 그 뒤에 안내 문구와 시작 버튼이 나타나요. 화면을 누르면 건너뛰어요.
+import { useEffect, useRef, useState, type ComponentRef, type Ref } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   cancelAnimation,
@@ -35,7 +35,7 @@ function isHomePath(pathname: string) {
 }
 const opensAtHome = Platform.OS !== 'web' || (typeof window !== 'undefined' && isHomePath(window.location.pathname));
 
-/** 애니메이션 진행도(0~1). 헤더 이름, 첫 화면 문구·버튼이 같은 값을 보고 움직여요. */
+/** 애니메이션 진행도(0~1). 로고, 첫 화면 방패·문구·버튼이 같은 값을 보고 움직여요. */
 export const introProgress = makeMutable(opensAtHome ? 0 : 1);
 
 /** 진행도의 [from, to] 구간을 0~1로 바꿔요. */
@@ -44,18 +44,21 @@ export function phase(p: number, from: number, to: number) {
   return interpolate(p, [from, to], [0, 1], Extrapolation.CLAMP);
 }
 
-// 구간: 떠오르기 0~0.15 · 갈라지기 0.22~0.42 · 헤더로 날아가기 0.46~0.74 · 새겨지기 0.74~0.82
+// 구간: 떠오르기 0~0.15 · 갈라지기 0.22~0.42 · 로고 자리로 날아가기 0.46~0.74 · 새겨지기 0.74~0.82
 const FLY = [0.46, 0.74] as const;
 const LAND = [0.74, 0.82] as const;
-/** 첫 화면 안내 문구·버튼·나머지가 나타나는 구간 */
-export const REVEAL = { intro: [0.72, 0.88], start: [0.8, 1] } as const;
+/** 첫 화면의 방패·안내 문구·버튼이 나타나는 구간 */
+export const REVEAL = { shield: [0.42, 0.62], intro: [0.72, 0.88], start: [0.8, 1] } as const;
 
-/** 날아갈 곳: 지금 보이는 헤더 이름의 자리. 넓은 화면은 상단 바, 좁은 화면은 첫 화면 위쪽이에요. */
+/** 날아갈 곳: 첫 화면 방패 안의 로고 자리 */
 type Box = ComponentRef<typeof View>;
 const target: { node: Box | null; size: number } = { node: null, size: 17 };
 
-/** 헤더의 서비스 이름(글자 로고: '쟁'의 'ㅐ'는 번개). 날아온 글자가 닿으면 도장 찍듯 새겨져요. */
-export function BrandMark({ size = 17 }: { size?: number }) {
+/**
+ * 서비스 이름(글자 로고: '쟁'의 'ㅐ'는 번개). 첫 화면 방패 안과 상단 바에서 써요.
+ * 첫 화면에서는 날아온 글자가 닿으면 도장 찍듯 새겨져요.
+ */
+export function BrandMark({ size = 17, boxRef }: { size?: number; boxRef?: Ref<Box> }) {
   const ref = useRef<Box>(null);
   useEffect(() => {
     const node = ref.current;
@@ -80,7 +83,7 @@ export function BrandMark({ size = 17 }: { size?: number }) {
   });
 
   return (
-    <View style={s.mark}>
+    <View ref={boxRef} style={s.mark}>
       <View ref={ref} collapsable={false}>
         <Animated.View style={[s.glow, glow]} pointerEvents="none" />
         <Animated.View style={text}>
@@ -131,7 +134,7 @@ export function BrandIntro() {
     introProgress.set(0);
     introProgress.set(withTiming(1, { duration: INTRO_MS, easing: Easing.linear }));
     const done = setTimeout(() => setPlaying(false), INTRO_MS + 50);
-    // 글자와 헤더 이름의 화면 위치를 재서, 글자가 헤더의 "보험"·"분쟁" 자리에 정확히 닿게 해요.
+    // 글자와 로고의 화면 위치를 재서, 글자가 로고의 "보험"·"분쟁" 자리에 정확히 닿게 해요.
     // 화면이 아직 자리 잡기 전일 수 있어서, 날아가기 직전까지 몇 번 다시 재요.
     const measure = () => {
       const l = left.current;
@@ -183,7 +186,7 @@ export function BrandIntro() {
       onPress={skip}
       style={s.overlay}
     >
-      {/* 글자는 장식이라 화면 낭독기에서는 숨겨요. 헤더 이름과 첫 화면 문구는 처음부터 읽혀요. */}
+      {/* 글자는 장식이라 화면 낭독기에서는 숨겨요. 로고와 첫 화면 문구는 처음부터 읽혀요. */}
       <View
         style={s.row}
         pointerEvents="none"

@@ -16,6 +16,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from './icons';
 import { isHovered, useWide } from './layout';
 import { color, font, radius, touch } from './theme';
+import { ScreenTransition } from './transition';
 
 type Weight = keyof typeof font;
 
@@ -52,7 +53,7 @@ export function Screen({
   const wide = useWide();
   if (wide) {
     return (
-      <View style={{ flex: 1, backgroundColor: color.bg }}>
+      <ScreenTransition>
         <ScrollView contentContainerStyle={s.wideContent}>
           <View style={{ width: '100%', maxWidth, gap: 24 }}>
             <Pressable
@@ -69,16 +70,16 @@ export function Screen({
             {footer ? <View style={{ alignSelf: 'flex-end', minWidth: 280 }}>{footer}</View> : null}
           </View>
         </ScrollView>
-      </View>
+      </ScreenTransition>
     );
   }
   return (
-    <View style={{ flex: 1, backgroundColor: color.bg }}>
+    <ScreenTransition>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 28, gap: 24 }}>{children}</ScrollView>
       {footer ? (
         <View style={[s.footer, { paddingBottom: 12 + insets.bottom }]}>{footer}</View>
       ) : null}
-    </View>
+    </ScreenTransition>
   );
 }
 

@@ -1,11 +1,13 @@
-// 웹 넓은 화면용 상단 바: 로고 + 단계 표시. 네이티브 스택 헤더를 대신해요.
+// 웹 넓은 화면용 상단 바: 로고 + 단계 표시. 네이티브 스택 헤더를 대신해요. 첫 화면에는 없어요(로고가 방패 안에 있어요).
 import { router, usePathname } from 'expo-router';
+import { useLayoutEffect, useRef, type ComponentRef } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { BRAND, BrandMark } from './brand';
 import { T } from './components';
 import { Icon } from './icons';
 import { color } from './theme';
+import { flyLogo, rememberLogo } from './transition';
 
 const steps = [
   { path: '/info', label: '여행 정보' },
@@ -16,6 +18,12 @@ const steps = [
 
 export function TopBar() {
   const pathname = usePathname();
+  const logo = useRef<ComponentRef<typeof View>>(null);
+  // 첫 화면에서 넘어오면 방패 안의 로고가 여기로 날아와요. 돌아갈 때를 위해 이 자리도 기억해요.
+  useLayoutEffect(() => {
+    rememberLogo('bar', logo.current);
+    return flyLogo('home', logo.current);
+  }, []);
   // '/product/A' → '/product', '/decide/A' → '/decide'
   const current = '/' + (pathname.split('/')[1] ?? '');
   const idx = steps.findIndex((x) => x.path === current);
@@ -29,7 +37,7 @@ export function TopBar() {
           onPress={() => router.navigate('/')}
           style={s.logo}
         >
-          <BrandMark size={17} />
+          <BrandMark size={17} boxRef={logo} />
         </Pressable>
 
         {idx >= 0 ? (
@@ -70,6 +78,8 @@ export function TopBar() {
 
 const s = StyleSheet.create({
   bar: {
+    // 날아오는 로고가 본문 위로 보이게 해요.
+    zIndex: 1,
     backgroundColor: color.surface,
     borderBottomWidth: 1,
     borderBottomColor: color.border,

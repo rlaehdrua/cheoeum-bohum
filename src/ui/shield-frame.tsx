@@ -1,4 +1,4 @@
-// 헤더 로고(방패, icons.tsx 의 shield)와 같은 모양의 큰 테두리. 안에 넣은 내용 크기에 맞춰 늘어나요.
+// 방패 아이콘(icons.tsx 의 shield)과 같은 모양의 큰 테두리. 안에 넣은 내용 크기에 맞춰 늘어나요.
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
