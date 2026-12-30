@@ -2,11 +2,12 @@
 import { router, Stack } from 'expo-router';
 import { View } from 'react-native';
 
-import type { PriorityKey, Silson } from '@/core';
+import { findCountry, type PriorityKey, type Silson } from '@/core';
 import { useTrip } from '@/state/trip';
-import { Card, Chip, ChipRow, PrimaryButton, Screen, Section, Stepper, T, WarnLine } from '@/ui/components';
+import { Card, Chip, ChipRow, OutlineButton, PrimaryButton, Screen, Section, Stepper, T, WarnLine } from '@/ui/components';
 import { useWide } from '@/ui/layout';
 import { MyInsuranceLink } from '@/ui/my-insurance-link';
+import { SituationCard } from '@/ui/situation-card';
 import { color } from '@/ui/theme';
 
 const silsons: { key: Silson; label: string }[] = [
@@ -23,6 +24,7 @@ export default function Info() {
     update({
       priorities: input.priorities.includes(k) ? input.priorities.filter((x) => x !== k) : [...input.priorities, k],
     });
+  const country = findCountry(input.country, data);
   const notes = data.priorities.filter((p) => p.note && input.priorities.includes(p.key));
 
   const priorities = (
@@ -61,6 +63,27 @@ export default function Info() {
             />
           ))}
         </ChipRow>
+        <T size={13} c={color.textSub} lh={1.5}>
+          나라를 고르면 그곳에서 조심할 위험을 알려드려요. 목록에 없으면 고르지 않아도 돼요.
+        </T>
+        <ChipRow>
+          {data.countries
+            .filter((c) => c.region === input.region)
+            .map((c) => (
+              <Chip
+                key={c.key}
+                label={c.label}
+                selected={input.country === c.key}
+                onPress={() => update({ country: input.country === c.key ? null : c.key })}
+              />
+            ))}
+        </ChipRow>
+        {country ? (
+          <OutlineButton
+            label={`${country.label}에서 조심할 위험 ${country.risks.length}가지 보기`}
+            onPress={() => router.push(`/risks/${country.key}`)}
+          />
+        ) : null}
       </Section>
     </>
   );
@@ -114,6 +137,8 @@ export default function Info() {
       <T size={14} c={color.textSub} lh={1.5}>
         알려주신 내용으로 챙기고 싶은 보장이 큰 상품부터 보여드리고, 내 여행에서 특히 조심할 분쟁 사례를 표시해요.
       </T>
+      {/* AI 서버가 켜져 있을 때만 나와요. */}
+      <SituationCard />
       {wide ? (
         <>
           <Card style={{ padding: 24, gap: 24 }}>{priorities}</Card>

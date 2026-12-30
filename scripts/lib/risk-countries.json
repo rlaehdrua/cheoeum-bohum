@@ -1,0 +1,582 @@
+{
+  "일본": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/183/detail",
+      "https://www.gov.uk/foreign-travel-advice/japan/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/japan/health",
+      "https://travel.gc.ca/destinations/japan"
+    ]
+  },
+  "베트남": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/86/detail",
+      "https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/vietnam/health",
+      "https://travel.gc.ca/destinations/vietnam"
+    ]
+  },
+  "태국": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/260/detail",
+      "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/thailand/health",
+      "https://travel.gc.ca/destinations/thailand"
+    ]
+  },
+  "필리핀": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/252/detail",
+      "https://www.gov.uk/foreign-travel-advice/philippines/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/philippines/health",
+      "https://travel.gc.ca/destinations/philippines"
+    ]
+  },
+  "대만": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/372/detail",
+      "https://www.gov.uk/foreign-travel-advice/taiwan/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/taiwan/health",
+      "https://travel.gc.ca/destinations/taiwan"
+    ]
+  },
+  "홍콩": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/377/detail",
+      "https://www.gov.uk/foreign-travel-advice/hong-kong/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/hong-kong/health",
+      "https://travel.gc.ca/destinations/hong-kong"
+    ]
+  },
+  "마카오": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/378/detail",
+      "https://www.gov.uk/foreign-travel-advice/macao/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/macao/health",
+      "https://travel.gc.ca/destinations/macao"
+    ]
+  },
+  "싱가포르": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/134/detail",
+      "https://www.gov.uk/foreign-travel-advice/singapore/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/singapore/health",
+      "https://travel.gc.ca/destinations/singapore"
+    ]
+  },
+  "말레이시아": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/56/detail",
+      "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/malaysia/health",
+      "https://travel.gc.ca/destinations/malaysia"
+    ]
+  },
+  "인도네시아": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/181/detail",
+      "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/indonesia/health",
+      "https://travel.gc.ca/destinations/indonesia"
+    ]
+  },
+  "캄보디아": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/259/detail",
+      "https://www.gov.uk/foreign-travel-advice/cambodia/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/cambodia/health",
+      "https://travel.gc.ca/destinations/cambodia"
+    ]
+  },
+  "라오스": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/36/detail",
+      "https://www.gov.uk/foreign-travel-advice/laos/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/laos/health",
+      "https://travel.gc.ca/destinations/laos"
+    ]
+  },
+  "몽골": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/68/detail",
+      "https://www.gov.uk/foreign-travel-advice/mongolia/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/mongolia/health",
+      "https://travel.gc.ca/destinations/mongolia"
+    ]
+  },
+  "중국": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/189/detail",
+      "https://www.gov.uk/foreign-travel-advice/china/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/china/health",
+      "https://travel.gc.ca/destinations/china"
+    ]
+  },
+  "인도": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/285/detail",
+      "https://www.gov.uk/foreign-travel-advice/india/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/india/health",
+      "https://travel.gc.ca/destinations/india"
+    ]
+  },
+  "네팔": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/22/detail",
+      "https://www.gov.uk/foreign-travel-advice/nepal/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/nepal/health",
+      "https://travel.gc.ca/destinations/nepal"
+    ]
+  },
+  "스리랑카": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/124/detail",
+      "https://www.gov.uk/foreign-travel-advice/sri-lanka/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/sri-lanka/health",
+      "https://travel.gc.ca/destinations/sri-lanka"
+    ]
+  },
+  "몰디브": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/309/detail",
+      "https://www.gov.uk/foreign-travel-advice/maldives/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/maldives/health",
+      "https://travel.gc.ca/destinations/maldives"
+    ]
+  },
+  "우즈베키스탄": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/168/detail",
+      "https://www.gov.uk/foreign-travel-advice/uzbekistan/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/uzbekistan/health",
+      "https://travel.gc.ca/destinations/uzbekistan"
+    ]
+  },
+  "카자흐스탄": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/201/detail",
+      "https://www.gov.uk/foreign-travel-advice/kazakhstan/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/kazakhstan/health",
+      "https://travel.gc.ca/destinations/kazakhstan"
+    ]
+  },
+  "키르기스스탄": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/301/detail",
+      "https://www.gov.uk/foreign-travel-advice/kyrgyzstan/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/kyrgyzstan/health",
+      "https://travel.gc.ca/destinations/kyrgyzstan"
+    ]
+  },
+  "아랍에미리트": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/135/detail",
+      "https://www.gov.uk/foreign-travel-advice/united-arab-emirates/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/united-arab-emirates/health",
+      "https://travel.gc.ca/destinations/united-arab-emirates"
+    ]
+  },
+  "카타르": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/202/detail",
+      "https://www.gov.uk/foreign-travel-advice/qatar/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/qatar/health",
+      "https://travel.gc.ca/destinations/qatar"
+    ]
+  },
+  "요르단": {
+    "region": "asia",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/165/detail",
+      "https://www.gov.uk/foreign-travel-advice/jordan/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/jordan/health",
+      "https://travel.gc.ca/destinations/jordan"
+    ]
+  },
+  "튀르키예": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/228/detail",
+      "https://www.gov.uk/foreign-travel-advice/turkey/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/turkey/health",
+      "https://travel.gc.ca/destinations/turkiye"
+    ]
+  },
+  "조지아": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/332/detail",
+      "https://www.gov.uk/foreign-travel-advice/georgia/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/georgia/health",
+      "https://travel.gc.ca/destinations/georgia"
+    ]
+  },
+  "이집트": {
+    "region": null,
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/178/detail",
+      "https://www.gov.uk/foreign-travel-advice/egypt/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/egypt/health",
+      "https://travel.gc.ca/destinations/egypt"
+    ]
+  },
+  "모로코": {
+    "region": null,
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/60/detail",
+      "https://www.gov.uk/foreign-travel-advice/morocco/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/morocco/health",
+      "https://travel.gc.ca/destinations/morocco"
+    ]
+  },
+  "케냐": {
+    "region": null,
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/206/detail",
+      "https://www.gov.uk/foreign-travel-advice/kenya/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/kenya/health",
+      "https://travel.gc.ca/destinations/kenya"
+    ]
+  },
+  "탄자니아": {
+    "region": null,
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/225/detail",
+      "https://www.gov.uk/foreign-travel-advice/tanzania/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/tanzania/health",
+      "https://travel.gc.ca/destinations/tanzania"
+    ]
+  },
+  "남아프리카공화국": {
+    "region": null,
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/20/detail",
+      "https://www.gov.uk/foreign-travel-advice/south-africa/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/south-africa/health",
+      "https://travel.gc.ca/destinations/south-africa"
+    ]
+  },
+  "프랑스": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/248/detail",
+      "https://www.gov.uk/foreign-travel-advice/france/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/france/health",
+      "https://travel.gc.ca/destinations/france"
+    ]
+  },
+  "영국": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/159/detail",
+      "https://travel.gc.ca/destinations/united-kingdom"
+    ]
+  },
+  "이탈리아": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/179/detail",
+      "https://www.gov.uk/foreign-travel-advice/italy/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/italy/health",
+      "https://travel.gc.ca/destinations/italy"
+    ]
+  },
+  "스페인": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/128/detail",
+      "https://www.gov.uk/foreign-travel-advice/spain/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/spain/health",
+      "https://travel.gc.ca/destinations/spain"
+    ]
+  },
+  "포르투갈": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/244/detail",
+      "https://www.gov.uk/foreign-travel-advice/portugal/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/portugal/health",
+      "https://travel.gc.ca/destinations/portugal"
+    ]
+  },
+  "독일": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/34/detail",
+      "https://www.gov.uk/foreign-travel-advice/germany/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/germany/health",
+      "https://travel.gc.ca/destinations/germany"
+    ]
+  },
+  "스위스": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/127/detail",
+      "https://www.gov.uk/foreign-travel-advice/switzerland/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/switzerland/health",
+      "https://travel.gc.ca/destinations/switzerland"
+    ]
+  },
+  "오스트리아": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/163/detail",
+      "https://www.gov.uk/foreign-travel-advice/austria/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/austria/health",
+      "https://travel.gc.ca/destinations/austria"
+    ]
+  },
+  "체코": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/195/detail",
+      "https://www.gov.uk/foreign-travel-advice/czechia/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/czechia/health",
+      "https://travel.gc.ca/destinations/czechia"
+    ]
+  },
+  "헝가리": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/254/detail",
+      "https://www.gov.uk/foreign-travel-advice/hungary/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/hungary/health",
+      "https://travel.gc.ca/destinations/hungary"
+    ]
+  },
+  "폴란드": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/246/detail",
+      "https://www.gov.uk/foreign-travel-advice/poland/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/poland/health",
+      "https://travel.gc.ca/destinations/poland"
+    ]
+  },
+  "크로아티아": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/218/detail",
+      "https://www.gov.uk/foreign-travel-advice/croatia/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/croatia/health",
+      "https://travel.gc.ca/destinations/croatia"
+    ]
+  },
+  "슬로베니아": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/130/detail",
+      "https://www.gov.uk/foreign-travel-advice/slovenia/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/slovenia/health",
+      "https://travel.gc.ca/destinations/slovenia"
+    ]
+  },
+  "그리스": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/11/detail",
+      "https://www.gov.uk/foreign-travel-advice/greece/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/greece/health",
+      "https://travel.gc.ca/destinations/greece"
+    ]
+  },
+  "네덜란드": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/21/detail",
+      "https://www.gov.uk/foreign-travel-advice/netherlands/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/netherlands/health",
+      "https://travel.gc.ca/destinations/netherlands"
+    ]
+  },
+  "벨기에": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/87/detail",
+      "https://www.gov.uk/foreign-travel-advice/belgium/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/belgium/health",
+      "https://travel.gc.ca/destinations/belgium"
+    ]
+  },
+  "덴마크": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/31/detail",
+      "https://www.gov.uk/foreign-travel-advice/denmark/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/denmark/health",
+      "https://travel.gc.ca/destinations/denmark"
+    ]
+  },
+  "노르웨이": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/23/detail",
+      "https://www.gov.uk/foreign-travel-advice/norway/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/norway/health",
+      "https://travel.gc.ca/destinations/norway"
+    ]
+  },
+  "스웨덴": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/126/detail",
+      "https://www.gov.uk/foreign-travel-advice/sweden/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/sweden/health",
+      "https://travel.gc.ca/destinations/sweden"
+    ]
+  },
+  "핀란드": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/251/detail",
+      "https://www.gov.uk/foreign-travel-advice/finland/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/finland/health",
+      "https://travel.gc.ca/destinations/finland"
+    ]
+  },
+  "아이슬란드": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/139/detail",
+      "https://www.gov.uk/foreign-travel-advice/iceland/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/iceland/health",
+      "https://travel.gc.ca/destinations/iceland"
+    ]
+  },
+  "아일랜드": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/141/detail",
+      "https://www.gov.uk/foreign-travel-advice/ireland/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/ireland/health",
+      "https://travel.gc.ca/destinations/ireland"
+    ]
+  },
+  "몰타": {
+    "region": "europe",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/297/detail",
+      "https://www.gov.uk/foreign-travel-advice/malta/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/malta/health",
+      "https://travel.gc.ca/destinations/malta"
+    ]
+  },
+  "미국": {
+    "region": "americas",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/69/detail",
+      "https://www.gov.uk/foreign-travel-advice/usa/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/usa/health",
+      "https://travel.gc.ca/destinations/united-states"
+    ]
+  },
+  "캐나다": {
+    "region": "americas",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/204/detail",
+      "https://www.gov.uk/foreign-travel-advice/canada/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/canada/health"
+    ]
+  },
+  "멕시코": {
+    "region": "americas",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/58/detail",
+      "https://www.gov.uk/foreign-travel-advice/mexico/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/mexico/health",
+      "https://travel.gc.ca/destinations/mexico"
+    ]
+  },
+  "페루": {
+    "region": "americas",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/243/detail",
+      "https://www.gov.uk/foreign-travel-advice/peru/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/peru/health",
+      "https://travel.gc.ca/destinations/peru"
+    ]
+  },
+  "브라질": {
+    "region": "americas",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/104/detail",
+      "https://www.gov.uk/foreign-travel-advice/brazil/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/brazil/health",
+      "https://travel.gc.ca/destinations/brazil"
+    ]
+  },
+  "아르헨티나": {
+    "region": "americas",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/138/detail",
+      "https://www.gov.uk/foreign-travel-advice/argentina/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/argentina/health",
+      "https://travel.gc.ca/destinations/argentina"
+    ]
+  },
+  "칠레": {
+    "region": "americas",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/197/detail",
+      "https://www.gov.uk/foreign-travel-advice/chile/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/chile/health",
+      "https://travel.gc.ca/destinations/chile"
+    ]
+  },
+  "호주": {
+    "region": "americas",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/255/detail",
+      "https://www.gov.uk/foreign-travel-advice/australia/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/australia/health",
+      "https://travel.gc.ca/destinations/australia"
+    ]
+  },
+  "뉴질랜드": {
+    "region": "americas",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/25/detail",
+      "https://www.gov.uk/foreign-travel-advice/new-zealand/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/new-zealand/health",
+      "https://travel.gc.ca/destinations/new-zealand"
+    ]
+  },
+  "괌": {
+    "region": "americas",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/69/detail",
+      "https://travel.gc.ca/destinations/guam"
+    ]
+  },
+  "피지": {
+    "region": "americas",
+    "pages": [
+      "https://0404.go.kr/ntnSafetyInfo/249/detail",
+      "https://www.gov.uk/foreign-travel-advice/fiji/safety-and-security",
+      "https://www.gov.uk/foreign-travel-advice/fiji/health",
+      "https://travel.gc.ca/destinations/fiji"
+    ]
+  }
+}

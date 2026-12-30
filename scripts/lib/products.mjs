@@ -12,7 +12,9 @@ import { fileURLToPath } from 'node:url';
 
 import Anthropic from '@anthropic-ai/sdk';
 
-export const MODEL = 'claude-opus-5-5';
+import { metered, MODEL } from './budget.mjs';
+
+export { MODEL };
 const BETAS = ['server-side-fallback-2026-07-01'];
 const CHROME = process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const MAX_PAGE_CHARS = 40000;
@@ -104,6 +106,7 @@ function done(res, step) {
   usage.output += u.output_tokens;
   usage.searches += u.server_tool_use?.web_search_requests ?? 0;
   if (res.stop_reason === 'refusal') throw new Error(`${step}: 모델이 요청을 거절했어요`);
+  if (res.stop_reason === 'schema_enforcement_failed') throw new Error(`${step}: 답이 정해 둔 형식과 달라요. 다시 실행해 주세요`);
   if (res.stop_reason === 'max_tokens') throw new Error(`${step}: max_tokens 에서 잘렸어요`);
   return res.content;
 }
@@ -144,7 +147,7 @@ async function readPage(url) {
 /** 아직 못 찾은 항목이 적힌 페이지를 Claude API 웹 검색으로 찾아요. 접속이 막힌 사이트는 빼요. */
 async function searchPages(ins, missing, blocked, known) {
   const content = done(
-    await client.beta.messages
+    await metered(`상품 검색 ${ins.id}`, 0.5, () => client.beta.messages
       .stream({
         model: MODEL,
         max_tokens: 8000,
@@ -161,7 +164,7 @@ async function searchPages(ins, missing, blocked, known) {
           },
         ],
       })
-      .finalMessage(),
+      .finalMessage()),
     '검색',
   );
   const urls = content
@@ -174,7 +177,7 @@ async function searchPages(ins, missing, blocked, known) {
 }
 
 async function extract(ins, pages, plan = '') {
-  const res = await client.beta.messages
+  const res = await metered(`상품 정리 ${ins.id}`, 0.8, () => client.beta.messages
     .stream({
       model: MODEL,
       max_tokens: 16000,
@@ -193,7 +196,7 @@ async function extract(ins, pages, plan = '') {
         },
       ],
     })
-    .finalMessage();
+    .finalMessage());
   return JSON.parse(
     done(res, '정리')
       .filter((b) => b.type === 'text')

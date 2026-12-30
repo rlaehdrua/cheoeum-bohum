@@ -53,8 +53,10 @@ export default function RootLayout() {
         >
           <Stack.Screen name="index" options={{ headerShown: false, title: '보험과 분쟁' }} />
           <Stack.Screen name="info" options={{ title: '여행 정보' }} />
+          <Stack.Screen name="risks/[country]" options={{ title: '여행지 위험' }} />
           <Stack.Screen name="products" options={{ title: '상품 고르기' }} />
           <Stack.Screen name="product/[id]" options={{ title: '분쟁 사례' }} />
+          <Stack.Screen name="simulate/[id]" options={{ title: '미리 겪어보기' }} />
           <Stack.Screen name="decide/[id]" options={{ title: '가입 결정' }} />
         </Stack>
         {/* 앱을 열 때마다 한 번: "보험과 분쟁"이 갈라져 헤더에 새겨져요. 누르면 건너뛰어요. */}

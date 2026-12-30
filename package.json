@@ -48,7 +48,11 @@
     "typecheck": "tsc --noEmit",
     "export:web": "expo export --platform web",
     "fetch:cases": "node --env-file-if-exists=.env.local scripts/fetch-cases.mjs",
-    "fetch:products": "node --env-file-if-exists=.env.local scripts/fetch-products.mjs"
+    "fetch:products": "node --env-file-if-exists=.env.local scripts/fetch-products.mjs",
+    "research": "node --env-file-if-exists=.env.local scripts/research.mjs",
+    "ai": "node --env-file-if-exists=.env.local scripts/ai-server.mjs --run",
+    "build:risks": "node scripts/build-risks.mjs",
+    "ai:eval": "node --env-file-if-exists=.env.local scripts/ai-eval.mjs"
   },
   "private": true
 }

@@ -17,7 +17,8 @@ const steps = [
 export function TopBar() {
   const pathname = usePathname();
   // '/product/A' → '/product', '/decide/A' → '/decide'
-  const current = '/' + (pathname.split('/')[1] ?? '');
+  // 여행지 위험은 여행 정보 단계에서 열어 보는 화면이에요.
+  const current = pathname.startsWith('/risks') ? '/info' : '/' + (pathname.split('/')[1] ?? '');
   const idx = steps.findIndex((x) => x.path === current);
 
   return (

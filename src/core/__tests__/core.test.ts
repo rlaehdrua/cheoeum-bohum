@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildDisputes,
   buildWarnings,
+  clauseBasis,
   decisionSummary,
   ESTIMATE_NOTE,
   evalCondition,
@@ -120,7 +121,7 @@ describe('fitIssues', () => {
 });
 
 describe('buildDisputes', () => {
-  it('A: 보장이 얇은 만큼 한도·미보장 분쟁이 많고, 이 상품에만 있는 사례가 맨 위예요 (9건)', () => {
+  it('A: 보장이 얇은 만큼 한도·미보장 분쟁이 많고, 이 상품에만 있는 사례가 맨 위예요 (12건)', () => {
     expect(ids('A', { ...sample, silson: 'no' })).toEqual([
       'medlimit',
       'norepat',
@@ -131,9 +132,12 @@ describe('buildDisputes', () => {
       'limit',
       'preexisting',
       'claim',
+      'glasses',
+      'scratch',
+      'borrowed',
     ]);
   });
-  it('E: 세 레저를 모두 보장하고 국내 특약이 없으면 해당 사례를 안 만들어요 (6건)', () => {
+  it('E: 세 레저를 모두 보장하고 국내 특약이 없으면 해당 사례를 안 만들어요 (9건)', () => {
     expect(ids('E', { ...sample, silson: 'no' })).toEqual([
       'nodelay',
       'start',
@@ -141,6 +145,9 @@ describe('buildDisputes', () => {
       'limit',
       'preexisting',
       'claim',
+      'glasses',
+      'scratch',
+      'borrowed',
     ]);
   });
   it('항공 지연: 보장이 있으면 4시간 기준, 없으면 미보장 사례', () => {
@@ -159,7 +166,7 @@ describe('buildDisputes', () => {
     const cases = buildDisputes(byId('F'), sample, data);
     expect(cases.filter((c) => c.hot).map((c) => c.id)).toEqual(['duplicate']);
     // 강조 사례 다음은 일부 상품에만 있는 사례, 그다음이 모든 상품 공통 사례
-    expect(cases.slice(0, 4).map((c) => c.id)).toEqual(['duplicate', 'delay', 'leisure', 'start']);
+    expect(cases.slice(0, 4).map((c) => c.id)).toEqual(['duplicate', 'delay', 'reroute', 'nospend']);
   });
   it('미주면 의료비 한도, 90일 넘게 머물면 의료 후송 사례가 강조돼요', () => {
     const us = buildDisputes(byId('A'), { ...sample, region: 'americas' }, data);
@@ -185,7 +192,7 @@ describe('buildDisputes', () => {
     expect(limit('F').here).toContain('이 상품은 자기부담금이 없어요.');
     const leisure = buildDisputes(byId('A'), sample, data).find((c) => c.id === 'leisure')!;
     expect(leisure.here).toBe(
-      '이 상품은 스키·스노보드 중 다친 경우를 보장해요. 스쿠버다이빙, 스카이다이빙·패러글라이딩은(는) 보장하지 않아요.',
+      '이 상품은 스키·스노보드 중 다친 경우를 보장해요. 스쿠버다이빙, 스카이다이빙·패러글라이딩은(는) 보장하지 않아요. 약관은 보통 직업·직무·동호회 활동으로 한 위험한 레저를 빼요. 한 번 해 보는 체험도 보장되는지 가입 전에 확인해 주세요.',
     );
   });
   it('모든 사례에 근거 조항과 결과 라벨이 연결돼 있어요', () => {
@@ -273,8 +280,25 @@ describe('listProducts', () => {
   it('상품마다 참고 보험료·분쟁 사례·경고를 함께 돌려줘요', () => {
     const f = listProducts(sample, data).find((e) => e.product.id === 'F')!;
     expect(f.product.price).toBe(13130);
-    expect(f.cases).toHaveLength(8);
+    expect(f.cases).toHaveLength(13);
     expect(f.warnings).toEqual(['국내 의료비 보장이 내 실손보험과 겹쳐요']);
+  });
+});
+
+describe('clauseBasis', () => {
+  it('그 보험사 약관이 있으면 그것만, 없으면 참고 약관을 모두 보여줘요', () => {
+    const c = appData.clauses.c_delay;
+    expect(clauseBasis(c, 'axa', appData)).toMatchObject({ own: true, sources: [{ co: 'AXA손해보험' }] });
+    const other = clauseBasis(c, 'db', appData);
+    expect(other.own).toBe(false);
+    expect(other.sources).toHaveLength(2);
+  });
+  it('모든 조항에 출처와 쪽수가 있어요', () => {
+    for (const c of Object.values(appData.clauses)) {
+      const { sources } = clauseBasis(c, '', appData);
+      expect(sources.length).toBeGreaterThan(0);
+      for (const s of sources) expect(s.pages).not.toBe('');
+    }
   });
 });
 
@@ -282,10 +306,10 @@ describe('decisionSummary', () => {
   const cases = buildDisputes(byId('E'), sample, data);
   it('모든 사례를 확인해야 결정할 수 있어요', () => {
     const none = decisionSummary(cases, []);
-    expect(none).toMatchObject({ total: 6, done: 0, ready: false });
+    expect(none).toMatchObject({ total: 9, done: 0, ready: false });
     const some = decisionSummary(cases, ['start', 'lost']);
     expect(some.done).toBe(2);
-    expect(some.pending.map((c) => c.id)).toEqual(['nodelay', 'limit', 'preexisting', 'claim']);
+    expect(some.pending.map((c) => c.id)).toEqual(['nodelay', 'limit', 'preexisting', 'claim', 'glasses', 'scratch', 'borrowed']);
     expect(decisionSummary(cases, cases.map((c) => c.id)).ready).toBe(true);
   });
   it('이 상품에 없는 사례 id는 세지 않아요', () => {

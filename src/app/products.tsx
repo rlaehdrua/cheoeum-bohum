@@ -2,7 +2,7 @@
 import { router, Stack } from 'expo-router';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { priceText, type ProductEntry } from '@/core';
+import { findCountry, priceText, type ProductEntry } from '@/core';
 import { useTrip } from '@/state/trip';
 import { Badge, Card, OutlineButton, Screen, T, WarnLine } from '@/ui/components';
 import { CompanyName } from '@/ui/company-name';
@@ -89,10 +89,11 @@ export default function Products() {
   const silsonText = { yes: '실손 있음', no: '실손 없음', unknown: '실손 모름' }[input.silson];
 
   const chosen = data.priorities.filter((p) => input.priorities.includes(p.key));
+  const country = findCountry(input.country, data);
   const summary = (
     <View style={s.summary}>
       <T w="bold" size={15} lh={1.5}>
-        {[label(input.region, data.regions), `${input.days}일`, `${input.age}세`, silsonText].join(' · ')}
+        {[country?.label ?? label(input.region, data.regions), `${input.days}일`, `${input.age}세`, silsonText].join(' · ')}
       </T>
       <T size={13} c={color.textSub} lh={1.5}>
         챙기는 보장: {chosen.length ? chosen.map((p) => p.label).join(', ') : '고르지 않았어요'}
@@ -102,6 +103,13 @@ export default function Products() {
           여행 조건 바꾸기
         </T>
       </Pressable>
+      {country ? (
+        <Pressable accessibilityRole="button" onPress={() => router.push(`/risks/${country.key}`)} style={s.change}>
+          <T w="semibold" size={12} c={color.primaryDeep}>
+            {country.label}에서 조심할 위험 보기
+          </T>
+        </Pressable>
+      ) : null}
     </View>
   );
 

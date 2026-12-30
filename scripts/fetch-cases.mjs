@@ -13,7 +13,8 @@ import { fileURLToPath } from 'node:url';
 
 import Anthropic from '@anthropic-ai/sdk';
 
-const MODEL = 'claude-opus-5-5';
+import { metered, MODEL } from './lib/budget.mjs';
+
 // 안전 분류기가 요청을 거절하면 API가 대체 모델로 같은 요청을 다시 돌려요.
 const BETAS = ['server-side-fallback-2026-07-01'];
 const MAX_RESUMES = 6;
@@ -118,6 +119,7 @@ function checkStop(res, step) {
   if (res.stop_reason === 'refusal') {
     throw new Error(`${step}: 모델이 요청을 거절했어요 (${res.stop_details?.category ?? '분류 없음'})`);
   }
+  if (res.stop_reason === 'schema_enforcement_failed') throw new Error(`${step}: 답이 정해 둔 형식과 달라요. 다시 실행해 주세요`);
   if (res.stop_reason === 'max_tokens') throw new Error(`${step}: max_tokens 에서 잘렸어요`);
 }
 
@@ -137,7 +139,7 @@ async function research(rule) {
   let notes = '';
   let container;
   for (let i = 0; i <= MAX_RESUMES; i++) {
-    const stream = client.beta.messages.stream({
+    const res = await metered(`사례 조사 ${rule.id}`, 6, () => client.beta.messages.stream({
       model: MODEL,
       max_tokens: 32000,
       betas: BETAS,
@@ -153,8 +155,7 @@ async function research(rule) {
       ],
       messages,
       ...(container ? { container } : {}),
-    });
-    const res = await stream.finalMessage();
+    }).finalMessage());
     collectUrls(res.content, seen);
     notes += textOf(res.content);
     if (res.container?.id) container = res.container.id;
@@ -170,7 +171,7 @@ async function research(rule) {
 }
 
 async function extract(rule, notes, seen) {
-  const res = await client.beta.messages.create({
+  const res = await metered(`사례 정리 ${rule.id}`, 0.4, () => client.beta.messages.create({
     model: MODEL,
     max_tokens: 16000,
     betas: BETAS,
@@ -186,7 +187,7 @@ async function extract(rule, notes, seen) {
           `조사 메모:\n${notes}`,
       },
     ],
-  });
+  }));
   checkStop(res, '정리');
   return JSON.parse(textOf(res.content));
 }

@@ -101,9 +101,44 @@ export interface ProductsFile {
   products: Record<string, RealProduct | undefined>;
 }
 
+/** 조항을 확인한 약관 문서 */
+export interface ClauseDoc {
+  co: string;
+  title: string;
+  edition: string;
+  url: string;
+}
+
 export interface Clause {
   title: string;
+  /** 약관을 쉬운 말로 풀어 쓴 요지. 원문 문장이 아니에요. */
   text: string;
+  /** 어느 약관의 어느 조항인지. doc 은 보험사 id, pages 는 PDF 쪽수예요. */
+  refs: { doc: string; article: string; pages: number[] }[];
+}
+
+/** 여행지에서 생길 수 있는 위험 하나. data/travel-risks.json */
+export interface TravelRisk {
+  title: string;
+  what: string;
+  advice: string;
+  /** 특히 조심할 사람·계절·활동. 자료에 없으면 빈 문자열 */
+  who: string;
+  /** 관련 있는 보장. 보장과 바로 이어지지 않으면 null */
+  cover: PriorityKey | null;
+  /** 이어지는 분쟁 유형 id */
+  dispute: string | null;
+  sources: { publisher: string; date: string; url: string; quote: string }[];
+}
+
+export interface Country {
+  key: string;
+  label: string;
+  region: RegionKey;
+  /** 외교부 해외안전여행의 나라 페이지 */
+  advisory: string;
+  checkedAt: string;
+  risks: TravelRisk[];
 }
 
 export interface Labeled<K extends string> {
@@ -232,12 +267,15 @@ export interface Config {
 export interface Dataset {
   products: Product[];
   clauses: Record<string, Clause>;
+  clauseDocs: Record<string, ClauseDoc>;
   disputes: DisputeRule[];
   /** 분쟁 사례 id → 실제 사례. 없는 유형은 샘플 문구를 써요. */
   realCases: Record<string, RealCase>;
   warnings: WarningRule[];
   activities: Labeled<ActivityKey>[];
   regions: Labeled<RegionKey>[];
+  /** 위험 정보가 있는 여행지 */
+  countries: Country[];
   priorities: Priority[];
   tiers: Tier[];
   outcomes: Labeled<Outcome>[];
@@ -249,6 +287,8 @@ export interface Dataset {
 export interface UserInput {
   age: number;
   region: RegionKey;
+  /** 고른 나라(Country.key). 고르지 않아도 돼요. */
+  country?: string | null;
   days: number;
   silson: Silson;
   /** 가장 챙기고 싶은 보장. 고르면 그 보장이 큰 상품부터 보여줘요. */
@@ -279,6 +319,10 @@ export interface DisputeCase {
   source?: CaseSource;
   /** 내 조건에서 특히 생기기 쉬운지 (주황 강조, 맨 위) */
   hot: boolean;
+  /** 내 상황(AI)이나 여행지 위험 때문에 이 사례를 맨 위에 올린 이유 */
+  why?: string;
+  /** 이유가 고른 나라의 위험에서 왔으면 'country' */
+  whyFrom?: 'country';
 }
 
 /** 상품 고르기 화면의 한 줄 */

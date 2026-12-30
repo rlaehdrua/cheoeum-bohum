@@ -4,8 +4,10 @@ import { useState } from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
 import { priceText, productSummary, type Clause, type DisputeCase } from '@/core';
+import { useAiReady } from '@/state/ai';
 import { useTrip } from '@/state/trip';
-import { Badge, Card, CASE_NOTE, PrimaryButton, Screen, T } from '@/ui/components';
+import { ClauseSource } from '@/ui/clause-source';
+import { Badge, Card, CASE_NOTE, OutlineButton, PrimaryButton, Screen, T } from '@/ui/components';
 import { CompanyName } from '@/ui/company-name';
 import { Icon } from '@/ui/icons';
 import { sticky, useWide } from '@/ui/layout';
@@ -86,6 +88,7 @@ function CaseBody({ c, clauseOpen, onClause }: { c: DisputeCase; clauseOpen?: bo
       <T w="bold" size={16} lh={1.4} accessibilityRole="header">
         {c.title}
       </T>
+      {c.why ? <Row label={c.whyFrom === 'country' ? '내 여행지와 이어지는 이유' : '내 상황에서 고른 이유 (AI)'} text={c.why} /> : null}
       <Row label="무슨 일이 있었나요" text={c.story} />
       <Row label="고객 주장" text={c.customer} />
       <Row label="보험사 판단" text={c.insurer} />
@@ -129,7 +132,7 @@ function CaseBody({ c, clauseOpen, onClause }: { c: DisputeCase; clauseOpen?: bo
 }
 
 /** 넓은 화면에서 사례 오른쪽에 뜨는 근거 조항 팝업 */
-function ClausePopup({ index, clause, onClose }: { index: number; clause: Clause; onClose: () => void }) {
+function ClausePopup({ index, clause, insurerId, onClose }: { index: number; clause: Clause; insurerId: string; onClose: () => void }) {
   return (
     <View style={s.popup} accessibilityLiveRegion="polite">
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -147,8 +150,9 @@ function ClausePopup({ index, clause, onClose }: { index: number; clause: Clause
         {clause.text}
       </T>
       <T size={12} c={color.textMuted} lh={1.5}>
-        샘플 약관이에요. 실제 상품 약관 문구와 다를 수 있어요.
+        약관을 쉬운 말로 풀어 쓴 내용이에요. 정확한 문장은 원문에서 확인해 주세요.
       </T>
+      <ClauseSource clause={clause} insurerId={insurerId} />
     </View>
   );
 }
@@ -162,6 +166,7 @@ export default function ProductDetail() {
   /** 근거 조항을 보고 있는 사례 id */
   const [openCase, setOpenCase] = useState<string | null>(null);
   const wide = useWide();
+  const aiReady = useAiReady();
 
   const e = entry(String(id));
   if (!e) {
@@ -185,7 +190,7 @@ export default function ProductDetail() {
   const tabs: { key: Tab; label: string }[] = [
     { key: 'cases', label: `분쟁 사례 ${cases.length}` },
     { key: 'summary', label: '한눈에 보기' },
-    { key: 'clauses', label: '약관 원문' },
+    { key: 'clauses', label: '약관 근거' },
   ];
 
   const decideButton = <PrimaryButton label="가입하기" onPress={() => router.push(`/decide/${q.id}`)} />;
@@ -215,6 +220,9 @@ export default function ProductDetail() {
 
   const casesBlock = (
     <View style={{ gap: 10 }}>
+      {aiReady ? (
+        <OutlineButton label="내 상황으로 미리 겪어보기 (AI 시험판)" onPress={() => router.push(`/simulate/${q.id}`)} />
+      ) : null}
       <T size={13} c={color.textMuted} lh={1.5}>
         해외여행보험에서 자주 생기는 분쟁을 이 상품의 보장에 맞춰 골랐어요. 키워드를 누르면 사례가 펼쳐져요. 주황색은 내 조건에서 특히 생기기 쉬운 사례예요. {CASE_NOTE}
       </T>
@@ -266,7 +274,7 @@ export default function ProductDetail() {
   const clausesBlock = (
     <View style={{ gap: 10 }}>
       <T size={13} c={color.textMuted} lh={1.5}>
-        샘플 약관이에요. 실제 상품 약관 문구와 다를 수 있어요. 노란색은 방금 본 사례의 근거 조항이에요.
+        실제 약관을 쉬운 말로 풀어 쓴 내용이에요. 정확한 문장은 원문에서 확인해 주세요. 노란색은 방금 본 사례의 근거 조항이에요.
       </T>
       {clauseIds.map((cid) => {
         const c = data.clauses[cid];
@@ -279,6 +287,7 @@ export default function ProductDetail() {
             <T size={14} c={color.textSub} lh={1.7}>
               {c.text}
             </T>
+            <ClauseSource clause={c} insurerId={e.product.id} />
           </Card>
         );
       })}
@@ -305,7 +314,7 @@ export default function ProductDetail() {
           </View>
           <View style={[{ flex: 1, gap: 12 }, sticky(24)]}>
             {highlight ? (
-              <ClausePopup index={openIndex} clause={data.clauses[highlight]} onClose={() => setOpenCase(null)} />
+              <ClausePopup index={openIndex} clause={data.clauses[highlight]} insurerId={e.product.id} onClose={() => setOpenCase(null)} />
             ) : null}
             <T w="bold" size={17} accessibilityRole="header">
               {tabs[1].label}

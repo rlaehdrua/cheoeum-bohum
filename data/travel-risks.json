@@ -1,0 +1,4425 @@
+{
+  "_meta": {
+    "note": "공식 기관 자료에서 찾은 여행지 위험이에요. AI가 요약했고, 인용문(quote)이 원문에 있는지 프로그램으로 대조한 항목만 넣었어요. 사람 검수는 아직이에요. scripts/build-risks.mjs 가 만들어요."
+  },
+  "countries": [
+    {
+      "key": "japan",
+      "label": "일본",
+      "region": "asia",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/183/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "병원비 전액 부담",
+          "what": "일본 공적 의료보험이 단기 관광객에게는 보통 적용되지 않아서 진료비 전액을 여행자가 낼 수 있어요. 이송·송환비, 늘어난 체류비, 새 항공권값, 보호자 방문비가 더 붙기도 해요.",
+          "advice": "가입 전에 의료비 한도, 자기부담금, 이송·송환 보장, 기존 질환 제한을 살펴보면 좋아요. 병원에 가면 보험사에 알리고 영수증과 명세서를 챙겨야 해요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": "medlimit",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-11-24",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1945853/detail2?ntnCd=183",
+              "quote": "일반적인 단기 관광객은 일본의 공적 의료보험 적용 대상이 아니므로, 질병이나 사고로 병원 진료를 받을 경우 의료비 전액을 본인이 부담해야 할 수 있습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-29",
+              "url": "https://www.gov.uk/foreign-travel-advice/japan/health",
+              "quote": "Expect to pay the whole cost of any treatment you receive."
+            }
+          ]
+        },
+        {
+          "title": "온천에서의 급성 질환과 임신 중 진료",
+          "what": "외교부 사고 목록에는 2026년 5월 오이타의 온천시설에서 한국인 관광객이 심근경색으로 숨진 사례가 있어요. 나이나 지병은 적혀 있지 않아요.",
+          "advice": "영국 정부는 지병이 있거나 임신 중이면 현지 치료와 이송을 보장하는 보험을 특히 챙기라고 해요. 구급차 번호는 119예요.",
+          "who": "지병이 있는 사람, 임신부",
+          "cover": "medical",
+          "dispute": "preexisting",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/183/detail",
+              "quote": "2026.5.10. 오이타 관광객이 온천시설에서 의식을 잃은 상태로 발견, 심근경색 사망"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-29",
+              "url": "https://www.gov.uk/foreign-travel-advice/japan/health",
+              "quote": "This is particularly important if you have a health condition or are pregnant."
+            }
+          ]
+        },
+        {
+          "title": "렌터카 사고와 배상",
+          "what": "한국과 운전석과 통행 방향이 반대라 역주행 사고가 많은 편이고, 오키나와·쓰시마에서 사고가 잦아요. 2026년 6월 2일 후쿠오카에서는 한국인 여행자가 차량 손상으로 17만 엔을 청구받았어요. 1월 26일 이시가키지마에서는 사고 조사 중 국제운전면허증이 없어 체포된 여행자가 벌금 30만 엔을 냈어요.",
+          "advice": "계약할 때 보험 범위를 확인하고 국제운전면허증을 챙겨야 해요. 가벼운 사고도 경찰(110)과 렌터카 업체에 알리고, 현장 합의는 피하는 게 좋아요. 의무보험만으로는 배상액이 모자랄 수 있어요.",
+          "who": "렌터카 운전자",
+          "cover": "liability",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/183/detail",
+              "quote": "우리국민 여행객(32세, 남성)이 렌터카 운행중 차량 일부가 손상되었지만, 보험 적용 대상이 아니라는 이유로 손해배상을 청구 / 수리비 및 대차비 17만엔"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-29",
+              "url": "https://www.gov.uk/foreign-travel-advice/japan/safety-and-security",
+              "quote": "The compulsory insurance on its own may be insufficient in cases of personal liability."
+            }
+          ]
+        },
+        {
+          "title": "홋카이도 폭설과 고립",
+          "what": "2026년 12월 26일 삿포로·오타루 등에 대설 경보가 나왔어요. 12월 30일부터의 연말연시에는 서쪽 해안을 중심으로 '10년에 한 번 수준'의 눈이 올 가능성이 예보됐어요. 시야가 막혀 차가 고립되는 일도 많고, 캐나다 정부는 스키장 눈사태도 언급해요.",
+          "advice": "급하지 않은 외출과 무리한 렌터카 운행을 줄이는 게 좋아요. 신치토세공항과 JR 운행 정보를 자주 확인해야 해요.",
+          "who": "혼슈 서부와 홋카이도의 눈보라 시기는 12~3월",
+          "cover": "delay",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-28",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1945875/detail2?ntnCd=183",
+              "quote": "삿포로기상대에 따르면, 연말연시 기간(2026. 12. 30.~) 동안 홋카이도 및 삿포로 지역의 폭설 가능성이 클 것으로 예상됩니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-12-26",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1945873/detail2?ntnCd=183",
+              "quote": "2026. 12. 26.(토) 홋카이도 삿포로시, 오타루 시 등 여러 지역에 걸쳐 대설 경보가 발령되었습니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/japan",
+              "quote": "Avalanches can occur in mountainous areas, including at ski resorts."
+            }
+          ]
+        },
+        {
+          "title": "태풍과 항공 결항",
+          "what": "2026년 10월 22~26일 태풍 '참피' 때 외교부가 오키나와·미야코지마·이시가키지마와 규슈·혼슈 일부의 결항·지연 가능성을 알렸어요. 이미 끝난 일이고, 실제 결항 규모는 공지에 없어요. 영국 정부는 남부의 위험이 가장 크다고 해요.",
+          "advice": "항공사와 공항 공지를 자주 보는 게 좋아요. 당시 외교부는 노약자와 지병이 있는 사람에게 일정 조정을 권했고, 꼭 가야 하면 필수 의약품 7일분을 준비하라고 했어요.",
+          "who": "태풍철 6~12월, 절정 7~9월",
+          "cover": "delay",
+          "dispute": "nodelay",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-10-22",
+              "url": "https://0404.go.kr/bbs/safetyNtc/ATC0000000048670/detail",
+              "quote": "제30호 태풍 참피(Champi)로 인해, 10.22.(목)~26.(월) 사이 일본, 대만, 중국 일부 지역에 항공기 비정상 운항(결항, 지연) 및 기상 악화가 전망됩니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-29",
+              "url": "https://www.gov.uk/foreign-travel-advice/japan/safety-and-security",
+              "quote": "In Japan the tropical cyclone (typhoon) season is between June and December, peaking between July and September."
+            }
+          ]
+        },
+        {
+          "title": "지진·쓰나미·화산",
+          "what": "2026년 12월 19일 홋카이도~산리쿠 연안에 후발 지진 주의 정보가 나왔고, 12월 25일 22시에 기한이 끝났어요. 평소보다 가능성이 높다는 뜻이지 큰 지진을 예고한 것은 아니에요. 화산은 가고시마 사쿠라지마와 구마모토 아소산이 유의 지역이에요.",
+          "advice": "해안에 묵으면 대피 계획을 미리 보는 게 좋아요. 쓰나미는 가까운 지진 뒤 몇 분 안에 올 수 있어요. 화산 근처에 갈 때는 최신 경보를 확인해야 해요.",
+          "who": "",
+          "cover": null,
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-19",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1945862/detail2?ntnCd=183",
+              "quote": "일본 기상청은 2026. 12. 19.(토) 00:15 홋카이도 동쪽 해역 부근을 진원으로 하는 지진 발생으로 인한 홋카이도・산리쿠 연안 후발 지진 주의 정보(12. 25. 22:00까지)를 발표했습니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/183/detail",
+              "quote": "가고시마현 사쿠라지마와 구마모토현 아소산 지역은 화산이 폭발할 가능성이 있습니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/japan",
+              "quote": "A tsunami can occur within minutes of a nearby earthquake."
+            }
+          ]
+        },
+        {
+          "title": "북알프스 등산 조난과 구조비",
+          "what": "북알프스에서 한국인 조난이 거듭돼 외교부가 2026년 8월 방송에서 따로 다뤘어요. 통신이 끊기는 구간에서는 신고부터 막힐 수 있어요. 민간 구조대가 나서는 지역도 있는데, 기본 구조비와 의료비는 조난자가 내야 해요.",
+          "advice": "체력에 맞는 길을 고르고, 출발 전에 예보와 통제 구간을 보는 게 좋아요. 하산 예정 시각을 가족에게 남기고, 보험이 산악 활동과 구조비를 보장하는지 확인해야 해요.",
+          "who": "등산하는 사람",
+          "cover": "medical",
+          "dispute": "leisure",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-08-28",
+              "url": "https://www.0404.go.kr/bbs/bbsPst/MST0000000000039/ATC0000000048625/detail",
+              "quote": "일본에서는 지역에 따라 경찰과 소방뿐 아니라 민간 산악 구조대가 구조 활동에 참여하는데, 이때 기본적인 구조 비용과 의료비는 본인이 부담하게 된다는 점도 알아두셔야 합니다."
+            }
+          ]
+        },
+        {
+          "title": "미야코지마 물놀이 사고",
+          "what": "2024년 10월 한 달 동안 미야코지마에서 물놀이 사고로 3명이 숨졌어요. 2025년 8월에 나온 자료라 최신 통계는 아니고, 사망자 국적도 적혀 있지 않아요.",
+          "advice": "날씨가 나쁘거나, 몸이 좋지 않거나, 술을 마신 날은 바다를 쉬는 게 좋아요. 구명조끼를 입고 사람이 많은 곳에서 놀고, 수영금지구역은 피해야 해요.",
+          "who": "물놀이하는 사람",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2025-08-19",
+              "url": "https://www.0404.go.kr/bbs/bbsPst/MST0000000000039/ATC0000000048079/detail",
+              "quote": "네, 지난해 10월 한 달 동안 미야코지마에서 물놀이 사고로 3명이 목숨을 잃었습니다."
+            }
+          ]
+        },
+        {
+          "title": "소매치기와 유흥가 카드 피해",
+          "what": "외교부는 한국인 관광객의 날치기·소매치기 피해를 알리면서도 치안은 비교적 안정적이라고 평가해요. 도쿄 가부키초 등에서는 호객꾼을 따라간 뒤 술값이 부풀려지거나 카드가 몰래 결제된 사례가 있어요.",
+          "advice": "호객꾼을 따라 술집에 들어가지 않는 게 좋아요. 피해를 보면 가장 가까운 경찰서에 신고하고, 카드 내역도 확인해야 해요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/183/detail",
+              "quote": "신주쿠 가부키쵸 등 도쿄 지역 유흥가 일대의 호객 행위꾼들에 의한 술값 바가지 피해 사례가 발생하고 있습니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/japan",
+              "quote": "Petty crime, such as pickpocketing and purse snatching, occurs from time to time."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-29",
+              "url": "https://www.gov.uk/foreign-travel-advice/japan/safety-and-security",
+              "quote": "Do not follow street touts into bars."
+            }
+          ]
+        },
+        {
+          "title": "홍역과 진드기 매개 감염병",
+          "what": "질병관리청은 일본의 주요 유행 감염병으로 홍역을 올려 두었어요. 야외에서는 진드기가 옮기는 뇌염과 쯔쯔가무시증을 주의해야 해요. 캐나다 정부는 진드기매개뇌염 위험이 숲에서 등산이나 캠핑을 하는 사람에게 가장 크다고 해요.",
+          "advice": "홍역을 앓은 적도 접종한 적도 없다면 접종하는 게 좋아요. 숲이나 풀밭에서는 기피제와 긴 옷을 쓰고, 다녀오면 바로 씻어야 해요.",
+          "who": "홍역 미접종자, 숲에서 등산·캠핑하는 사람(진드기매개뇌염 4~11월, 쯔쯔가무시증 가을)",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "질병관리청",
+              "date": "",
+              "url": "https://travelhealth.kdca.go.kr/travel/nqs/searchResult.do?search_nm=%EC%9D%BC%EB%B3%B8",
+              "quote": "홍역(MMR) 예방접종을 하지 않았거나 홍역을 앓은 적이 없는 여행자는 예방접종"
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/japan",
+              "quote": "Tick-borne encephalitis (TBE) is a risk in some areas of this destination."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "vietnam",
+      "label": "베트남",
+      "region": "asia",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/86/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "날치기·소매치기와 여권 분실",
+          "what": "오토바이를 탄 채 가방이나 휴대폰을 낚아채는 수법이 끊이지 않아요. 영국 정부는 성탄절과 뗏(음력설) 무렵에 이런 범죄가 는다고 안내하고, 야간열차에서 자는 동안의 도난도 언급해요. 여권을 잃어버리면 재발급과 별도로 출국사증을 다시 받아야 하고, 여기에 약 5일이 걸려요.",
+          "advice": "가방은 차도에서 먼 쪽으로 메고, 지갑은 옷 안쪽에 넣고, 큰돈은 들고 다니지 않는 게 좋아요. 오토바이 대여점 등에 여권을 보증으로 맡기지 않아야 해요. 빼앗길 상황이면 다치지 않도록 물건을 내주는 게 안전해요.",
+          "who": "성탄절과 뗏(음력설) 무렵",
+          "cover": "phone",
+          "dispute": "lost",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/86/detail",
+              "quote": "오토바이를 이용한 가방, 휴대폰 등 날치기 피해가 지속 발생하고 있습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-11",
+              "url": "https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security",
+              "quote": "Typically, there is a rise in petty crime during the Christmas and Tet Lunar New Year seasons."
+            }
+          ]
+        },
+        {
+          "title": "오토바이·버스·보행 중 교통사고",
+          "what": "영국 정부는 자국민 사상 사례를 들어, 오토바이 이동을 자국보다 훨씬 위험하게 평가해요. 버스와 장거리 버스 사고는 밤에 더 일어나기 쉽다고 해요. 외교부는 현지 응급의료 여건을 이유로 이륜차를 되도록 타지 말라고 권해요.",
+          "advice": "운전 경험이 적으면 오토바이를 빌리지 말고, 탈 때는 헬멧을 꼭 써야 해요. 안전벨트와 영유아 카시트를 쓰고, 무단횡단과 심야 운전을 피하는 게 좋아요. 영국 정부가 자국민에게 한 안내에 따르면, 맞는 면허가 없거나 음주운전을 하면 여행보험이 무효가 될 수 있어요.",
+          "who": "오토바이 운전 경험이 적은 사람, 영유아 동반, 심야 이동",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/86/detail",
+              "quote": "무단횡단을 절대 하지 않아야 하며, 심야운전, 심야 통행 시에는 각별히 유의해야 합니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-11",
+              "url": "https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security",
+              "quote": "Motorbike accidents are common and have killed and injured British nationals."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2025-09-23",
+              "url": "https://www.gov.uk/guidance/living-in-vietnam",
+              "quote": "If you do not follow the rules above it may invalidate your travel insurance if you have an accident or injury."
+            }
+          ]
+        },
+        {
+          "title": "운전 중 남을 다치게 했을 때의 책임",
+          "what": "외교부는 직접 운전하다 사고를 내면 한국보다 큰 민형사상 책임을 질 우려가 있다고 안내해요. 2명 이상 숨진 사고 등은 형이 무거워질 수 있어요. 영국 정부에 따르면 상대의 부상이 가벼워도 배상해야 할 수 있고, 조사 중에는 출국이 막힐 수도 있어요.",
+          "advice": "직접 운전할 때는 이런 책임에 유의해야 해요. 현지 자동차보험은 보장금액이 낮은 편이라 외교부는 여행자보험에 가입해 교통사고 피해에 대비하라고 권해요. 사고가 나면 경찰 조사에 협조하고 공관에 알려야 해요.",
+          "who": "직접 운전하는 사람",
+          "cover": "liability",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/86/detail",
+              "quote": "한편 직접운전은 사고 야기 시 국내에 비해 큰 민형사상 책임을 질 우려가 있어 유의할 필요가 있습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-11",
+              "url": "https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security",
+              "quote": "There is also the possibility of a travel ban while the investigation is carried out."
+            }
+          ]
+        },
+        {
+          "title": "뎅기열",
+          "what": "외교부는 2026-12-24 공지에서 동남아시아 등의 환자가 늘고 한국인 감염도 증가한다고 알렸어요. 모기가 옮기는 병이고, 사망 사례는 계절과 관계없이 이어진다고 해요. 잠복기는 평균 5~7일이고, 이후 고열, 두통, 근육통, 관절통 등이 나타나요.",
+          "advice": "모기기피제를 쓰고 피부 노출을 줄이는 게 좋아요. 풀숲과 산속은 되도록 피해야 해요. 증상이 있으면 바로 종합병원에서 진료를 받아야 해요.",
+          "who": "계절과 관계없음",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-24",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1339339/detail2?ntnCd=86",
+              "quote": "최근 중남미 및 동남아시아 지역을 중심으로 뎅기열 환자 발생이 증가하고 있으며, 우리 국민의 감염 사례도 증가하고 있어"
+            },
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/86/detail",
+              "quote": "모기기피제를 적극 사용하고 외출 시에는 노출 부위를 최소화하기 바랍니다."
+            }
+          ]
+        },
+        {
+          "title": "원숭이·개에게 물림",
+          "what": "여행 중 원숭이에 물려 피가 나고 감염이 우려된 사례가 2026년 8월 공지에 실렸어요. 사고 날짜와 장소는 적혀 있지 않아요. 캐나다 정부는 베트남에 광견병이 있고, 증상이 나타난 뒤에는 거의 치명적이라고 안내해요.",
+          "advice": "원숭이를 만지거나 먹이를 주지 말고, 음식과 가방은 단단히 챙겨야 해요. 물리거나 긁히면 흐르는 물로 충분히 씻고 빨리 응급실로 가야 해요. 아이가 동물 가까이 있을 때는 잘 지켜보는 게 좋아요.",
+          "who": "아이 동반",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-08-28",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1339324/detail2?ntnCd=86",
+              "quote": "최근 베트남을 여행중 원숭이에 물려 출혈과 감염우려가 발생한 사례가 보고되었습니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-19",
+              "url": "https://travel.gc.ca/destinations/vietnam",
+              "quote": "Rabies is present in this destination and is carried by dogs and some wildlife, including bats."
+            }
+          ]
+        },
+        {
+          "title": "음식·물로 생기는 설사와 감염",
+          "what": "여행자가 가장 흔히 겪는 병은 설사라고 해요. 발열, 구토, 복통이 함께 올 수 있어요. A형간염 위험도 있고, 장티푸스 위험은 대부분의 여행자에게 낮다고 해요.",
+          "advice": "손을 자주 씻고, 안전하게 조리한 음식을 먹는 게 좋아요. 설사를 하면 물을 충분히 마셔야 해요. 예방접종은 출국 전에 의료진과 상의하는 게 좋아요.",
+          "who": "어린아이, 고령자, 지병이 있는 사람",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-19",
+              "url": "https://travel.gc.ca/destinations/vietnam",
+              "quote": "Travellers' diarrhea is the most common illness that affects travellers."
+            }
+          ]
+        },
+        {
+          "title": "메탄올이 섞인 술",
+          "what": "메탄올이 든 술 때문에 숨지거나 크게 아픈 사례가 있었어요. 자료에 발생 시기는 없어요. 관광지의 허가받은 술집, 가게, 호텔에서 산 술도 원인이 됐고, 맛이나 냄새로는 구별할 수 없어요.",
+          "advice": "집에서 빚은 술을 피하고, 병의 봉인과 라벨을 확인하는 게 좋아요. 중독 증상이 의심되면 곧바로 치료를 받아야 해요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-11",
+              "url": "https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security",
+              "quote": "There have been deaths and cases of serious illness caused by alcoholic drinks containing methanol in Vietnam."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2025-09-23",
+              "url": "https://www.gov.uk/guidance/living-in-vietnam",
+              "quote": "There is a risk of methanol poisoning from home brewed alcohol or counterfeit replicas of well-known alcohol brands."
+            }
+          ]
+        },
+        {
+          "title": "태풍·폭우와 교통 차질",
+          "what": "태풍철은 보통 5~11월이지만 다른 때에도 올 수 있고, 중부의 우기는 10~12월이에요. 날씨가 크게 나빠지면 비행기, 배, 도로, 철도가 모두 영향을 받을 수 있어요. 지난 사례로, 외교부는 2026년 9월 21~24일 중·남부 폭우를 예고했고, 일부 지역은 누적 400mm를 넘을 수 있다는 예보였어요.",
+          "advice": "장거리 이동 전에 날씨와 도로 상황을 확인하고, 위험하면 일정을 바꾸는 게 좋아요. 침수된 길과 다리는 걸어서도 차로도 건너지 않아야 해요. 항공사, 여행사, 보험사의 긴급 연락처를 챙겨 두는 게 좋아요.",
+          "who": "태풍철 5~11월, 중부 우기 10~12월",
+          "cover": "delay",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-09-21",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1339326/detail2?ntnCd=86",
+              "quote": "이에 따라 침수, 급류, 산사태·낙석 및 낙뢰 등 안전사고에 각별히 유의하시기 바랍니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-11",
+              "url": "https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security",
+              "quote": "The season normally runs from May to November, but tropical cyclones can happen at other times."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2025-09-23",
+              "url": "https://www.gov.uk/guidance/living-in-vietnam",
+              "quote": "Severe weather events can disrupt air, sea, road and rail transport, electricity and communications."
+            }
+          ]
+        },
+        {
+          "title": "병원비 선납과 환자 이송비",
+          "what": "공립이든 사립이든 돈을 먼저 내야 치료를 시작하는 병원이 있을 수 있어요. 중증이면 이웃 나라로 옮겨야 할 수 있고, 그 비용은 매우 커요. 응급전화 115는 대부분 베트남어로만 통하고, 구급차 요금을 낼 수도 있어요.",
+          "advice": "보험을 고를 때 기존 질환, 치료비 전액, 항공 이송이 들어 있는지 살펴보는 게 좋아요. 병원으로 안내받으면 보험사에 빨리 연락해야 해요. 길이 막혀 구급차가 늦어질 것 같으면 택시나 승용차로 가는 방법도 있어요.",
+          "who": "중증 환자, 기존 질환이 있는 사람",
+          "cover": "repat",
+          "dispute": "repatlimit",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/86/detail",
+              "quote": "해당 긴급전화는 대부분 베트남어로만 가능하며, 구급차 이용 요금을 지불해야 할 수 있습니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-19",
+              "url": "https://travel.gc.ca/destinations/vietnam",
+              "quote": "Public and private medical facilities may require payment before providing treatment."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-11",
+              "url": "https://www.gov.uk/foreign-travel-advice/vietnam/health",
+              "quote": "Contact your insurance company quickly if you’re referred to a medical facility for treatment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "thailand",
+      "label": "태국",
+      "region": "asia",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/260/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "소매치기·오토바이 날치기",
+          "what": "외교부는 방콕, 푸껫, 파타야를 피해가 잦은 곳으로 꼽아요. 손에 든 휴대폰을 오토바이 탄 사람에게 빼앗긴 관광객 사례도 있어요.",
+          "advice": "피해를 보면 관할 경찰서에 신고하고 접수증을 받아 두세요. 분실도 청구할 수 있는지는 보험사마다 달라요. 허위 신고는 처벌받을 수 있어요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": "lost",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/260/detail",
+              "quote": "방콕, 푸켓, 파타야 등 외국인 다수 방문지역에 소매치기 , 오토바이날치기로 인한 피해가 빈발하고 있으니 가방, 여권, 지갑 등 소지품 관리에 유의하여 주시기 바랍니다."
+            }
+          ]
+        },
+        {
+          "title": "남에게 입힌 피해 (택시 문·대여 오토바이)",
+          "what": "택시에서 차도 쪽 문을 열다가 달리던 오토바이와 부딪혀 치료비와 수리비 등을 물어준 여행자가 있어요. 대여 오토바이로 차를 들이받은 여행자는 오토바이가 무보험이라 상대 차 수리비 등을 직접 냈어요.",
+          "advice": "택시에서는 인도 쪽(왼쪽)으로 내리고, 문을 열기 전에 차가 오는지 꼭 확인해야 해요. 오토바이를 빌리기 전에 보험 가입 여부도 꼭 확인해야 해요. 사고가 나면 관광경찰(1155)이나 관할 경찰을 통해 보상을 협의할 수 있어요.",
+          "who": "택시를 타거나 오토바이를 빌리는 여행자",
+          "cover": "liability",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/260/detail",
+              "quote": "이 경우 승객의 부주의로 책임을 지는 경우가 대부분이므로, 하차 전 꼭 차량 진행 확인 후 문을 열어야함"
+            }
+          ]
+        },
+        {
+          "title": "물놀이·스노클링 사고",
+          "what": "외교부는 수영장과 스노클링 투어에서 사고가 많다고 적었어요. 캐나다는 후아힌, 코사무이, 파타야, 푸껫, 라용 등의 강한 이안류를 경고해요. 영국은 5~10월 우기에 해파리가 특히 해안 가까이 올 수 있다고 해요.",
+          "advice": "구명조끼를 입고, 빨간 깃발이 걸리면 들어가지 마세요. 맑은 날에도 갑자기 큰 파도가 올 수 있어요. 해파리에 쏘이면 바로 진료를 받으세요.",
+          "who": "수영·스노클링을 하는 여행자, 해파리는 5~10월 우기",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/260/detail",
+              "quote": "구명조끼를 착용하지 않고 스노클링 중 사망하는 사례 다수"
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-13",
+              "url": "https://travel.gc.ca/destinations/thailand",
+              "quote": "There have been several deaths due to drowning."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-22",
+              "url": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+              "quote": "Jellyfish stings can be fatal."
+            }
+          ]
+        },
+        {
+          "title": "뎅기열",
+          "what": "2026-12-19 기준 국내 환자는 143명으로 1년 전보다 34.5% 늘었어요. 이 수치는 태국에서 걸린 사람만 센 것이 아니고, 공지의 주요 감염국 목록에도 태국 이름은 없어요. 다만 CDC는 태국 전역에서 연중 환자가 나오고 우기에 가장 많다고 해요.",
+          "advice": "밝은색 긴 옷을 입고 모기 기피제를 쓰세요. 의심되면 아스피린이나 이부프로펜을 임의로 먹지 마세요. 귀국 후 2주 안에 증상이 생기면 병원에 여행 이력을 알리세요.",
+          "who": "연중 발생, 우기에 가장 많음",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-24",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1280580/detail2?ntnCd=260",
+              "quote": "최근 중남미 및 동남아시아 지역을 중심으로 뎅기열 환자 발생이 증가하고 있으며, 우리 국민의 감염 사례도 증가하고 있습니다."
+            },
+            {
+              "publisher": "미국 CDC",
+              "date": "2026-10-05",
+              "url": "https://www.cdc.gov/yellow-book/hcp/asia/thailand.html",
+              "quote": "Dengue is endemic throughout Thailand."
+            }
+          ]
+        },
+        {
+          "title": "병원비와 이송비",
+          "what": "병원은 치료하기 전에 지급 보증을 요구해요. 병원비를 정산해야 퇴원할 수 있거나, 단기 방문객 요금이 현지 거주자보다 높게 매겨질 수도 있어요. 의료진이 동행하는 본국 이송은 비싸고 준비도 오래 걸릴 수 있어요. 한편 사립병원비는 대체로 유럽·서구보다 꽤 저렴하다고도 적혀 있어요.",
+          "advice": "입원하면 바로 보험사에 연락하세요. 영수증과 진단 서류는 퇴원 전에 챙기세요. 기존 질환을 알리지 않으면 청구가 거절될 수 있어요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": "preexisting",
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-08-26",
+              "url": "https://www.gov.uk/guidance/healthcare-and-medical-services-in-thailand",
+              "quote": "You may have to pay your bill before you can be discharged."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-22",
+              "url": "https://www.gov.uk/foreign-travel-advice/thailand/health",
+              "quote": "All hospitals require a guarantee of payment before treating patients."
+            }
+          ]
+        },
+        {
+          "title": "오토바이·제트스키 대여 분쟁",
+          "what": "반납할 때 파손을 이유로 돈을 요구하고, 거절하면 맡긴 여권을 돌려주지 않은 사례가 있어요. 무면허 운전 중 사고는 보험 청구가 막힐 수 있어요.",
+          "advice": "여권을 담보로 맡기지 않아야 해요. 빌리기 전에 흠집을 사진으로 남기고, 계약서에서 파손·도난 보험과 배기량·면허 조건을 확인해야 해요. 여행자보험이 보장하는지, 어떤 면허를 요구하는지도 확인해야 해요.",
+          "who": "오토바이·제트스키를 빌리는 여행자",
+          "cover": "liability",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-13",
+              "url": "https://travel.gc.ca/destinations/thailand",
+              "quote": "Some companies have also stolen the motorcycle and then claimed compensation from the renter."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-22",
+              "url": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+              "quote": "Companies may hold on to passports against claimed damage."
+            }
+          ]
+        },
+        {
+          "title": "개·고양이·원숭이에게 물림",
+          "what": "광견병은 예방접종 사업으로 줄었지만 위험이 조금 남아 있어요. 원숭이는 광견병 말고도 심한 병을 일으키는 B 바이러스를 옮길 수 있어요. 물린 뒤 맞는 백신은 모든 도 단위 병원과 대부분의 군 단위 병원에 있어요.",
+          "advice": "원숭이를 만지거나 먹이를 주지 마세요. 물리거나 긁히면 비누와 흐르는 물로 20분 이상 씻고 바로 병원에 가세요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "미국 CDC",
+              "date": "2026-10-05",
+              "url": "https://www.cdc.gov/yellow-book/hcp/asia/thailand.html",
+              "quote": "Monkeys are found in many tourist destinations."
+            }
+          ]
+        },
+        {
+          "title": "배탈·설사",
+          "what": "캐나다는 여행자 설사를 여행자에게 가장 흔한 병으로 꼽아요. 어린아이, 고령자, 지병이 있는 사람이 더 취약해요.",
+          "advice": "주문 즉시 익혀 주는 음식을 고르고, 수돗물과 얼음은 피하세요. 손을 자주 씻고, 아프면 물을 충분히 드세요.",
+          "who": "어린아이, 고령자, 지병이 있는 사람",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-13",
+              "url": "https://travel.gc.ca/destinations/thailand",
+              "quote": "Young children, the elderly, and people with existing health problems are more at risk."
+            },
+            {
+              "publisher": "미국 CDC",
+              "date": "2026-10-05",
+              "url": "https://www.cdc.gov/yellow-book/hcp/asia/thailand.html",
+              "quote": "Bottled or filtered water is widely available; travelers should not drink water from the tap, only drink beverages from sealed containers, and avoid ice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "philippines",
+      "label": "필리핀",
+      "region": "asia",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/252/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "소매치기·날치기·오토바이 강도",
+          "what": "외교부는 성탄절과 연말연시에 이런 범죄가 느는 편이라고 봐요. 관광객과 외국인을 노린 길거리 강탈 가능성도 알렸어요.",
+          "advice": "가방은 앞으로 메고, 찻길 가까이에서는 휴대전화를 꺼내지 않아요. 호출 앱의 기사 사진과 차량번호를 맞춰 보고, 기사가 주는 음식과 음료는 받지 않아요. 흉기를 든 강도에게는 맞서지 않고, 안전해진 뒤 경찰과 대사관에 신고해요.",
+          "who": "성탄절과 연말연시, 관광객과 외국인",
+          "cover": "phone",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-21",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1346466/detail2?ntnCd=252",
+              "quote": "매년 성탄절과 연말연시 휴가철에는 유동 인구와 소비 활동이 늘어나면서, 이를 노린 소매치기, 날치기, 오토바이 강도 같은 생계형 범죄가 늘어나는 경향이 있습니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-12-23",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1346469/detail2?ntnCd=252",
+              "quote": "가방은 몸 앞쪽으로 메거나 어깨끈이 있는 가방을 착용하고, 도로변이나 인도 가장자리에서 휴대전화 사용은 삼가시기 바랍니다."
+            }
+          ]
+        },
+        {
+          "title": "교통사고와 스쿠터 사고",
+          "what": "외교부는 급정지와 급한 차선 변경 때문에 사고 위험이 높고, 보험이 없는 차도 많다고 해요. 캐나다 정부는 관광객이 숨지는 스쿠터 사고가 흔하다고 알려요.",
+          "advice": "국제운전면허증은 도착일부터 90일까지 쓸 수 있고, 한국 면허증과 여권도 함께 지녀요. 사고가 나면 911에 신고하고, 가벼운 사고로 합의할 때는 문서나 녹음을 남겨요. 헬멧을 주지 않는 곳에서는 스쿠터를 빌리지 않아요.",
+          "who": "운전하거나 스쿠터를 타는 관광객",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/252/detail",
+              "quote": "또한 갑작스런 정지 및 차선 변경 등 난폭운전으로 인해 사고 위험성이 높습니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-12-16",
+              "url": "https://travel.gc.ca/destinations/philippines",
+              "quote": "Fatal scooter accidents involving tourists are common."
+            }
+          ]
+        },
+        {
+          "title": "물놀이·다이빙 사고",
+          "what": "외교부는 세부에서 다이빙과 제트스키 사고가 많다고 해요. 안전 수칙을 지키지 않아 생기는 사망 사고도 주의하라고 해요. 영국 정부는 해변에 안전요원이나 경고판이 없을 가능성이 크다고 알려요.",
+          "advice": "물에 들어가기 전에 숙소나 주민에게 바다 상태를 물어봐요. 다이빙 전에는 업체 자격, 배에 실린 산소, 고압산소 치료 시설로 옮길 방법, 내 보험의 보장 여부를 살펴요. 처음 해 보는 사람은 등록 전에 강사에게 업체 보험의 보장 내용을 들어 둬요.",
+          "who": "다이빙, 제트스키 등 물놀이를 하는 사람",
+          "cover": "medical",
+          "dispute": "leisure",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/252/detail",
+              "quote": "다이빙, 제트스키 등 물놀이 사고 다수 발생"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-21",
+              "url": "https://www.gov.uk/foreign-travel-advice/philippines/safety-and-security",
+              "quote": "Diving schools may have limited resources and do not always observe safety and maintenance standards."
+            }
+          ]
+        },
+        {
+          "title": "여객선 사고와 운항 중단",
+          "what": "캐나다 정부는 관리가 부족하거나 정원을 넘긴 배가 있다고 해요. 사고는 우기에 더 잦아요. 폭풍 경보가 나오면 날씨가 맑아도 배편이 갑자기 끊길 수 있어요.",
+          "advice": "사람이 너무 많이 탄 배는 타지 않고, 구명조끼가 있는지 봐요. 섬을 오가는 일정은 여유 있게 잡아요.",
+          "who": "배로 섬을 오가는 사람, 우기에 더 잦음",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-12-16",
+              "url": "https://travel.gc.ca/destinations/philippines",
+              "quote": "You could get stranded at ports for several days."
+            }
+          ]
+        },
+        {
+          "title": "화산·지진과 항공 결항",
+          "what": "네그로스섬 칸라온 화산의 경보가 2026-12-22 밤 2단계에서 3단계로 올랐어요. 전체 0~5단계 중 '높은 수준의 화산 불안'이에요. 당국은 정상에서 6km 안의 주민에게 대피를 권했어요. 2025-09-30에는 세부 북부에서 규모 6.9 지진이 있었어요.",
+          "advice": "칸라온 화산 등산과 주변 방문을 피해요. 분화하면 비행기가 늦거나 취소될 수 있으니 항공사에 먼저 확인해요. 화산재가 내리면 외출을 줄여요.",
+          "who": "화산재는 호흡기 질환자, 어린이, 고령자가 특히 주의",
+          "cover": "delay",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-23",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1346467/detail2?ntnCd=252",
+              "quote": "분화 시 항공편이 지연되거나 결항될 수 있으므로, 이용 전 항공사에 운항 여부를 확인하시기 바랍니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-21",
+              "url": "https://www.gov.uk/foreign-travel-advice/philippines/safety-and-security",
+              "quote": "On 30 September 2025, a magnitude 6.9 earthquake struck northern Cebu, with the epicentre near Bogo City."
+            }
+          ]
+        },
+        {
+          "title": "뎅기열",
+          "what": "2026년 한국에 신고된 환자는 12월 19일까지 148명이고, 모두 해외에서 감염됐어요. 148명은 여러 나라를 합친 수이고, 필리핀은 주요 감염 국가 중 하나예요. 영국 정부는 모기 매개 질병을 연중 위험으로 보면서, 뎅기열은 6~10월 우기에 더 주의하라고 해요.",
+          "advice": "밝은색 긴 옷을 입고, 어려우면 기피제를 써요. 열이 나면 스스로 판단해 약을 먹지 말고 바로 병원에서 검사받아요. 아스피린 계열은 출혈 위험을 높여요.",
+          "who": "연중, 6~10월 우기에 더 주의",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-28",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1346470/detail2?ntnCd=252",
+              "quote": "최근 우리 질병관리청에 따르면, 2026년 국내 뎅기열 신고 환자는 12월 19일 기준 148명으로 전년보다 34.5% 증가했습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-21",
+              "url": "https://www.gov.uk/foreign-travel-advice/philippines/health",
+              "quote": "However, there's a heightened risk of dengue during the rainy season from June to October."
+            }
+          ]
+        },
+        {
+          "title": "동물에게 물림·광견병",
+          "what": "캐나다 정부는 광견병이 물린 상처뿐 아니라 긁힌 상처로도 옮을 수 있다고 해요. 증상이 나타나면 거의 치명적이에요. 어린이와 모험 여행자 등은 백신을 권고받을 수 있어요.",
+          "advice": "떠돌이 개를 만지지 않고, 동물 곁에서는 아이를 잘 살펴요. 물리거나 긁히면 비누와 물로 약 15분 씻고 빨리 진료받아요. 치료 기록도 받아 둬요.",
+          "who": "어린이와 모험 여행자 등은 백신을 권고받을 수 있음",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-12-16",
+              "url": "https://travel.gc.ca/destinations/philippines",
+              "quote": "Rabies is present in this destination and is carried by dogs and some wildlife, including bats."
+            }
+          ]
+        },
+        {
+          "title": "새해맞이 폭죽 부상",
+          "what": "외교부는 새해 폭죽으로 인한 화상과 부상이 해마다 생긴다고 알려요. 불법 폭죽을 사거나 쓰면 단속 대상이 될 수 있어요.",
+          "advice": "폭죽을 직접 쓰지 않고, 터뜨리는 곳에서 떨어져 있어요. 자정 앞뒤로는 되도록 실내에 머물러요.",
+          "who": "새해맞이 시기",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-21",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1346466/detail2?ntnCd=252",
+              "quote": "새해맞이 폭죽 사용에 따른 화상·부상 사고가 해마다 생기므로, 폭죽을 터뜨리는 장소에 서는 안전거리를 지키시기 바랍니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-12-23",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1346469/detail2?ntnCd=252",
+              "quote": "또한, 불법 폭죽의 구매·사용은 단속 대상이 될 수 있습니다."
+            }
+          ]
+        },
+        {
+          "title": "병원비와 입원 선금",
+          "what": "영국 정부는 중환자실 입원비가 하루 1,000파운드를 넘을 수 있다고 해요. 환자가 돈을 먼저 마련해야 할 때도 많아요. 입원할 때 예상 비용의 선금을, 입원 중에 추가금을 낼 수 있어요. 혼자 여행하다 입원하면 간병인을 따로 써야 할 수도 있어요.",
+          "advice": "입원비와 의료 이송이 보장되는지 떠나기 전에 확인해요. 병원으로 안내받으면 보험사에 빨리 연락해요.",
+          "who": "혼자 여행하는 사람은 간병인이 필요할 수 있음",
+          "cover": "medical",
+          "dispute": "medlimit",
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-21",
+              "url": "https://www.gov.uk/foreign-travel-advice/philippines/health",
+              "quote": "Private hospital treatment and medical transport is expensive – the daily cost in intensive care units can be more than £1,000."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-12-16",
+              "url": "https://travel.gc.ca/destinations/philippines",
+              "quote": "Most hospitals will require a down payment of estimated fees at the time of admission."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "taiwan",
+      "label": "대만",
+      "region": "asia",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/372/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "오토바이와 부딪히는 사고",
+          "what": "외교부는 택시 문을 열다가 뒤에서 오던 오토바이와 부딪힌 사례를 소개해요. 사고 시기는 적혀 있지 않아요. 횡단보도에서도 차가 멈추지 않을 수 있어요.",
+          "advice": "내리기 전에 뒤쪽을 확인해요. 사고가 나면 110에 신고하고, 경찰이 있는 자리에서 수습해요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/372/detail",
+              "quote": "도로에 오토바이가 많아 운전 중 오토바이와의 접촉사고, 또는 탑승자가 하차시 지나가던 오토바이와 충돌하는 교통사고가 종종 발생하고 있습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/taiwan/safety-and-security",
+              "quote": "Be alert when crossing roads as vehicles might not stop at pedestrian crossings."
+            }
+          ]
+        },
+        {
+          "title": "렌터카 운전과 보험 처리",
+          "what": "한국 국제운전면허증은 2022-02-17부터 대만에서 통해요. 면허증에 표시된 차종만 몰 수 있어요. 과속 사고라면 보험이 있어도 수리비와 병원비를 본인이 낼 수 있어요.",
+          "advice": "종합보험이 되는 차를 빌리고 약관을 읽어 둬요. 우회전은 직진이나 우회전 신호를 받고 해요. 보험금을 청구하려면 경찰의 사고 경위서부터 챙겨요.",
+          "who": "렌터카를 운전하는 여행자",
+          "cover": null,
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/372/detail",
+              "quote": "보험에 가입하더라도 사고원인이 과속인 경우 차량수리 및 병원비등을 개인부담해야 함에 주의"
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-11-02",
+              "url": "https://0404.go.kr/bbs/safetyNtc/372/detail2?ntnCd=372",
+              "quote": "개인의 운전면허증 종류에 따라 국제운전면허증에 표기된 운전이 가능한 차량 범위가 다를 수 있음."
+            },
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://www.0404.go.kr/bbs/contsPst/MST0000000000125/25/detail",
+              "quote": "가급적 현지 경찰에 신고하는 것이 좋으며, 렌터카 사고나 부상자가 발생할 경우 경찰사고 경위서가 없으면 보험처리가 어려울 수 있습니다."
+            }
+          ]
+        },
+        {
+          "title": "지진",
+          "what": "외교부는 크고 작은 지진이 연평균 70~100회 난다고 적었지만 기준 연도는 없어요. 캐나다 자료에는 2024-04-02 화롄 앞바다에서 난 규모 7.4 지진이 나와요. 지금의 복구 상태는 확인하지 못했어요.",
+          "advice": "흔들리면 탁자 아래에서 몸을 보호하고, 멈추면 계단으로 나가요. 해안에서 지진을 느꼈다면 높은 곳으로 피해요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/372/detail",
+              "quote": "대만은 환태평양 지진대에 위치하고 있어 크고 작은 지진이 빈번하게 발생합니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/taiwan",
+              "quote": "On April 2, 2024, a 7.4 magnitude earthquake struck off the eastern coastline near Hualien City, resulting in many casualties."
+            },
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://www.0404.go.kr/bbs/contsPst/MST0000000000125/25/detail",
+              "quote": "지진이 나면 엘리베이터가 멈출 수 있으므로 타지 말고, 계단을 이용하여 대피합니다."
+            }
+          ]
+        },
+        {
+          "title": "모기가 옮기는 병 (뎅기열·지카)",
+          "what": "영국은 가오슝과 타이난 등 남부에서 뎅기열이 늘었다고 알려요. 환자 수와 기간은 적혀 있지 않아요. 2026-12-17에는 대만 안에서 감염된 첫 지카 환자가 발표됐고, 감염 경로는 조사 중이에요.",
+          "advice": "곤충 기피제를 쓰고 피부를 가리는 옷을 입어요. 해 뜰 때와 해 질 때 더 신경 써요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/taiwan/health",
+              "quote": "There has been a significant increase in cases of dengue fever in the south of Taiwan (including the cities of Kaohsiung and Tainan)."
+            },
+            {
+              "publisher": "영국 보건안보청",
+              "date": "2026-12-24",
+              "url": "https://www.gov.uk/government/publications/outbreaks-under-monitoring-in-2026/outbreaks-under-monitoring-week-51-week-ending-20-december-2026",
+              "quote": "On 17 December 2026, Taiwan Centers for Disease Control (in Mandarin) reported the first confirmed case of locally acquired Zika virus infection in Taiwan."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/taiwan",
+              "quote": "Mosquitoes carrying dengue typically bite during the daytime, particularly around sunrise and sunset."
+            }
+          ]
+        },
+        {
+          "title": "음식과 물로 걸리는 병",
+          "what": "캐나다는 대만에서 A형 간염에 걸릴 수 있다고 봐요. 여행자 설사도 다루지만, 대만만의 통계가 아닌 일반 설명이에요.",
+          "advice": "손을 자주 씻고 익힌 음식을 먹어요. 설사하면 수분부터 보충해요. A형 간염 백신은 출발 전에 의료진과 상의해요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/taiwan",
+              "quote": "There is a risk of hepatitis A in this destination."
+            }
+          ]
+        },
+        {
+          "title": "병원비와 의료 이송비",
+          "what": "치료 전에 돈을 먼저 내야 하는 경우가 많아요. 심하게 아프거나 다치면 의료 이송이 필요할 수 있고, 비용이 아주 비쌀 수 있어요.",
+          "advice": "의료 이송과 입원비를 보장하는 여행자 보험에 들고, 바로 쓸 수 있는 돈을 준비해요. 구급차는 119예요. 병원을 안내받으면 보험사에 빨리 알려요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": "medlimit",
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/taiwan/health",
+              "quote": "Hospitals operate on a 'pay as you use' basis."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/taiwan",
+              "quote": "Up-front payment is often required before treatment."
+            }
+          ]
+        },
+        {
+          "title": "소매치기와 카드 도용",
+          "what": "영국과 캐나다 모두 대만의 범죄율을 낮게 봐요. 다만 지갑이나 가방을 노리는 가벼운 절도는 있어요. 캐나다는 카드와 현금인출기 사기도 언급해요.",
+          "advice": "가방은 몸 앞으로 메고, 현금인출기는 은행 안의 것을 써요. 도난을 당하면 경찰서에서 도난 확인서를 받아요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": "claim",
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/taiwan",
+              "quote": "Petty crime, such as pickpocketing and purse snatching, occurs."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/taiwan/safety-and-security",
+              "quote": "Crime rates are extremely low in Taiwan."
+            },
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://www.0404.go.kr/bbs/contsPst/MST0000000000125/25/detail",
+              "quote": "해외여행자보험에 가입한 경우 해당 보험사에 연락하여 보상 범위와 보상 청구에 필요한 서류(현지 경찰서 발급 도난 확인서 등)를 확인하시기 바랍니다."
+            }
+          ]
+        },
+        {
+          "title": "물놀이와 고지대 방문",
+          "what": "외교부는 2026년 10월 태풍 때 높은 파도와 해양 활동 위험을 알렸어요. 캐나다는 홍수나 큰비 뒤의 하천과 호수 물이 오염됐을 수 있다고 봐요. 일부 지역에서는 고산병 위험도 있지만, 지역 이름은 나와 있지 않아요.",
+          "advice": "태풍 때는 바다 활동을 미뤄요. 큰비 뒤에는 민물이 눈, 코, 입에 들어가지 않게 해요.",
+          "who": "물놀이를 하거나 고지대를 찾는 여행자",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-10-22",
+              "url": "https://0404.go.kr/bbs/safetyNtc/ATC0000000048670/detail",
+              "quote": "해안 지역 침수, 정전, 통신 장애, 해양 활동 위험이 따를 수 있으므로, 최신 기상정보와 현지 안전 정보를 수시로 확인하시기 바랍니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/taiwan",
+              "quote": "Water may look clean but could still be polluted or contaminated."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/taiwan/health",
+              "quote": "Altitude sickness is a risk in parts of Taiwan."
+            }
+          ]
+        },
+        {
+          "title": "법적 분쟁으로 늦어지는 귀국",
+          "what": "캐나다 자료를 보면 법적 절차에 얽힌 외국인은 분쟁이 해결될 때까지 대만을 떠날 수 없어요. 절차가 길어질 수 있고, 당국은 법원 출석을 보장하는 보증금을 받지 않아요.",
+          "advice": "현지 법을 지켜요. 주타이베이대표부 전화는 근무시간에 +886-2-2758-8320, 업무시간 외 긴급연락처는 +886-912-069-230이에요.",
+          "who": "법적 절차에 얽힌 외국인",
+          "cover": null,
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/taiwan",
+              "quote": "Foreigners involved in legal proceedings are forbidden from leaving Taiwan until the dispute is settled."
+            },
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/372/detail",
+              "quote": "대표번호(근무시간 중) : (886) 2-2758-8320"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hong-kong",
+      "label": "홍콩",
+      "region": "asia",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/377/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "소매치기·도난·분실",
+          "what": "외교부는 도난·분실이 많이 발생한다고 안내해요. 공항버스에 여행가방을 두고 내리는 일도 많아요. 저가 숙소에서는 도난을 당해도 변상을 제대로 받기 어려워요. 란카이펑·침사추이·너츠포드 같은 유흥가는 절도가 잦은 곳으로 꼽혀요.",
+          "advice": "붐비는 곳과 호텔 체크인·체크아웃 때 여권, 카드, 현금을 더 챙겨요. 버스에서 내릴 때 가방을 확인해요. 택시 영수증을 받아 두면 분실물을 찾는 데 도움이 돼요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": "lost",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/377/detail",
+              "quote": "도난 및 분실사건이 많이 발생하고 있습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-04-01",
+              "url": "https://www.gov.uk/foreign-travel-advice/hong-kong/safety-and-security",
+              "quote": "Violent crime is low but pickpocketing and other street crime can happen."
+            }
+          ]
+        },
+        {
+          "title": "교통사고와 치료비 선부담",
+          "what": "차량 통행 방향이 한국과 반대여서 주의 부족으로 인한 보행 사고가 빈번해요. 사고가 나면 피해자가 병원비를 먼저 내요. 조사부터 판결과 보상까지 보통 6개월 넘게 걸려요.",
+          "advice": "길을 건널 때 차가 오는 방향을 다시 확인해요. 무단횡단이나 안전벨트 미착용은 치료비 보상에서 불리할 수 있어요. 사고가 나면 999와 총영사관 긴급전화(852-9731-0092)로 연락해요. 외교부는 여행자보험에 꼭 가입하라고 권해요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/377/detail",
+              "quote": "교통사고의 경우, 법원의 판결 전까지는 피해자가 병원비 등 일체의 비용을 부담해야하며 재판결과에 따라 피해보상을 별도로 진행해야합니다."
+            }
+          ]
+        },
+        {
+          "title": "2층 버스 안 낙상",
+          "what": "외교부는 2층 버스에서 급정거 등으로 넘어지는 사고를 따로 주의시켜요. 버스 2층에서는 서서 갈 수 없어요.",
+          "advice": "버스가 완전히 멈출 때까지 앉아 있고, 운행 중에는 움직이지 않아요. 안전벨트를 꼭 매요. 전 좌석 착용 의무를 어기면 벌금 5,000홍콩달러 또는 3개월 징역이라고 적혀 있어요(발표일은 없어요).",
+          "who": "2층 버스를 탈 때",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/377/detail",
+              "quote": "2층 버스 탑승 時, 낙상 사고 주의 필요 및 안전벨트 꼭 착용"
+            }
+          ]
+        },
+        {
+          "title": "태풍·호우와 항공·페리 결항",
+          "what": "외교부가 안내하는 태풍철은 5~11월이에요. 영국 정부는 이때 침수와 산사태도 생길 수 있다고 해요. 이미 끝난 사례로, 2025년 7월 태풍 위파 때는 20일 오전 경보가 가장 높은 10호까지 올라가 항공편과 대중교통이 함께 멈췄어요. 8호 이상 태풍 경보나 흑색 호우 경보 때는 문을 닫는 상점이 생기고, 지하철도 배차가 뜸해지거나 지하 구간만 다닐 수 있어요.",
+          "advice": "항공사와 페리 회사에 운항 일정과 대체편을 미리 확인해요. 경보가 내려갈 때까지 실내에 머물고, 바닷가 산책은 미뤄요.",
+          "who": "5~11월",
+          "cover": "delay",
+          "dispute": "nodelay",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/377/detail",
+              "quote": "태풍 시즌(5월~11월)에는 항공기와 페리 운항이 장기간 중단되거나 연착이 됩니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2025-08-05",
+              "url": "https://www.0404.go.kr/bbs/bbsPst/MST0000000000039/ATC0000000048059/detail",
+              "quote": "현지 시각으로 20일 오전, 홍콩에서는 최고 수준의 태풍 경보 10호가 발령돼 항공편은 물론 대중교통 운행까지 전면 중단됐습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-04-01",
+              "url": "https://www.gov.uk/foreign-travel-advice/hong-kong/safety-and-security",
+              "quote": "Typhoon season runs from May to November in Hong Kong and may cause flooding and landslides."
+            }
+          ]
+        },
+        {
+          "title": "비싼 병원비",
+          "what": "외교부 페이지에는 공공병원 응급실 사용료가 1,230홍콩달러로 적혀 있어요. 당장 낼 수 없어도 똑같은 수준의 치료를 받을 수 있다고 해요. 영국 정부는 보험 없이 온 외국인은 치료비가 비싸다고 안내해요. 캐나다 정부에 따르면 민간병원은 입원 전에 보험 확인, 지급보증, 선납금을 요구할 수 있어요.",
+          "advice": "떠나기 전에 현지 치료와 의료 이송, 입원을 보장하는 여행자보험에 가입해요. 치료받을 병원으로 안내받으면 보험사에 빨리 연락해요.",
+          "who": "특히 지병이 있거나 임신 중인 사람",
+          "cover": "medical",
+          "dispute": "medlimit",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/377/detail",
+              "quote": "홍콩 공공 병원의 응급실 방문 환자는 HK$1,230의 사용료를 지불해야 하지만, 당장 지불할 수 없더라도 항상 똑같은 수준의 치료를 받을 수 있습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-04-01",
+              "url": "https://www.gov.uk/foreign-travel-advice/hong-kong/health",
+              "quote": "Medical treatment for uninsured foreign visitors to Hong Kong is expensive."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-14",
+              "url": "https://travel.gc.ca/destinations/hong-kong",
+              "quote": "Private hospitals may require confirmation of insurance coverage, guarantee of payment or an up-front deposit before admitting patients."
+            }
+          ]
+        },
+        {
+          "title": "모기가 옮기는 뎅기열·치쿤구니야열",
+          "what": "캐나다 정부는 두 병 모두 홍콩에서 걸릴 수 있다고 안내해요. 위험 정도는 계절과 해마다 달라요. 미국 CDC 분류에서 홍콩은 '산발적 또는 불확실' 칸에 있는데, 최근 10년간 현지 감염이 한 건만 확인돼도 들어가는 등급이에요.",
+          "advice": "벌레 기피제를 바르고, 밝은색의 헐렁한 옷을 입어요. 뎅기 모기는 주로 낮에, 특히 해 뜰 무렵과 해 질 무렵에 물어요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-14",
+              "url": "https://travel.gc.ca/destinations/hong-kong",
+              "quote": "In this country, dengue is a risk to travellers."
+            },
+            {
+              "publisher": "미국 CDC",
+              "date": "2026-12-02",
+              "url": "https://www.cdc.gov/dengue/areas-with-risk/index.html",
+              "quote": "Evidence of at least 1 locally acquired dengue case during the last 10 years."
+            }
+          ]
+        },
+        {
+          "title": "더위와 습도, 대기오염",
+          "what": "캐나다 정부는 5~10월을 가장 덥고 습한 때로 보며, 탈수와 열사병이 생명을 위협할 수 있다고 경고해요. 대기오염이 심해지는 때도 있어요.",
+          "advice": "탈수와 열사병 증상을 미리 알아 둬요. 오염이 심한 날은 야외 활동을 줄여요.",
+          "who": "5~10월",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-14",
+              "url": "https://travel.gc.ca/destinations/hong-kong",
+              "quote": "Humidity and heat are most severe during the hot season, from May to October."
+            }
+          ]
+        },
+        {
+          "title": "핼러윈 인파 밀집",
+          "what": "외교부 해외안전여행 사이트에 2026년 핼러윈(10월 30일~11월 1일) 때 란콰이퐁 등 홍콩 도심에 큰 인파가 예상된다는 안전공지가 올라왔어요. 이 기간은 이미 끝났어요. 당시 인파가 몰리면 일방통행과 단계별 입장을 적용한다고 안내했어요.",
+          "advice": "인파 속에서 물건을 주우려고 갑자기 멈추거나 허리를 숙이지 않아요. 움직이기 어려울 만큼 밀리면 두 손을 가슴 앞에 모아 공간을 만들고, 골목이나 가까운 가게 쪽으로 빠져나와요. 가방은 앞으로 메고, 일행과 만날 장소와 시간을 미리 정해요.",
+          "who": "핼러윈 기간에 란콰이퐁 등 인파가 몰리는 곳을 찾는 사람",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-10-20",
+              "url": "https://0404.go.kr/bbs/safetyNtc/270/detail2?ntnCd=377",
+              "quote": "소매치기 예방을 위해 가방은 앞으로 메고, 통신망 과부하에 대비해 일행과 사전에 만날 장소와 시간을 미리 정해둡니다."
+            }
+          ]
+        },
+        {
+          "title": "기관 사칭 전화와 사기",
+          "what": "재외국민에게 총영사관, 영사안전콜센터, 수사기관을 사칭해 전화하는 시도가 있었어요. 발신 번호가 조작됐을 수도 있어요. 홍콩 경찰 집계로 2025년 사기 범죄는 4만 3천여 건, 전체 범죄의 48.5%예요. 이 수치는 홍콩 전체 통계이고 여행자 피해 건수가 아니에요.",
+          "advice": "송금, 앱 설치, 개인정보를 요구하면 끊고, 다른 전화기로 기관 대표번호에 확인해요. 홍콩 사기 상담 전화는 18222예요.",
+          "who": "재외국민",
+          "cover": null,
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-24",
+              "url": "https://0404.go.kr/bbs/safetyNtc/272/detail2?ntnCd=377",
+              "quote": "정부기관은 전화·문자·이메일로 개인정보나 금전을 요구하지 않으며, 현금인출기 조작을 유도하지 않습니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-04-16",
+              "url": "https://0404.go.kr/bbs/safetyNtc/260/detail2?ntnCd=377",
+              "quote": "홍콩경찰은 2025년 현지 사기범죄 발생이 4만3천여건(총 범죄의 48.5%에 달함)에 이른다며 주의를 당부하고 있으니, 사기가 의심되는 경우 아래 정보를 참고하시어 피해를 당하지 않게 유의하시기 바랍니다."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "malaysia",
+      "label": "말레이시아",
+      "region": "asia",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/56/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "사바주 동부 납치 위험",
+          "what": "외교부는 사바주 동부 도서 지역과 동부해안을 출국권고로 안내해요. 동부 해안은 여행자제 단계에도 나와서 정확한 경계는 외교부 지도로 확인해야 해요. 영국은 산다칸~타와우 앞바다의 모든 섬과 다이빙 지점에 꼭 필요한 방문만 권하고, 사바 본토는 여기서 제외해요.",
+          "advice": "사바주 동부로 갈 계획이면 외교부 지도에서 경보 단계와 경계를 먼저 확인해요.",
+          "who": "사바주 동부 섬·해안 방문, 다이빙",
+          "cover": null,
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/56/detail",
+              "quote": "출국권고사바주 동부도서 지역 및 동부해안"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/malaysia/regional-risks",
+              "quote": "This does not apply to the mainland of Sabah."
+            }
+          ]
+        },
+        {
+          "title": "오토바이 날치기",
+          "what": "길가 쪽으로 멘 가방을 오토바이로 채 가는 수법이에요. 가방을 붙잡다 넘어져 다치거나 뒤차에 치이는 2차 사고도 있어요.",
+          "advice": "인도 안쪽으로 걷고 가방은 차도 반대편에 둬요. 해가 진 뒤 혼자 걷는 일은 피해요.",
+          "who": "여성이 주된 대상",
+          "cover": "phone",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/56/detail",
+              "quote": "특히 Jalan Sultan Ismail과 Bukit Bintang, 차이나타운 인근 지역에서 피해사례가 매우 높습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security",
+              "quote": "Bag-snatching is common, particularly in major cities."
+            }
+          ]
+        },
+        {
+          "title": "푸드코트·쇼핑몰 절도와 카드 사기",
+          "what": "옆 의자에 둔 가방을 일행과 이야기하는 사이에 들고 가는 사례가 있어요. 영국은 신용카드와 현금인출기 사기도 널리 퍼져 있다고 안내해요.",
+          "advice": "가방은 무릎 위에 두고, 여권 사본은 여권과 따로 보관해요. 피해를 입으면 보험 청구에 쓸 경찰 신고서를 받아 둬요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": "claim",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/56/detail",
+              "quote": "쇼핑몰, 백화점 등의 푸드코트와 같이 개방되어 있는 장소에서 핸드백, 가방, 지갑, 노트북 등을 절도당하는 사례가 매우 많습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security",
+              "quote": "If you’re a victim of crime, inform the local police and get a police report for insurance purposes."
+            }
+          ]
+        },
+        {
+          "title": "교통사고(보행, 오토바이, 그랩, 야간버스)",
+          "what": "차가 한국과 반대로 좌측통행을 하고 오토바이가 많아요. 2022년 11월 세렘반에서는 오토바이 탑승자가 차량과 부딪혀 숨졌어요. 그랩 사고는 기사나 그랩 측 보험으로 보상받을 수 있지만 오래 걸려서, 관광객은 대부분 경찰 신고 후 개인 여행자보험 등으로 처리한다고 해요.",
+          "advice": "택시에서 내릴 때 옆으로 지나가는 오토바이를 살피고, 오토바이를 빌리면 헬멧을 꼭 써요. 사고가 나면 현장을 촬영하고 24시간 안에 관할 경찰서에 신고해요. 경찰이 오기 전에 현장을 떠나면 불법이에요.",
+          "who": "보행, 오토바이·그랩·야간버스 이용",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/56/detail",
+              "quote": "보도 및 건널목, 육교 등 보행자 시설이 매우 취약함"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security",
+              "quote": "There have been several fatal bus crashes, particularly on overnight journeys."
+            }
+          ]
+        },
+        {
+          "title": "뎅기열",
+          "what": "대사관은 현지 보도를 인용해 집중 발생 지역이 63곳 이상이라고 전했어요. 확산 우려 지역은 쿠알라룸푸르, 셀랑고르, 조호르예요. 93,462건은 약 3년 누적이라 올해 발생 수가 아니에요. 경고 증상은 열이 난 지 3~7일경, 특히 열이 내릴 때 나타날 수 있어요.",
+          "advice": "긴 옷을 입고 모기 기피제를 써요. 열이 내린 뒤에도 심한 복통, 반복 구토, 출혈, 호흡곤란이 있으면 바로 병원에 가요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-18",
+              "url": "https://0404.go.kr/bbs/safetyNtc/13153/detail2?ntnCd=56",
+              "quote": "2023.12.31.~2026.12.15. 누적 감염 사례 93,462건 보고"
+            }
+          ]
+        },
+        {
+          "title": "우기 집중호우, 침수, 산사태",
+          "what": "2026년 11월~2027년 1월에 긴 집중호우가 3~5차례 올 것으로 전망됐어요. 2026년 11월 5일 셀랑고르주 곰박에서는 산사태로 도로 일부가 무너져 통행이 전면 통제됐어요.",
+          "advice": "장거리 이동 전에 날씨와 도로 통제를 확인해요. 물에 잠긴 도로는 차로도 걸어서도 지나지 않아요. 비가 계속되면 비탈과 옹벽 근처를 피해요.",
+          "who": "북동몬순 2026년 10월 27일~2027년 3월 예상, 말레이반도 동해안은 10월~2월",
+          "cover": null,
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-11-02",
+              "url": "https://0404.go.kr/bbs/safetyNtc/13149/detail2?ntnCd=56",
+              "quote": "말레이시아 기상청(MET Malaysia)에 따르면, 2026/2027년 북동몬순이 2026년 10월 27일 시작되어 2027년 3월까지 지속될 것으로 예상됩니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-11-24",
+              "url": "https://0404.go.kr/bbs/safetyNtc/13151/detail2?ntnCd=56",
+              "quote": "우기철에는 산악도로 및 경사지 인근에서 산사태, 토사 유출, 낙석 및 도로 침수 등의 위험이 있으므로 다음 사항을 유의하시기 바랍니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/56/detail",
+              "quote": "말레이시아는 자연재해로부터 비교적 자유로운 편이지만 말레이반도의 동해안 지방은 10월~2월에 걸쳐 북동 몬순 기간으로 집중호우로 인한 피해가 발생하기도 합니다."
+            }
+          ]
+        },
+        {
+          "title": "강 물놀이와 래프팅",
+          "what": "대사관 공지에는 2024년 11월 페락주 사고가 적혀 있어요. 캄파르강 래프팅 중 공무원 3명이 숨졌고, 고펭 지역 자항강에서는 2세 아동이 급류에 휩쓸려 숨졌어요. 날씨가 좋아 보여도 강물이 갑자기 불어날 수 있어요.",
+          "advice": "구명조끼를 입고, 아이는 보호자가 계속 지켜봐요. 물살이나 수위가 달라지면 바로 물가를 벗어나요.",
+          "who": "집중호우·우기철, 강 물놀이·수영·래프팅",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-11-24",
+              "url": "https://0404.go.kr/bbs/safetyNtc/13151/detail2?ntnCd=56",
+              "quote": "집중호우 및 우기철에는 강·하천 주변 방문과 수영, 래프팅 등 수상 레저활동을 가급적 자제"
+            }
+          ]
+        },
+        {
+          "title": "다이빙, 제트스키, 배 이동",
+          "what": "영국은 현지 다이빙 업체의 수준이 자국만 못한 경우가 있다고 봐요. 정원 초과와 정비 불량은 여객선 침몰로 이어진 적이 있어요.",
+          "advice": "허가받은 업체를 고르고 이용 전에 교육을 받아요. 다이빙 배에 산소가 있는지, 고압산소치료실로 옮길 수 있는지 물어요. 하려는 활동이 보험에 포함되는지 확인하고, 사람을 너무 많이 태운 배는 타지 않아요.",
+          "who": "다이빙, 제트스키, 배 이용",
+          "cover": "medical",
+          "dispute": "leisure",
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security",
+              "quote": "Diving school standards are not always as high as in the UK."
+            }
+          ]
+        },
+        {
+          "title": "연무(헤이즈)",
+          "what": "2026년 10월 12일 공지 당시 일부 지역의 대기오염지수(API)가 건강에 해로운 수준까지 올랐어요. 지금 수치는 확인하지 못했어요. 영국은 인도네시아 산불을 원인으로 들어요.",
+          "advice": "API가 101을 넘으면 야외활동과 격한 운동을 줄여요. 외출할 때는 KF94나 N95 마스크를 써요. 숨이 차거나 가슴이 답답하면 진료를 받아요.",
+          "who": "6~10월, 어린이·노약자·임산부·호흡기 및 심혈관 질환자",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-10-12",
+              "url": "https://0404.go.kr/bbs/safetyNtc/13147/detail2?ntnCd=56",
+              "quote": "어린이, 노약자, 임산부 및 호흡기·심혈관 질환자는 외출을 최소화하고 야외활동을 자제하여 주시기 바랍니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/malaysia/health",
+              "quote": "Forest fires in Indonesia can cause haze between June and October."
+            }
+          ]
+        },
+        {
+          "title": "병원비",
+          "what": "국립병원과 사립병원 모두 모든 진료에 비용을 받아요. 국립병원은 비교적 저렴하고, 사립병원은 훨씬 비싼 편이에요. 999로 부른 구급차는 국공립병원으로만 가요.",
+          "advice": "사립병원에 가려면 그 병원에 직접 전화해 구급차를 불러요. 머무는 곳 근처 큰 병원의 번호를 미리 알아 둬요. 치료비와 본국 이송비를 감당할 여행자보험을 준비하고, 병원으로 안내받으면 보험사에 빨리 연락해요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/56/detail",
+              "quote": "정부에서 운영하는 국립병원의 경우 비교적 비용이 저렴하나, 사설 종합병원의 경우 의료 서비스가 국립병원에 비해 양호한편이나 비용이 훨씬 비싼 편입니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/malaysia/health",
+              "quote": "Government and private hospitals charge for all services."
+            }
+          ]
+        },
+        {
+          "title": "항공편 지연과 결항",
+          "what": "영국은 중동 정세로 영공 폐쇄와 항공편 차질이 넓게 생겼다고 알려요. 전 세계 공통 안내이고, 목적지가 중동이 아니어도 일정이 바뀔 수 있어요. 연무도 주변국을 오가는 항공편에 영향을 줄 수 있어요.",
+          "advice": "경유지의 여행 안내와 항공사 공지를 출발 전에 확인해요. 보험 약관에서 지연과 결항 조건을 살펴요.",
+          "who": "",
+          "cover": "delay",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/malaysia",
+              "quote": "Escalation in the Middle East has caused widespread travel disruption, including airspace closures, delayed and cancelled flights."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/malaysia/health",
+              "quote": "Haze can cause disruption to local travel, regional air travel and to schools."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "indonesia",
+      "label": "인도네시아",
+      "region": "asia",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/181/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "오토바이·차량 교통사고",
+          "what": "한국에서 받은 국제운전면허증으로는 운전할 수 없어요. 외교부는 단기 체류자가 적법하게 운전할 방법이 없다고 설명해요. 걷다가 차나 오토바이에 부딪혀 숨지거나 다친 사례도 있어요(시기 표시 없음). 영국 정부는 발리에서 이륜차 사고가 크게 늘었고 사망 사례도 있다고 안내해요.",
+          "advice": "차가 필요하면 기사가 포함된 렌터카를 이용해요. 이륜차에 탈 때는 상태가 좋은 헬멧을 써요. 사고가 나면 경찰 110, 구급차 118·119로 연락해요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/181/detail",
+              "quote": "인도네시아는 국제협약 가입국가가 아니므로 한국에서 발급받은 국제운전면허증 불인정"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-07",
+              "url": "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security",
+              "quote": "Wear a helmet in good condition if you're riding a motorbike or moped."
+            }
+          ]
+        },
+        {
+          "title": "뎅기열 등 모기 매개 감염병",
+          "what": "뎅기열에 걸리면 고열, 두통, 발진, 구토, 근육통이 나타나요. 출혈성 뎅기열은 제때 조치하지 않으면 사망률이 높다고 해요. 외교부 목록에는 2026년 12월 28일자 인도네시아 뎅기열 안전공지가 올라 있어요. 자바·수마트라·칼리만탄·술라웨시 등의 지방에서는 말라리아도 많이 발생해요.",
+          "advice": "뎅기 모기는 주로 낮, 특히 해 뜰 때와 해 질 때 물어요. 드러난 피부에 기피제를 바르고 옷으로 피부를 가려요. 말라리아 예방약은 출국 전에 의료진과 상의해요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/181/detail",
+              "quote": "모기에 물려 감염되는 뎅기열에도 유의해야 합니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/indonesia",
+              "quote": "Mosquitoes carrying dengue typically bite during the daytime, particularly around sunrise and sunset."
+            }
+          ]
+        },
+        {
+          "title": "날치기·소매치기·카드 복제",
+          "what": "외교부는 발리 꾸따에서 오토바이 날치기가 잦다고 안내해요. 쇼핑몰에서 주의를 돌린 뒤 훔치기, 차 유리를 깨고 물건 가져가기, 호출 앱 기사 사칭, ATM 카드 복제도 피해 유형에 들어 있어요. 영국 정부의 2026년 12월 안내에도 발리 가방 날치기가 나와요.",
+          "advice": "가방은 눈에 덜 띄게 메고 꼭 필요한 물건만 들고 다녀요. 호출한 차는 앱의 번호판과 맞는지 확인해요. ATM은 은행 안에 있는 것을 쓰고, 비밀번호를 누를 때 손으로 가려요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/181/detail",
+              "quote": "특히 발리 꾸따지역에서 오토바이를 이용한 날치기 사건 빈발"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-07",
+              "url": "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security",
+              "quote": "There are often reports of bag-snatching in Bali."
+            }
+          ]
+        },
+        {
+          "title": "물놀이·다이빙과 배 이동 사고",
+          "what": "외교부의 주요 안전사고 유형에 수영·스노클링·씨워커 중 익사가 들어 있어요. 배 사고 사례로는 2018년 6월 토바호수 여객선 침몰이 실려 있어요. 영국 정부는 바다 상태가 빠르게 변할 수 있고, 업체마다 안전 수준이 다르다고 안내해요.",
+          "advice": "물놀이 때는 안전장구를 갖추고 전문 가이드와 함께해요. 다이빙 전에는 업체 자격, 배 위의 산소 장비, 감압 치료시설 이송 방법, 보험 적용 여부를 물어봐요. 배에 타기 전에는 구명조끼를 확인해요. 어린이용은 없을 수 있어요.",
+          "who": "수영·스노클링·씨워커·다이빙을 하거나 배를 타는 경우",
+          "cover": "medical",
+          "dispute": "leisure",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/181/detail",
+              "quote": "수상 활동 시 반드시 안전장구를 착용하고 전문 가이드 동행"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-07",
+              "url": "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security",
+              "quote": "Travelling by boat or ferry can be dangerous as the sea conditions can change rapidly."
+            }
+          ]
+        },
+        {
+          "title": "개·원숭이 물림과 광견병",
+          "what": "2025년 7월 발리 당국은 누사두아·짐바란·딴중 브노아와 짱구 일부 해변 등을 광견병 위험지역으로 지정했어요. 지금도 지정돼 있는지는 확인하지 못했어요. 2024년 발리의 물림 사고는 39,000건을 넘었고, 열에 아홉은 개가 원인이었어요.",
+          "advice": "온순해 보여도 만지거나 먹이를 주지 않아요. 발리에 간다면 출국 전 예방접종을 상의해요. 물리거나 긁히면 비눗물로 15분 이상 씻고 바로 병원에 가요. 외교부 공지는 치료비가 보장되는 여행자보험 가입도 권해요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2025-07-31",
+              "url": "https://www.0404.go.kr/bbs/embsyNtc/1285369/detail?ntnCd=134",
+              "quote": "발리 방문 계획이 있는 경우, 출국 전 의료기관에서 광견병 예방 백신을 접종할 것을 적극 권고함."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-07",
+              "url": "https://www.gov.uk/foreign-travel-advice/indonesia/health",
+              "quote": "Seek immediate medical assistance if you're bitten or scratched."
+            }
+          ]
+        },
+        {
+          "title": "화산·지진과 항공편 차질",
+          "what": "캐나다 정부 자료로 활화산이 129개 있고, 화산재 때문에 발리 노선까지 영향을 받을 수 있어요. 2025-11-19에는 동자바 스메루 화산이 분화했어요. 외교부는 2018년 롬복·중부술라웨시 지진과 반튼·람풍 쓰나미를 사례로 들어요.",
+          "advice": "화산 근처에서는 출입 제한구역을 지켜요. 분화 소식이 있으면 항공사에 운항 여부를 확인해요. 해안에서 큰 지진을 느끼면 쓰나미가 몇 분 안에 올 수 있으니 현지 당국의 안내를 따라요.",
+          "who": "",
+          "cover": "delay",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/181/detail",
+              "quote": "지진 우려지역 방문 및 화산 주변 이동 자제"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-07",
+              "url": "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security",
+              "quote": "Ash clouds can affect flight schedules and the operation of regional airports."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/indonesia",
+              "quote": "A large volcanic ash cloud could disrupt air traffic and cause flight delays or cancellations."
+            }
+          ]
+        },
+        {
+          "title": "병원비와 의료 이송비",
+          "what": "영국 정부는 의료 이송비가 수만 파운드에 이를 수 있다고 안내해요. 외딴 지역에는 중상이나 중병을 치료할 곳이 없을 수도 있어요. 캐나다 정부는 진료 전에 현금 선납을 요구받을 수 있다고 알려줘요.",
+          "advice": "보험을 고를 때 현지 치료, 입원, 의료 이송이 들어 있는지 확인해요. 병원에 가게 되면 보험사에 빨리 연락해요.",
+          "who": "",
+          "cover": "repat",
+          "dispute": "repatlimit",
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-07",
+              "url": "https://www.gov.uk/foreign-travel-advice/indonesia/health",
+              "quote": "Medical evacuation can cost tens of thousands of pounds."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/indonesia",
+              "quote": "You may have to pay in advance, in cash, to obtain medical services."
+            }
+          ]
+        },
+        {
+          "title": "메탄올이 섞인 술",
+          "what": "유명 상표를 흉내 낸 술에 메탄올이 많이 든 경우가 있고, 사망과 중증 사례가 보고됐어요. 허가받은 술집·상점·호텔에서 산 술도 포함돼요. 캐나다 정부는 발리, 롬복, 길리 제도, 수마트라를 사고 지역으로 들어요.",
+          "advice": "맛이나 냄새로는 구별할 수 없어요. 개인에게서 술을 사지 말고 낯선 상표는 피해요. 마신 뒤 몸이 이상하면 바로 진료를 받아요.",
+          "who": "술을 마시는 경우",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-07",
+              "url": "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security",
+              "quote": "It is not possible to identify methanol in alcoholic drinks by taste or smell."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/indonesia",
+              "quote": "Poisoning incidents have happened at hotels, bars, and shops in tourist areas like Bali, Lombok, the Gili Islands and Sumatra."
+            }
+          ]
+        },
+        {
+          "title": "남에게 입힌 피해와 빌린 오토바이 배상",
+          "what": "외교부 사례에 자카르타에서 밤에 음주운전을 하다 오토바이 운전자를 숨지게 해 구속된 사건이 있어요(시기 표시 없음). 대여 오토바이는 도난 표적이 되기 쉬워서, 잃어버리면 새 오토바이값을 물어낼 수도 있어요.",
+          "advice": "술을 마셨거나 유효한 면허가 없으면 운전하지 않아요. 사고가 나면 110과 대사관 긴급전화(+62-811-852-446)로 연락하고, 현장에서 다툼을 키우지 않아요.",
+          "who": "운전하거나 오토바이를 빌리는 경우",
+          "cover": "liability",
+          "dispute": "borrowed",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/181/detail",
+              "quote": "우리 국민 주요 관광지인 발리의 경우 경찰의 교통단속이 강화되고 있으므로 무면허 운전 금지"
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/indonesia",
+              "quote": "In such cases, you may have to pay the replacement cost for a new motorcycle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mongolia",
+      "label": "몽골",
+      "region": "asia",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/68/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "지방 이동 중 교통사고",
+          "what": "초원 비포장도로에서는 과속으로 차가 뒤집히는 사고가 잦아요. 2018년 7월에는 울란바토르 서쪽 약 40km 지점에서 차가 넘어져 한국인 4명이 다쳤어요. 한국 국제운전면허증으로 운전하면 무면허로 처벌될 수 있어요.",
+          "advice": "직접 운전하기보다 현지 기사를 쓰고, 안전벨트를 꼭 매요. 사고가 나면 102번에 신고해요. 당사자 합의가 분명하지 않으면 경찰이 올 때까지 차를 옮기지 않아요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/68/detail",
+              "quote": "차량 전복사고가 많으므로 반드시 안전벨트를 착용해야 합니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2025-09-05",
+              "url": "https://0404.go.kr/bbs/bbsPst/MST0000000000039/ATC0000000048095/detail",
+              "quote": "무엇보다 몽골은 우리나라에서 발급한 국제운전면허증이 인정되지 않는 국가이기 때문에 운전할 경우, 무면허로 간주 돼 처벌을 받을 수 있습니다."
+            }
+          ]
+        },
+        {
+          "title": "승마·패러글라이딩 사고",
+          "what": "말에서 떨어져 다치는 사례가 자주 생겨요. 등자에서 발을 빼지 못하고 끌려가면 크게 다치는 경우가 많아요. 말 뒤에 서 있으면 뒷발에 차일 수 있어요.",
+          "advice": "헬멧과 보호대를 꼭 갖추고, 타기 전에 안전교육을 충분히 받아요. 초보자는 가이드와 함께 타고, 말 뒤에는 서지 않아요. 패러글라이딩은 날씨를 미리 확인하고, 바람이 강하면 자제해요.",
+          "who": "승마나 패러글라이딩을 하는 사람, 특히 승마 초보자",
+          "cover": "medical",
+          "dispute": "leisure",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/68/detail",
+              "quote": "승마 중 낙마하여 다치는 사례가 빈번히 발생하고 있음."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2023-06-08",
+              "url": "https://0404.go.kr/bbs/embsyNtc/1317756/detail?ntnCd=68",
+              "quote": "매년 낙마사고로 인한 사상자가 발생하고 있습니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2025-09-05",
+              "url": "https://0404.go.kr/bbs/bbsPst/MST0000000000039/ATC0000000048095/detail",
+              "quote": "또한, 패러글라이딩 체험 시에는 날씨를 미리 확인하고, 강풍이 부는 등 기상이 나쁠 경우 체험을 자제하는 게 좋습니다."
+            }
+          ]
+        },
+        {
+          "title": "전동 킥보드·전동 이륜차 사고",
+          "what": "외교부가 밝힌 부상자 수는 2022년 50명에서 2025년 2,800명으로 늘었어요. 이 가운데 한국인이나 여행자가 몇 명인지는 자료에 없어요. 만 18세 미만은 탈 수 없고, 시속 25km를 넘는 전동 이륜차를 타려면 현지 A종 면허가 있어야 해요.",
+          "advice": "헬멧을 쓰고 한 대에 한 명만 타요. 역주행과 인도 주행을 하지 않고, 횡단보도에서는 내려서 끌고 가요.",
+          "who": "전동 킥보드·전동 이륜차를 타는 사람, 만 18세 미만은 이용 금지",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-08-14",
+              "url": "https://www.0404.go.kr/bbs/bbsPst/MST0000000000039/ATC0000000048617/detail",
+              "quote": "실제로 관련 부상자가 2022년 50명에서 지난해 2,800명으로 무려 56배나 급증했는데요."
+            }
+          ]
+        },
+        {
+          "title": "소매치기와 숙소 도난",
+          "what": "외교부가 꼽은 소매치기 피해 장소는 칭기스칸공항, 수흐바타르 광장, 나란톨 시장, 울란바타르역, 국영백화점 주변 등이에요. 버스에서도 소매치기를 당할 수 있고, 도난 사건도 자주 생겨요. 영국은 차강사르(음력설)와 7월 나담 축제 때 소매치기 위험이 커진다고 안내해요.",
+          "advice": "가방은 앞으로 메고 소지품을 수시로 확인해요. 휴대폰, 여권, 돈은 잘 잠기는 가방에 넣어 몸에 지니고, 귀중품은 되도록 호텔 금고에 둬요. 게르에서 잘 때는 문을 잠그고, 외부인이 드나들 때 주의해요.",
+          "who": "시장이나 붐비는 곳, 버스를 이용하는 사람, 특히 차강사르와 7월 나담 축제 기간 여행자",
+          "cover": "phone",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/68/detail",
+              "quote": "가방은 반드시 앞으로 메고 수시로 소지품이 제대로 있는지 확인해야 함"
+            },
+            {
+              "publisher": "외교부",
+              "date": "2023-06-08",
+              "url": "https://0404.go.kr/bbs/embsyNtc/1317756/detail?ntnCd=68",
+              "quote": "나랑톨 시장, 국영백화점 등 다중운집시설은 물론 길거리, 관광지 숙소인 게르에서도 여권, 휴대폰, 현금 등 절도 사건이 자주 발생하고 있습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-08-07",
+              "url": "https://www.gov.uk/foreign-travel-advice/mongolia/safety-and-security",
+              "quote": "The risk increases during the festivals of Tsagaan Sar (New Year, celebrated from December to February) and Naadam (July)."
+            }
+          ]
+        },
+        {
+          "title": "병원비 선납과 의료 이송",
+          "what": "영국 안내에 따르면 병원에서 치료비의 80%를 먼저 내야 해요. 캐나다는 심하게 아프거나 다치면 의료 이송이 필요할 가능성이 높다고 안내해요. 이송 업체가 적고 비용도 아주 많이 든다고 해요.",
+          "advice": "보험에 치료비, 입원비, 의료 이송이 모두 들어 있는지 확인해요. 구급차는 103번이에요. 한국어 의료상담은 9045-0911에서 받을 수 있어요.",
+          "who": "",
+          "cover": "repat",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/68/detail",
+              "quote": "몽골 현지에서 구급차량이 필요할 경우 긴급전화 103번으로 연락"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-08-07",
+              "url": "https://www.gov.uk/foreign-travel-advice/mongolia/health",
+              "quote": "At hospitals, you will have to pay 80% of the treatment cost in advance."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-09",
+              "url": "https://travel.gc.ca/destinations/mongolia",
+              "quote": "You will likely need medical evacuation in case of serious illness or injury."
+            }
+          ]
+        },
+        {
+          "title": "연료 부족으로 인한 항공편·이동 차질",
+          "what": "영국은 항공유까지 모자란다는 보고를 전하며, 국제선과 국내선, 도로 이동이 모두 영향을 받을 수 있다고 안내해요. 이 안내는 2026-12-28에도 유효하다고 표시돼 있었어요. 캐나다에 따르면 차량 번호에 따라 주유 요일이 정해지고, 살 수 있는 양도 제한돼요.",
+          "advice": "출발 전에 항공사에 운항 여부를 확인하고, 일정에 여유를 둬요. 외딴 지역으로 가는 불필요한 이동은 줄여요.",
+          "who": "",
+          "cover": "delay",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-08-07",
+              "url": "https://www.gov.uk/foreign-travel-advice/mongolia",
+              "quote": "Fuel supply disruptions may affect domestic and international flights, road travel and access to some remote areas."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-09",
+              "url": "https://travel.gc.ca/destinations/mongolia",
+              "quote": "Fuel availability is limited and unpredictable."
+            }
+          ]
+        },
+        {
+          "title": "한파와 갑작스러운 눈보라",
+          "what": "11월부터 2월 사이에는 기온이 영하 30도 아래로 내려가요. 겨울에 지방에서 차가 고장 나면 지나가는 차가 드물어 도움받기 어려워요. 봄과 여름에도 눈이 올 수 있어요. 2010년 5월에는 고비에서 눈보라로 실종된 한국인 관광객이 3일 만에 구조됐어요.",
+          "advice": "겨울에 지방으로 갈 때는 차 2대 이상이 함께 움직여요. 봄과 여름에도 지방 여행이나 등산을 할 때는 두꺼운 옷과 비상식량을 챙겨요.",
+          "who": "11월~2월 여행자, 봄·여름에 지방 여행이나 등산을 하는 사람",
+          "cover": null,
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/68/detail",
+              "quote": "겨울철 시외 운행시 2대 이상의 차량이 같이 운행하는 것을 권장함"
+            }
+          ]
+        },
+        {
+          "title": "여름 홍수와 봄·초여름 모래폭풍",
+          "what": "캐나다는 7월 중순부터 9월 중순까지를 홍수와 산사태에 특히 주의할 때로 꼽아요. 이때 도로가 끊길 수 있어요. 모래폭풍은 5~6월에 생겨요. 고비 지역에서는 일정을 줄이거나 취소해야 할 수도 있어요.",
+          "advice": "큰 강 주변에서 조심하고, 지역 예보를 계속 확인해요. 대피 명령이 나오면 따라요.",
+          "who": "7월 중순~9월 중순(홍수·산사태), 5~6월(모래폭풍) 여행자",
+          "cover": null,
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-09",
+              "url": "https://travel.gc.ca/destinations/mongolia",
+              "quote": "Heavy rains, particularly from mid-July to mid-September, can cause severe flooding and landslides."
+            }
+          ]
+        },
+        {
+          "title": "광견병과 진드기 매개 뇌염",
+          "what": "캐나다는 개와 일부 야생동물이 광견병을 옮긴다고 안내해요. 현지에서 예방 치료를 받지 못해 다른 곳으로 가야 할 수도 있어요. 진드기 매개 뇌염은 4~11월에 위험이 커질 수 있어요. 숲에서 등산이나 캠핑을 하는 사람이 가장 위험해요.",
+          "advice": "동물, 특히 개를 만지지 않아요. 아이가 동물 가까이 있으면 잘 지켜봐요. 물리거나 긁히면 비누와 물로 15분쯤 씻고 바로 진료를 받아요. 아이와 모험 여행자는 출발 전에 광견병 백신을 의료진과 상의해요.",
+          "who": "아이와 모험 여행자(광견병), 4~11월에 숲에서 등산이나 캠핑을 하는 사람(진드기 매개 뇌염)",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-09",
+              "url": "https://travel.gc.ca/destinations/mongolia",
+              "quote": "In this destination, treatment to prevent rabies may be limited or not available."
+            }
+          ]
+        },
+        {
+          "title": "울란바토르의 겨울 대기오염",
+          "what": "영국은 겨울철 오염된 공기가 기관지·부비동 질환과 천식을 악화시킬 수 있다고 안내해요. 어린이, 고령자, 지병이 있는 사람이 더 영향을 받을 수 있어요.",
+          "advice": "실시간 대기질을 확인해요. 처방약은 한국에서 챙겨 가요. 현지 약국 제품은 알아보기 어려울 수 있어요.",
+          "who": "겨울철 여행자, 특히 어린이·고령자·지병이 있는 사람",
+          "cover": "medical",
+          "dispute": "preexisting",
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-08-07",
+              "url": "https://www.gov.uk/foreign-travel-advice/mongolia/health",
+              "quote": "Children, the elderly and those with pre-existing medical conditions may be especially affected."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "laos",
+      "label": "라오스",
+      "region": "asia",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/36/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "도난과 오토바이 날치기",
+          "what": "외교부가 든 도난 장소는 기내 선반, 지방행 밴의 짐칸, 비워 둔 숙소, 빌린 오토바이·자전거를 세워 둔 곳이에요. 비엔티안 강변과 방비엥 외곽에서는 혼자 걷거나 자전거를 타는 여행객을 노린 2인조 날치기가 많이 발생한다고 해요.",
+          "advice": "여권과 현금은 손이 닿고 눈에 보이는 곳에 지니고, 기내 가방은 발 앞에 두는 게 좋아요. 오후 6시 이후나 인적이 드문 곳은 둘 이상이 함께 다녀야 해요. 날치기를 만나면 맞서지 말고 피한 뒤 관할 경찰서에 신고해요.",
+          "who": "혼자 걷거나 자전거로 이동하는 여행객",
+          "cover": "phone",
+          "dispute": "lost",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2025-08-29",
+              "url": "https://0404.go.kr/bbs/embsyNtc/1337670/detail?ntnCd=36",
+              "quote": "최근 라오스를 방문하는 우리 국민의 도난 사건 피해가 연이어 발생하고 있습니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/36/detail",
+              "quote": "자전거 혹은 도보로 혼자 이동하는 여행객을 대상으로 발생하고 있습니다."
+            }
+          ]
+        },
+        {
+          "title": "오토바이·버기카·차량 사고",
+          "what": "관광지에서 오토바이를 빌려 탄 여행객이 골절이나 열상을 입는 일이 잦아요. 방비엥에서는 과속한 버기카가 나무를 들이받아 사망한 사례가 있어요. 비엔티안–방비엥 고속도로는 가축 진입, 가로등 부족, 낙석이 위험 요인이에요.",
+          "advice": "직접 운전은 되도록 피하는 게 좋아요. 대여점이 면허를 확인하지 않아도, 무면허로 사고가 나면 벌금을 내요. 헬멧을 주지 않는 대여점도 있으니 미리 확인해요. 가입한 보험이 오토바이 사고를 보장하는지도 확인해요.",
+          "who": "오토바이나 버기카를 운전하는 여행객",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/36/detail",
+              "quote": "대부분의 사고는 (전기)오토바이와 버기카 운전시 발생, 안전운전이 필요"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-19",
+              "url": "https://www.gov.uk/foreign-travel-advice/laos/safety-and-security",
+              "quote": "Make sure your travel insurance covers medical and other costs that arise from motorcycle accidents."
+            }
+          ]
+        },
+        {
+          "title": "교통사고 배상과 대여 오토바이 분쟁",
+          "what": "영국과 캐나다 모두, 내 과실이 아니어도 상대의 부상과 재산 피해를 물어낼 수 있다고 안내해요. 현지 보험은 사고 비용의 일부만 부담하는 경우가 많아요. 일부 대여업체가 오토바이 도난이나 파손을 꾸민 뒤, 맡긴 여권을 잡고 큰돈을 요구했다는 신고도 있어요.",
+          "advice": "여권을 보증물로 맡기지 않아야 해요. 계약서에서 파손과 도난이 보험에 들어 있는지 확인해요.",
+          "who": "차량이나 오토바이를 빌려 운전하는 여행객",
+          "cover": "liability",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-19",
+              "url": "https://www.gov.uk/foreign-travel-advice/laos/safety-and-security",
+              "quote": "you will have to pay compensation for third-party property damage and injury, even if you're not at fault"
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/laos",
+              "quote": "Read rental contracts thoroughly to ensure that the vehicle is correctly insured to cover damages and theft."
+            }
+          ]
+        },
+        {
+          "title": "병원비와 태국 후송",
+          "what": "외교부는 현지에서 정밀검사와 수술이 어렵다고 보고, 필요하면 태국 후송을 적극 고려하라고 해요. 영국은 후송비 부담이 크고, 구급차와 치료비를 먼저 내야 할 수 있다고 안내해요. 라오스카이웨이의 후송 항공편은 낮에만 뜨고, 의료진은 함께 타지 않아요.",
+          "advice": "치료·입원비와 후송비가 모두 보장되는지 출국 전에 확인해요. 병원에 가게 되면 보험사에 빨리 연락하고 영수증을 챙겨요. 비엔티안의 일부 사립 병원은 보험사가 진료 전에 지급보증서를 보내면 본인이 바로 내지 않아도 돼요.",
+          "who": "",
+          "cover": "repat",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/36/detail",
+              "quote": "의료시설이 열악하여 정밀검사, 수술 등을 받기는 어렵습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-19",
+              "url": "https://www.gov.uk/foreign-travel-advice/laos/health",
+              "quote": "Medical evacuation is difficult to organise and very expensive."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2025-12-09",
+              "url": "https://www.gov.uk/government/publications/laos-list-of-medical-facilities/list-of-medical-facilities-practitioners-in-laos",
+              "quote": "They operate 7 days per week, during daylight hours only"
+            }
+          ]
+        },
+        {
+          "title": "뎅기열",
+          "what": "2026-12-19 기준 국내 뎅기열 환자는 143명으로, 1년 전 같은 때보다 34.5% 많아요. 이 숫자는 라오스 감염자 수가 아니고, 공지가 이름을 든 주요 감염국 5개국에도 라오스는 없어요. 영국은 라오스에서 우기에 환자가 는다고 적었어요.",
+          "advice": "밝은색 긴 옷과 모기 기피제를 쓰고, 방충망이 있는 숙소를 고르는 게 좋아요. 감염이 의심되면 아스피린이나 이부프로펜을 임의로 먹지 않아야 해요. 귀국 후 2주 안에 증상이 나타나면 병원에 여행 이력을 알려요.",
+          "who": "우기",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-24",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1337717/detail2?ntnCd=36",
+              "quote": "우리 국민의 감염 사례도 증가하고 있습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-19",
+              "url": "https://www.gov.uk/foreign-travel-advice/laos/health",
+              "quote": "The rainy season sees an increase in dengue cases."
+            }
+          ]
+        },
+        {
+          "title": "메탄올이 든 술과 약물을 탄 음료",
+          "what": "허가받은 술집, 상점, 호텔에서 산 술로도 메탄올 중독이 생겼다고 영국은 밝혀요. 맛이나 냄새로는 구별할 수 없어요. 외교부는 혼자 다니는 여행객에게 약물을 탄 음료나 음식을 먹인 뒤 소지품을 훔친 사례를 적었어요.",
+          "advice": "캐나다는 공짜 술과 지나치게 싼 술을 거절하고, 가게에서는 밀봉된 제품만 사라고 권해요. 판매가 금지된 Tiger 보드카와 위스키는 마시지 않아야 해요. 술을 마신 뒤 몸이 이상하면 바로 진료를 받아야 해요.",
+          "who": "술을 마시는 여행객, 혼자 다니는 여행객",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-19",
+              "url": "https://www.gov.uk/foreign-travel-advice/laos/safety-and-security",
+              "quote": "Even small amounts of methanol can kill."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/laos",
+              "quote": "Avoid accepting free or extremely low-priced drinks"
+            },
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/36/detail",
+              "quote": "공짜로 음료나 음식물을 제공할 시에는 각별히 경계하시기 바랍니다."
+            }
+          ]
+        },
+        {
+          "title": "튜빙·카약·수영과 보트 사고",
+          "what": "외교부는 물놀이 사고가 잦고 응급 대처가 어려울 수 있다고 안내해요. 캐나다는 튜빙이나 강물 뛰어들기로 여행자가 숨지거나 크게 다친 일이 있었다고 적었어요. 스피드보트는 11~5월 건기에 특히 위험하다고 해요.",
+          "advice": "구명조끼를 입고, 술을 마신 뒤에는 물에 들어가지 않아야 해요. 정원을 넘긴 배는 타지 말고, 어두워진 뒤에는 메콩강을 배로 다니지 않아야 해요. 하려는 활동이 보험 보장에 들어 있는지 확인해요.",
+          "who": "튜빙·카약·수영을 하거나 보트를 타는 여행객, 스피드보트는 11~5월 건기",
+          "cover": "medical",
+          "dispute": "leisure",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/36/detail",
+              "quote": "라오스는 물놀이 안전사고가 자주 발생하고 있으며"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-19",
+              "url": "https://www.gov.uk/foreign-travel-advice/laos/safety-and-security",
+              "quote": "There have been incidents of drowning and serious injuries involving tourists."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/laos",
+              "quote": "Speedboat travel is especially dangerous during the dry season (November to May)."
+            }
+          ]
+        },
+        {
+          "title": "우기 폭우·홍수·산사태",
+          "what": "방비엥–루앙프라방을 잇는 13번 국도는 6~10월 우기에 산사태로 자주 막혀요. 2025년 9월에는 태풍 라가사가 약해진 뒤 25~27일에 폭우 피해가 없도록 주의하라는 공지가 나왔어요. 이미 지난 일이고, 공지에 실제 피해 규모는 없어요.",
+          "advice": "라오스 기상수문국의 일기예보를 주기적으로 확인해요. 폭우와 강풍 때는 외출을 피하고, 번개가 치면 야외활동을 멈추고 실내에 머물러야 해요.",
+          "who": "6~10월 우기에 육로로 이동하는 여행객",
+          "cover": null,
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/36/detail",
+              "quote": "6월부터 10월까지는 비가 많이 오는 우기이며 홍수와 산사태를 유발하기도 합니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2025-09-24",
+              "url": "https://0404.go.kr/bbs/embsyNtc/1337673/detail?ntnCd=36",
+              "quote": "라오스 기상수문국의 일기 예보를 주기적으로 확인"
+            }
+          ]
+        },
+        {
+          "title": "장염과 기생충 감염",
+          "what": "외교부는 장염 증상이 말라리아나 뎅기열과 비슷할 수 있어, 빨리 병원에서 확인하라고 해요. 캐나다는 어린아이, 고령자, 지병이 있는 사람이 여행자 설사에 더 취약하다고 적었어요.",
+          "advice": "현지 음식에 익숙해질 때까지 조금씩 먹고, 물은 사서 마시는 게 좋아요. 얼음이 깨끗한지 살피고, 채소·어패류·고기는 익혀 먹어야 해요.",
+          "who": "어린아이, 고령자, 지병이 있는 사람",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/36/detail",
+              "quote": "채소, 어패류, 육류를 익힌 상태에서 섭취하시고 필요한 경우 여행을 마치신 후 기생충 약을 섭취하시기 바랍니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/laos",
+              "quote": "Young children, the elderly, and people with existing health problems are more at risk."
+            }
+          ]
+        },
+        {
+          "title": "동물에게 물림과 광견병",
+          "what": "캐나다는 라오스에서 광견병이 흔하고, 개와 박쥐 등이 옮긴다고 적었어요. 현지에서 예방 치료를 받기 어려워 다른 지역으로 가야 할 수도 있어요.",
+          "advice": "개를 비롯한 동물을 만지지 말고, 아이가 동물 가까이 가면 지켜봐야 해요. 물리거나 긁히면 비누와 깨끗한 물로 15분쯤 씻고 바로 진료를 받아야 해요. 어린이, 모험 여행자, 동굴 탐험자에게는 출국 전 백신을 권할 수 있어요.",
+          "who": "어린이, 모험 여행자, 동굴 탐험자",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/laos",
+              "quote": "In this destination, treatment to prevent rabies may be limited or not available."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "turkiye",
+      "label": "튀르키예",
+      "region": "europe",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/228/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "관광지 소매치기와 카드 도난",
+          "what": "영국 외무부는 이스탄불 주요 관광지에서 소매치기와 노상강도가 흔하다고 봐요. 외교부 사례에서는 가짜 경찰이 한국인 여행자에게 신원조사라며 카드 비밀번호를 묻고, 지갑을 살피다 카드를 훔쳐 현금을 뽑아 갔어요. 사건 날짜는 나와 있지 않아요.",
+          "advice": "소지품을 늘 안전하게 두는 게 좋아요. 경찰이라며 카드 비밀번호나 현금을 요구하면 이 수법을 떠올려야 해요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/228/detail",
+              "quote": "이스탄불 관광지에서 경찰을 사칭한 현지인에게 카드를 도난당한 후 현금이 인출되는 사건이 있었습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/turkey/safety-and-security",
+              "quote": "Street robbery and pickpocketing are common in the major tourist areas of Istanbul."
+            }
+          ]
+        },
+        {
+          "title": "약물을 탄 음료와 메탄올이 든 술",
+          "what": "외교부 사례에서는 이스탄불과 카파도키아의 한국인 여행자들이 낯선 사람이 준 음료를 마신 뒤 의식을 잃고 소지품을 도난당했어요. 사건 날짜는 나와 있지 않아요. 영국 외무부는 앙카라와 이스탄불 등에서 불법 제조한 술이나 가짜 상표 술 때문에 숨지거나 크게 아픈 사람이 나왔다고 알려요.",
+          "advice": "음료는 직접 사고 눈앞에 두는 게 좋아요. 메탄올 중독이 의심되면 바로 진료를 받아야 해요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/228/detail",
+              "quote": "여행객 분들께서는 낯선 사람과 술자리를 경계하고, 모르는 사람이 제공하는 음료수는 가급적 마시지 말기를 바랍니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/turkey/safety-and-security",
+              "quote": "It is not possible to identify methanol in alcoholic drinks by taste or smell."
+            }
+          ]
+        },
+        {
+          "title": "렌터카·오토바이 교통사고",
+          "what": "2018년 5월 안탈리아주 케메르의 회전교차로 충돌 사고로 승합차에 탄 한국인 8명 중 4명이 숨지고 4명이 다쳤어요. 오래된 사례예요. 외교부는 카파도키아와 안탈리아 등 지중해 지역에서 렌트 차량 사고가 잦고, 수리비 부담이 클 수 있다고 안내해요.",
+          "advice": "차량 정비 상태를 먼저 살피는 게 좋아요. 국제운전면허증이 없으면 무면허 운전으로 처벌될 수 있어요. 영문 면허증도 인정되지만, 외교부는 튀르키예어 번역본을 함께 챙기라고 권해요.",
+          "who": "렌터카·오토바이를 탈 때",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/228/detail",
+              "quote": "18.5월 안탈리아주 케메르 군에서 신호 없는 원형 회전교차로에서 회전하던 우리국민 8인 탑승 승합차가 마주오던 차량과 충돌(4명 사망, 4명 부상)"
+            }
+          ]
+        },
+        {
+          "title": "병원비",
+          "what": "개인병원은 이용이 쉬운 대신 비싸고, 국립병원은 절차가 까다로운 편이에요. 외교부는 렌트 차량 사고를 설명하며, 외국인은 현지 의료보험 대상이 아니어서 다치면 수천 불이 청구될 수 있다고 적었어요. 이 금액이 언제 기준인지는 나와 있지 않아요.",
+          "advice": "외교부는 출국 전 여행자보험 가입을 권해요. 구급차는 112로 부르고, 병원 치료로 이어지면 보험사나 의료지원 회사에 빨리 알려야 해요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/228/detail",
+              "quote": "튀르키예는 국립병원과 개인병원이 있으나, 국립병원 이용 시에는 비교적 절차가 복잡하며, 개인병원은 진료비가 비싼 반면 이용이 간단합니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/turkey/health",
+              "quote": "Contact your insurance or medical assistance company promptly if you’re referred to a medical facility for treatment."
+            }
+          ]
+        },
+        {
+          "title": "열기구·패러글라이딩·사륜바이크(ATV)",
+          "what": "외교부는 카파도키아 열기구가 강풍 같은 날씨에 크게 좌우된다고 설명해요. 영국 외무부에 따르면 패러글라이딩을 하던 영국인이 숨지거나 크게 다친 일이 있어요. ATV도 중상이나 사망 위험이 있는 활동으로 분류돼요.",
+          "advice": "타기 전에 날씨를 확인하고 안전 교육을 충분히 받는 게 좋아요. ATV는 별도 보장이 필요할 수 있으니 약관의 제외 항목을 읽어 봐야 해요. 빌린 차량이 망가지면 수리비를 물 가능성이 커요.",
+          "who": "열기구·패러글라이딩·ATV를 탈 때",
+          "cover": "medical",
+          "dispute": "leisure",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/228/detail",
+              "quote": "카파도키아에서 열기구 사고가 종종 발생하고 있습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/turkey/safety-and-security",
+              "quote": "Insurance sold by the hire company usually only provides third party insurance."
+            }
+          ]
+        },
+        {
+          "title": "바다와 수영장 물놀이",
+          "what": "익사 사고가 해마다 바다와 수영장에서 일어나요. 일부 해변은 물속 흐름이 강하고, 숨은 바위나 얕은 수심 때문에 크게 다칠 수도 있어요.",
+          "advice": "빨간 깃발이 걸리면 물에 들어가지 않아야 해요. 깊이를 모르는 곳에서는 다이빙하지 말고, 안전요원이 있어도 아이를 계속 지켜봐야 해요.",
+          "who": "바다나 수영장에서 물놀이할 때",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/turkey/safety-and-security",
+              "quote": "Every year, people drown in the sea and in swimming pools in Turkey."
+            }
+          ]
+        },
+        {
+          "title": "지진",
+          "what": "2026-12-28 오전 동부 반(Van)주에서 규모 4.4 지진이 있었고, 공지 시점까지 확인된 인명피해는 없었어요. 2025년 4월에는 마르마라해에서 규모 6.2 지진이 나 이스탄불에서도 강하게 느껴졌어요.",
+          "advice": "여진에 대비하고, 손상된 건물에서는 멀리 떨어져야 해요. 현지 당국과 숙소의 안내를 따르는 게 좋아요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-28",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1347252/detail2?ntnCd=228",
+              "quote": "재난위기청은(AFAD) 12.28(월) 08:54경 반(Van)주 무라디예(Muradiye)구에서 규모 4.4의 지진이 발생하였다고 발표하였습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/turkey/safety-and-security",
+              "quote": "Many parts of Turkey regularly experience earthquakes and tremors."
+            }
+          ]
+        },
+        {
+          "title": "폭설과 빙판길",
+          "what": "2026-12-07 전국 여러 지역에 20cm 이상의 눈과 한파, 강풍이 예보됐어요. 그날 30개 주에서 전체 또는 일부 학교가 쉬었고, 네브쉐히르와 이스탄불 일부도 들어 있었어요. 이미 지난 예보라 출발 전에 새 공지를 봐야 해요.",
+          "advice": "볼루 산악 구간과 중앙 아나톨리아 고갯길을 차로 지난다면 겨울용 타이어를 준비하고 속도를 줄여야 해요. 지붕에서 떨어지는 눈과 고드름도 살피는 게 좋아요.",
+          "who": "눈이 오는 때, 산악 구간이나 고갯길을 차로 지날 때",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-07",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1347245/detail2?ntnCd=228",
+              "quote": "기상 상황에 따라 주정부 및 군청의 추가 휴교령이나 도로 통제가 수시로 발령될 수 있으므로, 현지 언론 및 거주지 주정부 공식 채널을 수시로 확인하시기 바랍니다."
+            }
+          ]
+        },
+        {
+          "title": "중동 정세에 따른 항공 결항",
+          "what": "영국 외무부는 중동 정세를 예측하기 어렵고 갑자기 나빠질 위험이 크다고 봐요. 중동에 있거나 경유할 영국인에게 항공편 결항, 영공 폐쇄, 이동 차질에 대비하라고 안내해요.",
+          "advice": "공항과 영공 소식을 자주 확인하고, 출국 계획을 계속 점검하는 게 좋아요. 여행 서류가 유효한지도 확인하고, 현지 당국의 안내를 따라야 해요.",
+          "who": "중동에 머물거나 중동을 경유할 때",
+          "cover": "delay",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/turkey",
+              "quote": "British nationals in, or planning to travel through, the Middle East should be prepared for possible flight cancellations, airspace closures, and travel disruptions."
+            }
+          ]
+        },
+        {
+          "title": "떠돌이 개 물림",
+          "what": "영국 외무부는 대부분의 도시에 떠돌이 개가 있다고 안내해요. 공원과 공터에 무리 지어 모이고 공격적일 수 있어요. 튀르키예에는 광견병과 동물이 옮기는 다른 병도 있어요.",
+          "advice": "떠돌이 개에게 다가가지 말아야 해요. 물리면 바로 진료를 받아야 해요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/turkey/safety-and-security",
+              "quote": "Rabies and other animal borne diseases are present in Turkey."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "italy",
+      "label": "이탈리아",
+      "region": "europe",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/179/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "소매치기와 가방 도난",
+          "what": "외교부는 강력범죄 피해는 많지 않지만 소매치기와 절도는 매우 잦다고 설명해요. 기차역 화장실, 공항 체크인 카운터, 뷔페식당, 붐비는 버스와 지하철이 대표 장소예요. 2018-10-14에는 나폴리 중앙역 근처에서 오토바이를 탄 사람이 보행자의 가방을 뜯어 간 일이 있었어요.",
+          "advice": "카페에서는 휴대전화와 가방을 테이블이나 의자에 두지 말고 몸에 지녀요. 기차 선반과 호텔 로비에서도 짐에서 눈을 떼지 않아요. 여권을 잃어버리면 경찰서에서 신고서를 받은 뒤 대사관이나 영사관으로 가요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/179/detail",
+              "quote": "버스, 지하철, 전차에서 소매치기가 많이 일어나므로 항상 소지품에 주의를 기울여야 합니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-02-26",
+              "url": "https://0404.go.kr/bbs/embsyNtc/1347170/detail?ntnCd=179",
+              "quote": "지하철 및 버스 탑승 등 주요 관광지 이동시 가방을 몸 앞으로 멜 것"
+            }
+          ]
+        },
+        {
+          "title": "렌터카 안 물건 도난",
+          "what": "창문을 깨고 짐을 가져가는 피해가 많아요. 타이어를 일부러 펑크 낸 뒤 운전자가 내린 틈을 노리는 수법도 있어요. 2018-09-24 피렌체의 한 슈퍼마켓에 세운 차에서 옷과 가방이 없어졌고, 2018-09-25 로마 근교 오스티아에서는 트렁크에 둔 가방이 사라졌어요.",
+          "advice": "귀중품과 여권은 차에 두지 않아요. 관리인이 있는 유료 주차장을 골라요. 차에서 내릴 때는 잠깐이라도 문을 잠가요.",
+          "who": "렌터카 이용",
+          "cover": "phone",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/179/detail",
+              "quote": "차 안에 있는 물건을 훔치는 경우가 많으므로 짐을 차 안에 두지 않는 것이 바람직합니다."
+            }
+          ]
+        },
+        {
+          "title": "운전 중·보행 중 교통사고",
+          "what": "외교부는 차선을 지키지 않는 오토바이, 가로등 없는 외곽 도로, 파손된 노면을 주의 요소로 꼽아요. 2016-01-27 피렌체에서는 횡단보도를 건너던 여행객이 오토바이에 부딪혀 병원에 갔고, 다음 날 퇴원했어요.",
+          "advice": "횡단보도에서는 차가 완전히 멈춘 것을 보고 건너요. 11월 15일~4월 15일에는 겨울용 타이어를 달거나 체인을 실어야 해요. 지역에 따라 5월 15일까지예요. 영문운전면허증은 인정되지 않으니 국제운전면허증, 한국 면허증, 여권을 모두 원본으로 챙겨요. 다친 사람이 있으면 112에 신고하고 현장에서 기다려요.",
+          "who": "운전자와 보행자, 겨울용 타이어·체인은 11월 15일~4월 15일(지역에 따라 5월 15일까지)",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/179/detail",
+              "quote": "외곽 지역, 시골길일수록 야간에 운전 지양하는 것이 안전합니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2025-09-05",
+              "url": "https://www.0404.go.kr/bbs/bbsPst/MST0000000000039/ATC0000000048097/detail",
+              "quote": "좁고 구불구불한 산악도로에서는 교통사고 발생이 잦으니 운전 시 주의하시고 겨울에는 전용 타이어와 스노우 체인을 반드시 구비해야 합니다."
+            }
+          ]
+        },
+        {
+          "title": "내 실수로 남에게 입힌 피해",
+          "what": "2017-07-28 카프리섬에서 빌린 스쿠터가 미끄러져 택시 범퍼를 망가뜨린 사례가 있어요. 렌트 회사는 운전자 과실이라며 배상을 맡지 않았고, 택시기사가 요구한 300유로로 합의했어요. 스키장에서는 제3자 배상책임보험이 법적 의무예요.",
+          "advice": "렌트 계약서에서 보험 범위를 먼저 확인해요. 사고가 나면 현장과 번호판을 사진으로 남겨요. 과실에 대한 생각이 다르면 사고합의서에 서명하지 말고 경찰을 불러요. 스쿠터나 렌터카 사고가 배상책임 보장에 들어가는지는 이번 자료에 없어서 약관을 먼저 확인해야 해요.",
+          "who": "스쿠터 렌트, 스키장 이용",
+          "cover": "liability",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/179/detail",
+              "quote": "2017.7.28. 남부 카프리섬에서 스쿠터를 렌트하여 여행하던 중 미끄러지면서 반대차선에 있던 택시와 부딪혀 택시 범퍼가 파손됨."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/italy/safety-and-security",
+              "quote": "third-party liability insurance is a legal requirement and can be purchased locally with a ski pass"
+            }
+          ]
+        },
+        {
+          "title": "병원비와 응급실 대기",
+          "what": "외교부는 국립병원 응급실의 응급조치는 외국인에게도 무료지만, 정밀검사와 수술비는 나중에 청구된다고 해요. 캐나다는 무료 범위를 의사가 생명이 위태롭다고 본 응급으로 좁혀 설명하고, 그 밖의 진료라면 먼저 돈을 낼 준비가 필요해요. 급하지 않은 환자로 분류되면 4시간 이상 기다릴 수 있어요.",
+          "advice": "보험을 고를 때 입원비와 의료 이송 보장이 들어 있는지 봐요. 간호사나 행정직원과는 영어가 통하지 않을 수 있고, 통역비는 본인이 내요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/179/detail",
+              "quote": "정밀검사 또는 수술을 받는 경우 치료비가 사후 청구되므로 여행자 보험에 가입하는 것이 바람직합니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/italy",
+              "quote": "Hospitals expect upfront payment for services when an emergency is not considered life-threatening."
+            }
+          ]
+        },
+        {
+          "title": "돌로미티 등 산악 조난과 구조비",
+          "what": "외교부는 2025년 9월, 북부 산악지대에서 다치거나 길을 잃는 개별 등산객이 늘고 있다고 알렸어요. 구조를 받으면 큰 비용을 본인이 떠안을 수도 있어요.",
+          "advice": "여름 산행이라도 가방에 방한용품을 넣어요. GPS 기능이 있는 현지 구조 앱을 깔고, 가족에게 경로를 알려요. 보험에 산악 구조, 헬기, 본국 이송이 포함되는지 확인해요.",
+          "who": "북부 산악지대 개별 등산객",
+          "cover": "repat",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2025-09-05",
+              "url": "https://www.0404.go.kr/bbs/bbsPst/MST0000000000039/ATC0000000048097/detail",
+              "quote": "등산 시에는 반드시 지정된 등산로를 이용하고 일몰 전 충분한 여유를 두고 하산해야 합니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/italy/safety-and-security",
+              "quote": "If an accident happens or if you become lost, call 112 for the emergency services."
+            }
+          ]
+        },
+        {
+          "title": "스키·스노보드 사고와 눈사태",
+          "what": "정해진 슬로프를 벗어나면 일부 지역에서 눈사태 위험이 있어요. 2025-11-01부터는 나이와 관계없이 모든 스키장에서 CE 인증 헬멧을 써야 해요. 어기면 최대 200유로의 벌금과 최대 3일의 스키패스 정지를 받을 수 있어요.",
+          "advice": "출발 전에 날씨와 눈사태 정보를 확인해요. 슬로프 밖으로 나가려면 자격 있는 가이드와 함께해요. 위치추적 장비, 탐침, 삽은 법적 의무예요. 보험이 슬로프 밖 활동까지 보장하는지 확인해요.",
+          "who": "스키·스노보드 이용자, 헬멧은 나이와 관계없이 의무",
+          "cover": "medical",
+          "dispute": "leisure",
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/italy/safety-and-security",
+              "quote": "Off-piste skiing is very dangerous, with the danger of avalanches in some areas."
+            }
+          ]
+        },
+        {
+          "title": "물놀이와 베네치아 배 이용",
+          "what": "바다, 호수, 수영장에서 해마다 익사 사고가 나요. 베네치아 곤돌라 사고는 주로 타고 내릴 때, 특히 비 오는 날 생겨요. 곤돌라에는 보통 구명조끼가 없어요.",
+          "advice": "해변에 빨간 깃발이 걸리면 물에 들어가지 않아요. 수영장에서는 어린아이를 팔이 닿는 거리에 둬요. 곤돌라에서는 사공의 안내에 따라 차례로 움직이고, 아이를 특히 살펴요.",
+          "who": "물놀이·곤돌라 이용자, 특히 어린아이",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-07-22",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1347183/detail2?ntnCd=179",
+              "quote": "따라서 탑승 시 미리 구명조끼 보관장소를 확인하여 긴급상황 발생시에 대비"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/italy/safety-and-security",
+              "quote": "Every year, people drown in the sea, lakes and in swimming pools in Italy."
+            }
+          ]
+        },
+        {
+          "title": "모기·진드기가 옮기는 감염병",
+          "what": "2026-07-15 기준 이탈리아의 웨스트나일열 확진자는 21명, 발생 지역은 17곳이었어요. 감염자 150명에 1명꼴로 중증이 되고, 그 경우 생명이 위험할 수 있어요. 진드기매개뇌염은 일부 지역에서 4~11월에 위험이 커질 수 있고, 숲에서 등산이나 캠핑을 하는 사람에게 가장 높아요.",
+          "advice": "긴소매와 긴바지를 입고 기피제를 써요. 모기가 활발한 새벽과 해 질 녘에는 야외 활동을 줄여요. 야외 활동 뒤에는 몸에 진드기가 붙었는지 살펴요. 웨스트나일열이 도는 지역에 다녀온 뒤 열이나 발진 같은 증상이 생기면 바로 진료를 받아요.",
+          "who": "웨스트나일열은 주로 늦봄~가을, 진드기매개뇌염은 4~11월 숲에서 등산·캠핑하는 사람",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "WHO",
+              "date": "2026-07-24",
+              "url": "https://www.who.int/europe/news/item/24-07-2026-west-nile-virus--as-cases-rise-across-parts-of-europe--here-is-what-you-need-to-know",
+              "quote": "Italy has the widest geographic spread, with 21 cases confirmed in 17 separate areas as of 15 July."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/italy",
+              "quote": "It is spread to humans by the bite of infected ticks or occasionally when unpasteurized milk products are consumed."
+            }
+          ]
+        },
+        {
+          "title": "지진·화산·홍수와 파업에 따른 일정 차질",
+          "what": "외교부 기록에는 2024년 5월 칼라브리아주의 규모 5.0 지진이 있고, 교민 피해는 없었다고 해요. 화산이 분화하면 하늘길이 막힐 수 있어서, 영국은 시칠리아 카타니아 공항 이용객에게 운항 확인을 권해요. 가을과 겨울의 큰비는 홍수와 산사태로 이어질 수 있어요. 파업과 시위 때는 대중교통도 크게 흔들릴 수 있어요.",
+          "advice": "출발 전에 항공사와 공항의 운항 정보를 확인해요. 이탈리아 교통부 누리집에서 파업 일정을 봐요(이탈리아어). 재난이 나면 현지 당국의 대피 안내를 따라요.",
+          "who": "홍수·산사태는 가을과 겨울, 화산은 시칠리아 카타니아 공항 이용객",
+          "cover": "delay",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/179/detail",
+              "quote": "'24년 5월 칼라브리아 주에서 5.0도 지진 발생"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/italy/safety-and-security",
+              "quote": "Airspace can be affected during eruptions."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/italy",
+              "quote": "Demonstrations and strikes occur regularly, particularly in larger cities and often with little notice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "spain",
+      "label": "스페인",
+      "region": "europe",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/128/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "소매치기와 가방 도난",
+          "what": "바르셀로나의 람블라스 거리, 고딕 지구, 산츠역, 공항과 마드리드 공항에서 시내로 가는 지하철이 주의 장소로 꼽혀요. 호텔 로비와 조식 식당, 옷 가게, 해변도 조심해야 해요. 옷에 오물을 묻힌 뒤 닦아 주겠다며 접근하거나, 경찰을 사칭해 지갑을 달라고 하는 수법도 있어요.",
+          "advice": "공항 카트 위의 작은 가방을 특히 챙기는 게 좋아요. 진짜 경찰은 신분증만 확인하고 지갑은 요구하지 않아요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://www.0404.go.kr/ntnSafetyInfo/128/detail",
+              "quote": "바르셀로나 공항에서도 소매치기 사건이 많이 발생합니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-12-24",
+              "url": "https://www.0404.go.kr/bbs/embsyNtc/1359454/detail?ntnCd=128",
+              "quote": "마드리드, 바르셀로나 등 스페인 전역에서 연말연시를 맞아 각종 행사 개최 및 관광객 증가로 안전사고와 각종 범죄 발생 위험이 높아지고 있습니다."
+            }
+          ]
+        },
+        {
+          "title": "렌터카 안의 짐 도난",
+          "what": "타이어에 일부러 구멍을 낸 뒤 돕는 척하며 차 안의 물건을 가져가는 수법이 있어요. 관광지나 호텔 주변 길가에 세운 차의 유리창을 깨기도 해요. 테네리페의 가라치코와 테이데 국립공원도 차량 절도가 잦은 곳으로 적혀 있어요.",
+          "advice": "보이는 곳에 짐을 두지 말고, 길가보다 실내 주차장을 쓰는 게 좋아요. 트렁크도 털린 사례가 있으니 여권과 귀중품은 들고 내려야 해요. 주행 중 누가 차에 이상이 있다고 하면 도움을 거절하고, 따로 차를 세워 확인해요.",
+          "who": "렌터카 이용",
+          "cover": "phone",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://www.0404.go.kr/ntnSafetyInfo/128/detail",
+              "quote": "트렁크에 옮겨 놓은 짐을 훔쳐가는 경우도 종종 있습니다."
+            }
+          ]
+        },
+        {
+          "title": "교통사고와 상대방 피해",
+          "what": "한국인 일행이 바르셀로나 시내버스에서 사고를 당한 사례와 렌터카와 오토바이가 충돌한 사례가 있어요. 물건만 망가졌다면 양쪽이 사고 서류를 써서 교환하고 각자 보험사에 내요. 사람이 다쳤거나 합의가 안 되면 경찰이 보고서를 만들고, 이 보고서가 소송의 주요 증거가 돼요. 피해자는 사고 뒤 1년 안에 고소할 수 있어요.",
+          "advice": "횡단보도에서는 보행자가 우선이니 꼭 멈춰야 해요. 회전교차로에서는 먼저 들어온 차가 우선이에요. 운전할 때는 한국 면허증과 국제운전면허증을 함께 가지고 있어야 해요. 렌터카는 어디까지 보장되는지 대여 회사에 확인하는 게 좋아요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://www.0404.go.kr/ntnSafetyInfo/128/detail",
+              "quote": "이를 각자의 보험사에 7일 이내 제출하면 보험사에서 손해배상, 차량 수리 등을 처리하며 기본적으로 경찰의 개입은 없습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2024-08-02",
+              "url": "https://www.gov.uk/guidance/foreign-travel-insurance",
+              "quote": "Check how or whether an insurance policy covers:"
+            }
+          ]
+        },
+        {
+          "title": "병원비",
+          "what": "112로 부른 응급차와 응급실 진단은 무료지만 약, 일반 진료, 입원은 돈을 내요. 치료하고 한두 달 뒤에 청구서가 오는 일도 늘고 있어요. 호텔이 사립병원으로 연결하는 경우도 있어요. 영국 정부의 2024년 자료는 스페인에서 넘어져 다리가 부러졌을 때 보험이 없으면 2만 5천 파운드 이상을 부담할 수 있다고 예를 들어요. 영국인 기준이고 본국 이송비까지 들어갈 수 있는 금액이라, 한국인에게 그대로 적용할 수는 없어요.",
+          "advice": "병원에 가게 되면 보험사나 의료지원 회사에 빨리 연락하는 게 좋아요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://www.0404.go.kr/ntnSafetyInfo/128/detail",
+              "quote": "지역에 따라 외국인 관광객에는 우선 응급치료 후 1~2개월 뒤 우편, 이메일 등으로 진료비를 청구하는 경우가 늘어나고 있습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-01",
+              "url": "https://www.gov.uk/foreign-travel-advice/spain/health",
+              "quote": "Some hotels may call private doctors or ambulances to take patients to private hospitals."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2024-08-02",
+              "url": "https://www.gov.uk/guidance/foreign-travel-insurance",
+              "quote": "Fall and break your leg in Spain , you will need hospital treatment and possibly medical evacuation/repatriation"
+            }
+          ]
+        },
+        {
+          "title": "호흡기 감염, 진드기, 모기",
+          "what": "독감과 코로나19가 늘어 병원과 약국에서 마스크를 써야 할 수 있어요. 크림-콩고 출혈열은 진드기에 물려 옮아요. 2026년 7월 29일까지 확진자가 세 명이고, 앞선 두 명 가운데 한 명이 숨졌어요. 발생지는 살라망카와 시우다드레알이에요. 캐나다 정부는 뎅기열을 산발적인 위험으로 분류해요.",
+          "advice": "벌레 기피제를 쓰고, 야외 활동 뒤에는 몸에 진드기가 붙었는지 살펴보는 게 좋아요. 마스크 규칙은 지역마다 다를 수 있어요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-01",
+              "url": "https://www.gov.uk/foreign-travel-advice/spain/health",
+              "quote": "Rules on face masks may vary by region."
+            },
+            {
+              "publisher": "영국 보건안보청",
+              "date": "2026-10-22",
+              "url": "https://www.gov.uk/government/publications/outbreaks-under-monitoring-in-2026/outbreaks-under-monitoring-week-31-week-ending-2-august-2026",
+              "quote": "This is the third reported case of CCHF in Spain in 2026."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-12-17",
+              "url": "https://travel.gc.ca/destinations/spain",
+              "quote": "In this country, risk of dengue is sporadic."
+            }
+          ]
+        },
+        {
+          "title": "바다와 수영장 사고",
+          "what": "해마다 바다와 수영장에서 익사 사고가 나요. 섬 주변을 비롯한 일부 해변은 물속 흐름이 강할 수 있어요. 가을과 겨울에는 파도가 예상보다 해변 안쪽까지 올라올 수 있어요.",
+          "advice": "빨간 깃발이 걸리면 물에 들어가지 않아야 해요. 잘 모르는 물에는 뛰어들지 말고, 어린아이는 팔이 닿는 거리에 두는 게 좋아요.",
+          "who": "물놀이",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/spain/safety-and-security",
+              "quote": "Every year, people drown in the sea and in swimming pools in Spain."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-12-17",
+              "url": "https://travel.gc.ca/destinations/spain",
+              "quote": "Always obey warning flags at beaches, lakes and rivers."
+            }
+          ]
+        },
+        {
+          "title": "산행, 스키, 산티아고 순례길",
+          "what": "순례길의 나폴레옹 구간은 매년 11월부터 3월까지 닫혀요. 캐나다 정부는 프랑스길의 레포에데르 고개가 11월 1일부터 3월 31일까지 통제된다고 적었어요. 부주의로 구조를 받은 등산객이나 스키어는 카탈루냐에서 구조비를 물 수 있어요.",
+          "advice": "표시된 길로 다니고, 일정을 가족이나 친구에게 알리는 게 좋아요. 캐나다 정부는 헬기 구조와 의료 이송이 포함된 보험을 권해요.",
+          "who": "등산·스키·순례길, 순례길 통제는 11월~3월",
+          "cover": "repat",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://www.0404.go.kr/ntnSafetyInfo/128/detail",
+              "quote": "이 같은 이유로 안전을 위하여 매년 11월~3월 산티아고 순례길 나폴레옹 구간이 폐쇄됩니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-12-17",
+              "url": "https://travel.gc.ca/destinations/spain",
+              "quote": "In isolated areas, even a minor injury could pose significant risks."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/spain/safety-and-security",
+              "quote": "The Catalonia region has started billing climbers, skiers and other adventurers whose negligent behaviour causes them to need rescue."
+            }
+          ]
+        },
+        {
+          "title": "여름 폭염과 산불",
+          "what": "세비야 등 남부는 7~8월 한낮에 45도를 넘기도 해요. 산불이 나면 철도와 도로가 막히고 항공편에도 영향을 줄 수 있어요. 실수로 산불을 내도 범죄가 돼요.",
+          "advice": "일사병에 주의하고 기상청 경보를 확인하는 게 좋아요. 숲 근처에서는 담뱃불을 완전히 끄고, 바비큐를 하거나 빈 병을 버리지 않아야 해요.",
+          "who": "여름",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://www.0404.go.kr/ntnSafetyInfo/128/detail",
+              "quote": "고온 건조한 여름철에는 산불이 발생하기도 합니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-12-17",
+              "url": "https://travel.gc.ca/destinations/spain",
+              "quote": "Fires can lead to railway and road closures, including major highways, and affect air traffic."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/spain/safety-and-security",
+              "quote": "Causing a wildfire is a criminal offence in Spain, even if unintentional."
+            }
+          ]
+        },
+        {
+          "title": "폭우, 강풍, 폭설과 항공편 차질",
+          "what": "지중해 연안은 가을에 폭우와 폭풍이 잦아요. 북부와 중부 내륙은 겨울에 폭설이 내리기도 하고, 갑작스러운 악천후로 항공기 운항에 차질이 생기기도 해요. 2026년 12월 22일에는 예이다 일부 산악지역에 대설특보, 지로나 일부 해안과 발레아레스 제도에 해상특보가 예고됐는데, 이미 지난 일이에요.",
+          "advice": "해상특보 때는 방파제와 해안 산책로에 가지 않아야 해요. 이동하기 전에 스페인 기상청(AEMET) 특보를 확인하는 게 좋아요.",
+          "who": "가을·겨울",
+          "cover": "delay",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-21",
+              "url": "https://www.0404.go.kr/bbs/embsyNtc/1359453/detail?ntnCd=128",
+              "quote": "해상특보가 발효된 경우 방파제·절벽·해안산책로 등 해안가 위험지역에 접근하지 마시기 바랍니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://www.0404.go.kr/ntnSafetyInfo/128/detail",
+              "quote": "북부 및 중부 메세타(내륙고원) 지역은 겨울철 한파로 폭설이 내리기도 하고 갑작스러운 기상 악화로 항공기 운항에 차질이 발생하기도 합니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-12-17",
+              "url": "https://travel.gc.ca/destinations/spain",
+              "quote": "Torrential rainfall and storms are common during the fall on the Mediterranean coast, particularly in the Valencian Community and the Balearic Islands."
+            }
+          ]
+        },
+        {
+          "title": "공항 파업과 열차 운행 차질",
+          "what": "바르셀로나 공항의 보안검색 직원들이 2026년 12월 4일 파업을 시작했고, 합의가 안 되면 12월 21일부터 1월 7일까지 다시 파업한다고 예고했어요. 지금 실제로 파업 중인지는 확인하지 못했어요. 10월 28일 톨레도주에서 고속열차 두 대가 부딪친 뒤 영국 정부는 열차 운행에 큰 차질을 예상했어요. 이 안내는 12월 12일까지 유효한 것으로 표시돼 있었고, 현재 운행 상황은 확인하지 못했어요.",
+          "advice": "공항에 평소보다 일찍 가고, 항공사 문자와 이메일을 자주 확인하는 게 좋아요. 취소나 지연에 따른 환불과 대체편은 항공사에 문의해요.",
+          "who": "",
+          "cover": "delay",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-07",
+              "url": "https://www.0404.go.kr/bbs/embsyNtc/1359452/detail?ntnCd=128",
+              "quote": "파업 진행 여부는 12월 11일 예정된 중재 회의 결과에 따라 변동이 있을 수 잇습니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-01",
+              "url": "https://www.gov.uk/foreign-travel-advice/spain/warnings-and-insurance",
+              "quote": "Significant disruption to rail services is expected."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "france",
+      "label": "프랑스",
+      "region": "europe",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/248/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "관광지와 대중교통의 소매치기",
+          "what": "외교부는 오페라·에펠탑·몽마르뜨 같은 관광지, 지하철, 북역·동역 주변, 샤를 드골 공항과 파리를 잇는 RER 노선을 주의 장소로 꼽아요. 연말 크리스마스 마켓처럼 붐비는 곳도 조심하라고 안내해요.",
+          "advice": "가방은 몸 앞쪽으로 메고, 지갑과 휴대폰은 옷 주머니에 두지 않아야 해요. 도난을 당하면 경찰서에 신고하고 신고서 사본을 보관해요. 보험금을 청구할 때 필요해요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": "claim",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/248/detail",
+              "quote": "특별히 프랑스 여행을 계획할 경우, 지갑 및 여권, 기타 귀중품 등의 도난에 각별히 유의해야 합니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-12-02",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1335050/detail2?ntnCd=248",
+              "quote": "인파가 몰리는 곳에서는 소매치기가 기승을 부리므로 여권, 지갑, 휴대전화 등 소지품 관리에 유의해 주시기 바랍니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-28",
+              "url": "https://travel.gc.ca/destinations/france",
+              "quote": "Keep a copy of your theft report, as you will need it if you wish to make a claim to your insurer."
+            }
+          ]
+        },
+        {
+          "title": "차 안 물건 도난",
+          "what": "공항에서 파리로 가는 길의 랑디(Landy) 터널에서는 정체로 멈춘 차의 유리를 깨고 물건을 가져가는 일이 있다고 해요. 주차된 차도 대상이 돼요. 캐나다 정부는 렌터카, 남부 관광지, 고속도로 휴게소를 함께 언급해요.",
+          "advice": "이동 중에는 귀중품을 무릎에 두지 말고 의자 밑이나 트렁크에 넣어야 해요. 차에서 내릴 때는 귀중품을 직접 들고 가야 해요. 강도를 만나면 저항하지 말고, 벗어난 뒤 바로 경찰에 신고해요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/248/detail",
+              "quote": "따라서 차량 탑승 시 귀중품은 항상 의자 밑이나 뒷 트렁크에 넣고, 무릎에 올려놓지 않아야 합니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-28",
+              "url": "https://travel.gc.ca/destinations/france",
+              "quote": "Thieves often target rental vehicles."
+            }
+          ]
+        },
+        {
+          "title": "운전 중 교통사고와 렌터카 수리비",
+          "what": "교차로에서는 오른쪽에서 오는 차가 우선이에요. 캐나다 정부는 이 규칙이 낯선 외국인 운전자의 사고로 이어진다고 설명해요. 외교부는 도심에 일방통행, 오토바이, 자전거가 많아 접촉사고가 잦고 차량 수리비도 매우 비싸다고 안내해요.",
+          "advice": "차를 빌릴 때 보험의 보상 조건이 충분한지 확인해요. 사고가 나면 경찰(17)과 보험사에 연락하고 현장 사진을 남겨야 해요. 11월 1일~3월 31일에는 일부 산악 지역에서 겨울용 타이어나 체인이 의무예요.",
+          "who": "차를 운전하는 사람",
+          "cover": null,
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/248/detail",
+              "quote": "차량 수리비 등이 매우 비싸므로 렌트시에는 충분한 보상조건의 보험에 가입하여 각종 사건사고에 대비"
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-28",
+              "url": "https://travel.gc.ca/destinations/france",
+              "quote": "This is often a surprise to foreign drivers and results in accidents."
+            }
+          ]
+        },
+        {
+          "title": "병원비 선납과 본인 부담",
+          "what": "진료 전에 돈부터 내야 하는 경우가 있어요. 공공병원이라고 해서 언제나 무료 진료를 기대할 수는 없어요. 외교부는 입국심사 구비서류로 3만 유로 이상을 보장하는 여행자보험을 적어 두었어요.",
+          "advice": "보험을 고를 때 입원비와 의료 이송이 들어 있는지 확인해요. 일반 진료는 예약이 필수예요. 급하면 종합병원 응급실로 가야 하고, 구급 전화는 15번이에요. 치료받을 병원이 정해지면 보험사에 빨리 연락해요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": "medlimit",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/248/detail",
+              "quote": "최소 3만 유로 이상 보장되는 여행자보험"
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-28",
+              "url": "https://travel.gc.ca/destinations/france",
+              "quote": "Up-front payment may be required."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-10-22",
+              "url": "https://www.gov.uk/foreign-travel-advice/france/health",
+              "quote": "State healthcare in France is not always free."
+            }
+          ]
+        },
+        {
+          "title": "파업과 시위로 인한 항공·열차 차질",
+          "what": "2026년 11월 5일 전국 파업 때는 샤를 드골·오를리 공항의 항공편 감축과 출국 수속 지연 가능성이 안내됐어요. 2026년 12월 19일 전국 시위 때는 지하철역 폐쇄와 열차 취소 가능성이 안내됐어요. 두 건은 이미 지난 일이고 공지는 사전 안내였으며, 실제 결항 규모는 확인하지 못했어요. 영국 외무부는 방학, 겨울 스키철, 여름에 이동 지연 위험이 커진다고 해요.",
+          "advice": "출발 전날부터 항공사와 철도회사의 운행 정보를 확인해요. RER B선으로 공항에 갈 때는 운행 차질을 확인하고 일찍 출발해야 해요. 시위대를 만나면 구경하거나 촬영하지 말고 다른 길로 가야 해요.",
+          "who": "방학, 겨울 스키철, 여름",
+          "cover": "delay",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-11-05",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1335046/detail2?ntnCd=248",
+              "quote": "민간항공청(DGAC)·공항 지상직 노조가 파업에 참여하여 샤를드골·오를리 공항 항공편 감축 및 출국 수속 지연 가능성"
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-12-18",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1335051/detail2?ntnCd=248",
+              "quote": "시위와 도로 봉쇄로 교통 통제, 지하철역 폐쇄, 열차 지연·운행 취소가 생길 수 있으니"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/france/safety-and-security",
+              "quote": "There is an increased risk of travel delays during busy periods, including school holidays, the winter ski season and summer months."
+            }
+          ]
+        },
+        {
+          "title": "스키와 산악 활동 사고",
+          "what": "산악 지역에는 눈사태 위험이 있어요. 산악 구조대나 헬기 이송에는 추가 비용이 들 수 있어요. 사부아와 오트사부아에서는 치료를 받으러 스위스로 옮겨질 수도 있어요.",
+          "advice": "떠나기 전에 보험의 제외 항목을 확인해요. 정해진 코스 밖 스키, 대여 장비, 헬멧 미착용에 관한 내용도 살펴봐요. 매일 나가기 전에 눈 상태와 날씨, 눈사태 예보를 확인해요. 사고가 나면 멈춰서 다친 사람을 돕고 연락처를 교환해요. 술에 취해 자신이나 남을 다치게 하면 보험이 보장하지 않을 수 있어요. 사고 대처와 음주 안내는 프랑스만이 아닌 해외 공통 안내예요.",
+          "who": "스키·스노보드나 산악 활동을 하는 사람",
+          "cover": "medical",
+          "dispute": "leisure",
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/france/safety-and-security",
+              "quote": "In mountainous areas, make sure your insurance covers you for extra costs such as mountain rescue service and helicopter evacuation."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-26",
+              "url": "https://www.gov.uk/guidance/winter-sports-stay-safe-on-the-slopes",
+              "quote": "Check whether your insurance covers off-piste skiing or snowboarding."
+            }
+          ]
+        },
+        {
+          "title": "바다 물놀이 사고",
+          "what": "대서양 연안에는 물살이 강한 해변이 있어요. 지롱드와 랑드 해안에서는 이안류(baïnes)를 특히 조심하라고 해요.",
+          "advice": "빨간색과 보라색 깃발은 수영 금지, 노란색은 주의, 초록색은 수영 가능이라는 뜻이에요. 깃발이 없으면 안전요원도 없다는 뜻이에요.",
+          "who": "바다에서 물놀이하는 사람",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/france/safety-and-security",
+              "quote": "Local sea conditions can be dangerous even for strong swimmers."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-28",
+              "url": "https://travel.gc.ca/destinations/france",
+              "quote": "no flag: lifeguard station closed, no lifeguard present"
+            }
+          ]
+        },
+        {
+          "title": "모기와 진드기로 옮는 병",
+          "what": "프랑스 본토는 치쿤구니야에 현지에서 감염될 수 있는 곳이에요. 2025년 11월 19일까지의 집계는 780건이고, 파리가 있는 지역도 들어 있어요. 이 숫자는 지난해 집계예요. 갑작스러운 열과 관절통이 주된 증상이에요. 일부 지역에는 진드기매개뇌염도 있고, 4~11월에 위험이 커질 수 있어요.",
+          "advice": "벌레 기피제를 바르고, 양말과 발을 덮는 신발을 신어야 해요. 야외 활동 뒤에는 몸에 진드기가 붙었는지 확인해요.",
+          "who": "진드기매개뇌염은 4~11월, 숲에서 하이킹이나 캠핑을 하는 사람",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "영국 보건안보청",
+              "date": "2026-03-26",
+              "url": "https://www.gov.uk/government/publications/hairs-risk-assessment-chikungunya-virus/qualitative-assessment-of-the-risk-that-chikungunya-virus-presents-to-the-uk-population",
+              "quote": "780 autochthonous chikungunya cases have been reported across 8 regions in mainland France"
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-28",
+              "url": "https://travel.gc.ca/destinations/france",
+              "quote": "Tick-borne encephalitis (TBE) is a risk in some areas of this destination."
+            }
+          ]
+        },
+        {
+          "title": "여름 폭염과 산불, 홍수",
+          "what": "2026년 여름 폭염 때는 대사관이 6월 18일 자로 안내를 냈고, 파리 수도권을 포함한 26개 도가 3단계 경보 대상이었어요. 이미 지난 경보예요. 산불은 여름철 위험이고, 지중해 연안·코르시카·남서부 일부가 특히 취약해요. 불이 나면 대피나 도로 통제로 일정이 바뀔 수 있어요. 홍수 위험이 있는 지역도 있어요.",
+          "advice": "더운 날에는 물을 자주 마시고, 오후 5시 전후에는 실내에 머물러야 해요. 여름에 남부로 간다면 출발 전에 프랑스 기상청의 산불 지도를 확인해요. 강가 숙소를 잡았다면 홍수 정보 사이트 vigicrues를 확인해요.",
+          "who": "폭염과 산불은 여름",
+          "cover": null,
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-06-18",
+              "url": "https://0404.go.kr/bbs/embsyNtc/1335019/detail?ntnCd=248",
+              "quote": "파리 및 일-드-프랑스 포함 프랑스 동부 26개 도(département)에"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/france/safety-and-security",
+              "quote": "French authorities may evacuate areas and close roads for safety reasons."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "switzerland",
+      "label": "스위스",
+      "region": "europe",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/127/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "열차·역·공항 도난",
+          "what": "열차에서 머리 위 선반에 둔 짐이 자주 없어져요. 영국 정부 안내에는 제네바 공항과 제네바를 오가는 열차가 따로 언급돼요.",
+          "advice": "가방은 무릎 위나 발밑에 두세요. 도난을 당하면 가까운 경찰서에 신고하고, 열차 안이었다면 스위스 철도(SBB) 분실센터에도 신고해야 해요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": "claim",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-02",
+              "url": "https://0404.go.kr/bbs/safetyNtc/363/detail2?ntnCd=127",
+              "quote": "열차 내에서 가방 및 귀중품 도난사고가 빈번히 일어나고 있습니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/127/detail",
+              "quote": "귀중품이 들어 있는 가방 등 소지품은 무릎 위 또는 발 밑에 보관하기 바랍니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/switzerland/safety-and-security",
+              "quote": "increased reports of petty theft, especially in larger cities, at Geneva airport"
+            }
+          ]
+        },
+        {
+          "title": "주차한 차 안의 물건 도난",
+          "what": "몽트뢰 시옹성 주차장 같은 곳에서 유리창을 깨고 물건을 가져가는 일이 잦아요. 캐나다 정부는 주유소와 고속도로 휴게 구역도 꼽아요.",
+          "advice": "차 안에 짐을 남기지 말고 여권과 귀중품은 몸에 지니는 게 좋아요. 렌터카라면 경찰(117)에 먼저 신고하고 업체에 알려야 보험 처리가 돼요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": "claim",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-02",
+              "url": "https://0404.go.kr/bbs/safetyNtc/363/detail2?ntnCd=127",
+              "quote": "차량의 유리창을 깨고 차량 내 소지품을 절취하는 사건이 빈번하게 발생하고 있습니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2025-09-25",
+              "url": "https://0404.go.kr/bbs/embsyNtc/315/detail?ntnCd=127",
+              "quote": "차량 내에 소지품을 두지 말고, 여권 및 귀중품은 항상 휴대하시기 바랍니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-13",
+              "url": "https://travel.gc.ca/destinations/switzerland",
+              "quote": "Car break-ins occur at gas stations and highway service areas, as well as in parking lots."
+            }
+          ]
+        },
+        {
+          "title": "여권 분실",
+          "what": "기내 좌석 주머니, 좌석 틈, 짐칸에 여권을 두고 내리는 사례가 있어요. 기내에서 잃어버리면 입국을 거부당하거나 일정이 틀어질 수 있어요.",
+          "advice": "비행기에서 내리기 전에 여권을 확인하세요. 긴급여권은 베른의 대사관에서 평일 업무시간에 예약하고 신청해요. 사진, 신분증, 수수료 40스위스프랑(현금만)이 필요해요.",
+          "who": "",
+          "cover": null,
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-09-24",
+              "url": "https://0404.go.kr/bbs/safetyNtc/352/detail2?ntnCd=127",
+              "quote": "최근 스위스를 방문하는 우리 국민의 여권 분실 사례가 지속적으로 발생하고 있습니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-12-02",
+              "url": "https://0404.go.kr/bbs/safetyNtc/363/detail2?ntnCd=127",
+              "quote": "여권을 분실하면 대사관 업무시간 중 방문하여 긴급여권을 발급받으시기 바랍니다."
+            }
+          ]
+        },
+        {
+          "title": "스키·패러글라이딩 등 레포츠 부상",
+          "what": "여름에는 등반·자전거·패러글라이딩, 겨울에는 스키·눈썰매 사고가 잦아요. 외교부 12월 공지에는 집라인도 들어 있어요.",
+          "advice": "할 활동이 보험에서 보장되는지 먼저 확인하세요. 영국 정부의 겨울 스포츠 일반 안내는 슬로프 밖 스키, 대여 장비, 헬멧 미착용이 보장에서 빠지는지 살펴보라고 해요.",
+          "who": "여름 등반·자전거·패러글라이딩, 겨울 스키·눈썰매를 하는 사람",
+          "cover": "medical",
+          "dispute": "leisure",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-02",
+              "url": "https://0404.go.kr/bbs/safetyNtc/363/detail2?ntnCd=127",
+              "quote": "각종 레포츠 활동 중 심각한 부상을 당하는 사고가 자주 일어나고 있습니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/127/detail",
+              "quote": "불의의 사고에 대비해 여행자 보험에 가입해 주십시오."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-26",
+              "url": "https://www.gov.uk/guidance/winter-sports-stay-safe-on-the-slopes",
+              "quote": "Check whether your insurance covers off-piste skiing or snowboarding."
+            }
+          ]
+        },
+        {
+          "title": "높은 병원비와 구조비",
+          "what": "외교부가 든 예시는 간단한 수술과 3일가량 입원에 약 3천만원이에요. 치료비와 구조비는 기관마다 따로 청구되고, 치료비를 바로 내야 하는 경우가 많아요.",
+          "advice": "보험 한도를 정할 때 이 금액을 참고하세요. 구조기관 Rega에 미리 유료로 등록하면 헬기 이송 같은 구조비를 줄일 수 있어요. 응급의료는 144, 헬기 구조는 1414예요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": "medlimit",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-02",
+              "url": "https://0404.go.kr/bbs/safetyNtc/363/detail2?ntnCd=127",
+              "quote": "간단한 수술 및 3일가량 입원 시 약 3천만원 소요"
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-10-23",
+              "url": "https://0404.go.kr/bbs/safetyNtc/355/detail2?ntnCd=127",
+              "quote": "스위스에서 사고가 발생할 경우 비용은 개인이 부담하며, 병원치료와 구조비용은 각 기관별로 별도 청구"
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-13",
+              "url": "https://travel.gc.ca/destinations/switzerland",
+              "quote": "Immediate payment is usually required."
+            }
+          ]
+        },
+        {
+          "title": "산에서의 눈사태·날씨 급변·고산병",
+          "what": "영국 정부는 슬로프 밖 스키가 눈사태 때문에 매우 위험하다고 해요. 고산병 주의 지역에는 마터호른, 엥겔베르크-티틀리스, 사스페, 생모리츠 주변이 들어 있어요.",
+          "advice": "두 명 이상 함께 가고, 폭설이나 악천후에는 일정을 취소하는 게 좋아요. 내려올 케이블카와 산악열차 시간을 미리 확인하고, 가족에게 위치를 알리세요.",
+          "who": "등산·트레킹이나 슬로프 밖 스키를 하는 사람",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-10-23",
+              "url": "https://0404.go.kr/bbs/safetyNtc/355/detail2?ntnCd=127",
+              "quote": "현지 날씨를 수시로 확인하고 폭설, 악천후 시 등산 또는 트레킹 자제 또는 취소"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/switzerland/safety-and-security",
+              "quote": "Off-piste skiing is very dangerous due to the risk of avalanches."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-01",
+              "url": "https://www.gov.uk/foreign-travel-advice/switzerland/health",
+              "quote": "Altitude sickness is a risk in parts of Switzerland"
+            }
+          ]
+        },
+        {
+          "title": "강·호수 물놀이 사고",
+          "what": "베른 아레강은 물살이 빠르고, 여름에도 수온이 18~21도예요. 호수는 날씨가 갑자기 바뀔 수 있고, 레저 선박과 부딪히는 사고도 날 수 있어요.",
+          "advice": "혼자 수영하지 말고 구명조끼를 입으세요. 술을 마셨다면 물에 들어가지 않아야 해요. 호숫가의 주황색 경보등이 분당 40회 깜박이면 바로 안전한 선착장이나 연안으로 이동하고, 90회면 모든 수상 활동을 멈추고 육지로 대피해야 해요.",
+          "who": "강·호수에서 물놀이하거나 보트를 타는 사람, 특히 수영 초보자",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/127/detail",
+              "quote": "유속이 빠르고 강바닥이 고르지 않으니 수영 초보자나 자신이 없는 경우에는 자제하기 바랍니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-07-23",
+              "url": "https://0404.go.kr/bbs/safetyNtc/348/detail2?ntnCd=127",
+              "quote": "모든 수상 활동을 즉시 중단하고 육지로 대피해야 합니다."
+            }
+          ]
+        },
+        {
+          "title": "렌터카 운전 사고",
+          "what": "신호등과 바닥 표지가 없는 사거리에서는 오른쪽 차가 먼저 가요. 캐나다 정부는 외국인 운전자 사고의 상당수가 이 규칙을 몰라서 난다고 설명해요.",
+          "advice": "원형교차로에서는 이미 돌고 있는 차가 먼저예요. 영문면허증을 받지 않는 업체가 있으니 미리 물어보세요. 겨울용 타이어는 외교부는 의무가 아니라고, 캐나다 정부는 의무라고 적어 서로 달라요. 없이 사고가 나면 보험 적용이 어려울 수 있으니 장착된 차를 고르는 편이 안전해요.",
+          "who": "렌터카를 운전하는 사람",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/127/detail",
+              "quote": "스노우타이어 미장착 차량에게 우선 과실이 인정되어 보험 적용이 어려울 수도 있습니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-13",
+              "url": "https://travel.gc.ca/destinations/switzerland",
+              "quote": "Many accidents involving foreign drivers occur because they are unfamiliar with the system."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-12-02",
+              "url": "https://0404.go.kr/bbs/safetyNtc/363/detail2?ntnCd=127",
+              "quote": "영문운전면허증으로 렌트를 계획하는 분께서는 사전에 업체에 가능 여부를 확인해주시기 바랍니다."
+            }
+          ]
+        },
+        {
+          "title": "진드기 매개 뇌염",
+          "what": "스위스 환자는 2014년 112명에서 2024년 436명으로 늘었어요. 45~85세에서 발생률이 가장 높았어요. 이 수치는 정부 권고문이 아닌 연구 논문의 값이에요.",
+          "advice": "촘촘한 천으로 된 밝은색의 헐렁한 옷을 입고, 양말과 발가락을 덮는 신발을 신으세요. 드러난 피부에는 기피제를 쓰고, 야외 활동 뒤에는 온몸을 살펴요. 백신 권고 지역은 티치노주를 뺀 스위스 전체이고, 접종은 의료진과 상의해요.",
+          "who": "4~11월에 숲에서 걷거나 야영하는 사람, 45~85세에서 발생률이 가장 높음",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-13",
+              "url": "https://travel.gc.ca/destinations/switzerland",
+              "quote": "Protect yourself from tick bites."
+            },
+            {
+              "publisher": "미국 CDC",
+              "date": "2025-11-20",
+              "url": "https://wwwnc.cdc.gov/eid/article/31/11/25-1320_article",
+              "quote": "The number of TBE cases increased from 112 in 2014 to 436 in 2024"
+            }
+          ]
+        },
+        {
+          "title": "폭설·홍수·산사태·산불로 인한 이동 차질",
+          "what": "겨울에는 눈으로 길이 끊겨 일부 마을과 스키장에 가기 어려울 수 있어요. 봄과 여름에는 큰비로 홍수와 산사태가, 여름에는 산불이 날 수 있어요.",
+          "advice": "AlertSwiss 앱으로 현지 경보를 받으세요. 불 피우기가 금지된 곳에서 산불을 내면 실수라도 최대 2만 스위스프랑의 벌금을 물 수 있어요.",
+          "who": "겨울 폭설, 봄·여름 홍수와 산사태, 여름 산불",
+          "cover": null,
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-13",
+              "url": "https://travel.gc.ca/destinations/switzerland",
+              "quote": "In winter, heavy snowfall can make it difficult to reach some villages and ski centres."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-18",
+              "url": "https://www.gov.uk/foreign-travel-advice/switzerland/safety-and-security",
+              "quote": "Wildfires also cause travel disruption in wider areas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "united-states",
+      "label": "미국",
+      "region": "americas",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/69/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "렌터카·주차 차량 안 물건 도난",
+          "what": "외교부는 샌프란시스코, 로스앤젤레스, 괌, 하와이, 시애틀 근교를 차량털이 주의 지역으로 들어요. 샌프란시스코에서는 신발과 옷가지도 표적이 되고, 트렁크를 여는 수법도 있어요. 뉴욕에서는 렌터카 유리가 깨지고 귀중품을 잃은 여행자가 경찰 신고 후 여행자보험으로 보상받은 사례가 있어요.",
+          "advice": "잠깐 내려도 가방, 전자기기, 여권은 들고 내려요. 트렁크를 써야 하면 목적지에 닿기 전에 미리 넣어요. 피해를 입으면 경찰 신고 번호를 받아 둬요.",
+          "who": "렌터카 등 차량 이용",
+          "cover": "phone",
+          "dispute": "claim",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/69/detail",
+              "quote": "샌프란시스코에서 차량털이 범죄가 수시 발생합니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-12-29",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1344626/detail2?ntnCd=69",
+              "quote": "렌터카 등 차량 안에 가방, 쇼핑백, 전자기기, 여권 등을 절대 남겨두지 마십시오."
+            }
+          ]
+        },
+        {
+          "title": "소매치기와 숙소 도난",
+          "what": "로스앤젤레스·라스베이거스 방문객용 연말연시 공지가 소매치기와 호텔 절도를 함께 다뤄요. 캐나다 정부는 도심과 관광지를 소매치기, 가방 날치기가 일어나는 곳으로 꼽아요.",
+          "advice": "붐비는 곳에서는 배낭을 앞으로 메요. 객실 문이 닫혔는지 확인하고 보조 잠금장치까지 걸어요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-29",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1344626/detail2?ntnCd=69",
+              "quote": "관광지, 전시장, 쇼핑몰 등 인파가 밀집한 곳에서는 백팩을 몸 앞으로 착용하고 소지품을 주시하십시오."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-11-27",
+              "url": "https://travel.gc.ca/destinations/united-states",
+              "quote": "Petty crime, such as pickpocketing and purse snatching, occurs, particularly in urban centres and tourist locations."
+            }
+          ]
+        },
+        {
+          "title": "운전 중 교통사고",
+          "what": "하와이 빅아일랜드의 190번, 200번 도로는 밤과 비 오는 날 사고가 잦은 구간이에요. 알래스카는 10월~3월에 눈길과 빙판길 미끄럼 사고가 많고, 시카고 등 중서부도 폭설 때 빙판길을 조심해야 해요. 로스앤젤레스에서는 우리 국민이 비보호 좌회전을 하다 마주 오던 차와 부딪힌 사례가 있어요.",
+          "advice": "STOP 표지판에서는 차가 없어도 2~3초 완전히 멈춰요. 운전면허 인정 기준이 지역마다 달라요. 샌프란시스코는 국제운전면허증만 인정하고, 괌은 국제운전면허증을 인정하지 않아요. 사고가 나면 911에 신고하고, 상대 차량·보험 정보와 경찰 신고 번호를 남겨요.",
+          "who": "운전할 때, 알래스카는 10월~3월",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/69/detail",
+              "quote": "빅아일랜드 섬 190번 도로 및 200번 도로(Kona-Hilo 간)에서 야간 및 우천시 교통사고 빈발"
+            }
+          ]
+        },
+        {
+          "title": "운전하다 남에게 입힌 피해",
+          "what": "외교부는 비용을 아끼려고 렌터카 보험을 빼는 관광객을 언급해요. 이때 사고가 나면 큰 금액을 직접 낼 수 있어요. 자동차보험 가입을 의무로 정한 주가 많고, 가입 증명을 지녀야 하는 곳도 많아요.",
+          "advice": "차를 빌릴 때 자동차보험에 들고, 보험 서류를 차에 둬요. 사고를 냈다면 자동차보험사에 바로 알려요.",
+          "who": "렌터카 등을 운전할 때",
+          "cover": "liability",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/69/detail",
+              "quote": "교통사고 가해자의 경우, 자동차 보험회사에 사고 내용을 신고하면, 보험회사에서 처리"
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-11-27",
+              "url": "https://travel.gc.ca/destinations/united-states",
+              "quote": "Many states have mandatory automobile insurance requirements, and many require motorists to carry appropriate proof of insurance."
+            }
+          ]
+        },
+        {
+          "title": "비싼 병원비",
+          "what": "영국과 캐나다 정부 모두 미국의 치료비가 비싸다고 안내해요. 응급 치료를 거절당하지는 않아도, 여행자보험이 없으면 청구액은 전부 여행자 몫이에요. 비거주자는 입원 보증금을 요구받을 수 있어요.",
+          "advice": "보증금 이야기가 나오면 결제하기 전에 보험사와 먼저 상의해요. 보험을 고를 때 입원비와 의료 이송이 들어 있는지 확인해요. 한국 소방청의 응급의학 전문의 상담은 해외 여행객도 밤낮없이 받을 수 있고, 번호는 +82-44-320-0119예요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": "medlimit",
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-20",
+              "url": "https://www.gov.uk/foreign-travel-advice/usa/health",
+              "quote": "Some hospitals ask non-US residents to pay a deposit when admitted."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-11-27",
+              "url": "https://travel.gc.ca/destinations/united-states",
+              "quote": "Foreign visitors without travel health insurance will have to pay out of pocket for their medical treatment."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2025-12-15",
+              "url": "https://0404.go.kr/bbs/bbsPst/MST0000000000026/ATC0000000048200/detail",
+              "quote": "소방청 중앙구급상황관리센터에서는 응급의학전문의에 의한 24시간 응급상담이 가능하도록 \"119 재외국민 응급의료상담서비스\" 를 운영하고 있습니다."
+            }
+          ]
+        },
+        {
+          "title": "홍역",
+          "what": "2026년 미국의 홍역 확진자는 12월 28일까지 9,934명이에요. 2025년 한 해 확진자는 2,289명이었어요. 2026년 확진자 가운데 외국인 방문객 환자는 19명이에요. 미국은 2026년에 홍역 퇴치 지위를 잃었어요.",
+          "advice": "출국 전에 MMR(홍역·볼거리·풍진) 백신 접종 여부를 확인하고 의료진과 상의해요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "미국 CDC",
+              "date": "2026-12-29",
+              "url": "https://www.cdc.gov/measles/data-research/",
+              "quote": "As of December 28, 2026, 9,934 confirmed* measles cases were reported in the United States in 2026."
+            }
+          ]
+        },
+        {
+          "title": "모기가 옮기는 병",
+          "what": "캐나다 정부는 플로리다의 뎅기열 유행을 안내해요. 환자는 대부분 탬파가 있는 힐즈버러 카운티에서 나왔어요. 뎅기열 위험은 계절, 해, 지역에 따라 달라져요. 치쿤구니야열도 주의 대상이고, 관절통이 오래갈 수 있어요.",
+          "advice": "밤낮 모두 모기를 피하고, 노출된 피부에 기피제를 발라요. 뎅기열 증상이 있으면 진료를 받아요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-11-27",
+              "url": "https://travel.gc.ca/destinations/united-states",
+              "quote": "In this country, risk of dengue is sporadic."
+            }
+          ]
+        },
+        {
+          "title": "하와이·괌·사이판 물놀이 사고",
+          "what": "외교부는 하와이에서 물놀이 사망사고가 잦다고 알려요. 서핑하다 물에 빠지며 척추를 크게 다친 일도 있어요. 괌과 사이판에서는 요즘 바다 쪽으로 빠르게 빠져나가는 물살인 이안류 사고가 여러 건 났어요. 괌 리티디안 해변은 통신이 좋지 않아 구조 요청이 어려울 수 있어요.",
+          "advice": "수영에 익숙하지 않으면 스노클링과 서핑은 피해요. 스노클링은 두 명이 함께 하고, 구명조끼를 입어요. 괌과 사이판 해변에는 안전요원이 상주하지 않으니, 바람이 세지거나 파도가 높아지면 바로 나와요.",
+          "who": "물놀이·스노클링·서핑을 할 때",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/69/detail",
+              "quote": "물놀이 사망사고가 잦습니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-08-07",
+              "url": "https://www.0404.go.kr/bbs/bbsPst/MST0000000000039/ATC0000000048614/detail",
+              "quote": "이안류는 수영 실력과 관계없이 사람을 순식간에 먼바다로 떠밀 수 있어 매우 위험합니다."
+            }
+          ]
+        },
+        {
+          "title": "스키·하이킹 사고",
+          "what": "정해진 코스를 벗어난 스키는 여행자보험 보장을 잃는 이유가 될 수 있어요. 일부 지역에는 눈사태 위험이 있어요. 높은 산에서는 고산병이 생명을 위협할 수 있어요.",
+          "advice": "혼자 가지 말고, 표시된 길과 슬로프 안에서 움직여요. 산악 구조와 헬기 비용이 보험에 들어 있는지 확인해요. 일정과 돌아올 시간을 가족이나 친구에게 알려요.",
+          "who": "스키·하이킹을 할 때",
+          "cover": "medical",
+          "dispute": "leisure",
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-20",
+              "url": "https://www.gov.uk/foreign-travel-advice/usa/safety-and-security",
+              "quote": "Off-piste skiing is very dangerous and can invalidate your travel insurance."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-11-27",
+              "url": "https://travel.gc.ca/destinations/united-states",
+              "quote": "buy travel insurance that includes helicopter rescue and medical evacuation"
+            }
+          ]
+        },
+        {
+          "title": "악천후·자연재해와 항공 지연·결항",
+          "what": "로스앤젤레스 카운티와 샌가브리엘 산지 일대에 12월 30일 밤 10시~1월 2일 새벽 4시 홍수 주의보가 예고됐어요. 산불 피해지역과 구릉지는 산사태도 조심해야 해요. 뉴욕·뉴저지·코네티컷에는 12월 27~29일 폭우와 강풍 특보가 있었고, 외교부는 항공편 지연과 취소에 대비하라고 안내했어요. 대서양 허리케인철은 보통 6~11월이고, 겨울 눈보라도 주요 공항과 역의 지연·결항으로 이어질 수 있어요.",
+          "advice": "출발 전에 항공사와 기상 특보를 확인하고, 이동 시간을 넉넉히 잡아요. 물에 잠긴 도로, 지하차도, 지하철역에는 들어가지 않아요. 대피 명령이 나오면 따라요.",
+          "who": "대서양 허리케인철은 보통 6~11월, 눈보라는 겨울",
+          "cover": "delay",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-29",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1344626/detail2?ntnCd=69",
+              "quote": "침수 도로 진입을 삼가고, 기상 특보와 지역 비상 안내를 수시로 확인하시기 바랍니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-12-28",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1344620/detail2?ntnCd=69",
+              "quote": "항공기 및 대중교통 운행 지연·취소 등에 대비하여 출발 전 운행 정보를 확인하고 이동시간을 충분히 확보"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-20",
+              "url": "https://www.gov.uk/foreign-travel-advice/usa/safety-and-security",
+              "quote": "Snowstorms can disrupt critical infrastructure, and cause power cuts, or delays and cancellations in major transport hubs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "guam",
+      "label": "괌",
+      "region": "americas",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/69/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "세워 둔 차 안의 물건 도난",
+          "what": "외교부는 차 유리를 깨고 짐을 가져가는 절도를 괌의 주요 사건으로 꼽아요. 대형 쇼핑몰 주차장, 사랑의 절벽, 스페인광장, 이파오 비치가 자주 일어나는 곳으로 올라 있어요.",
+          "advice": "지갑과 가방은 들고 내려요. 두고 내려야 하면 밖에서 안 보이게 해요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/69/detail",
+              "quote": "괌 전 지역에서 주차 차량의 창문을 부수고 차량안의 물건을 강탈하는 사건이 계속 증가하고 있습니다."
+            }
+          ]
+        },
+        {
+          "title": "숙소 도난과 소매치기",
+          "what": "괌 숙소에서 자는 사이 테라스 창문으로 도둑이 들어와 물건을 훔쳐 간 사례가 있어요. 훔친 객실카드와 조식 쿠폰으로 객실까지 침입한 사건도 있었어요. 두 사례 모두 발생 시기는 적혀 있지 않아요. 캐나다 정부는 소매치기와 가방 날치기도 일어난다고 안내해요.",
+          "advice": "나갈 때와 잘 때 창문과 출입문의 잠금장치를 확인해요. 호텔 이름과 방 번호가 적힌 물건은 들고 다니지 않아요. 여권과 소지품을 늘 안전하게 챙겨요. 도난을 당하면 가까운 경찰서에 신고해요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": "claim",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/69/detail",
+              "quote": "괌 소재 호텔 및 게스트하우스에서 취침 중 테라스 창문을 통해 들어온 도둑에 의해 물품을 도난당한 사례가 발생"
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-11-13",
+              "url": "https://travel.gc.ca/destinations/guam",
+              "quote": "Petty crime, such as pickpocketing and purse snatching, occurs."
+            },
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://www.0404.go.kr/bbs/contsPst/MST0000000000125/25/detail",
+              "quote": "해외여행자보험에 가입한 경우 해당 보험사에 연락하여 보상 범위와 보상 청구에 필요한 서류(현지 경찰서 발급 도난 확인서 등)를 확인하시기 바랍니다."
+            }
+          ]
+        },
+        {
+          "title": "해변 물놀이 사고",
+          "what": "외교부는 관광객 익사 사고를 괌의 유의 사항으로 올려 두었어요. 캐나다 정부는 괌 바다에서 이안류를 흔히 만날 수 있고, 조수에 따라 물살도 세진다고 안내해요.",
+          "advice": "혼자 수영하지 않아요. 안전하게 수영할 수 있는 곳을 현지 주민이나 여행사에 물어보고, 현지 당국의 경고를 따라요.",
+          "who": "해변에서 수영하는 관광객",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/69/detail",
+              "quote": "괌을 방문한 관광객이 해변에서 수영 중 익사 사고가 종종 발생하고 있습니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-11-13",
+              "url": "https://travel.gc.ca/destinations/guam",
+              "quote": "Tidal changes can cause powerful currents and riptides are common."
+            }
+          ]
+        },
+        {
+          "title": "다이빙 등 레저 활동 사고",
+          "what": "캐나다 정부는 업체마다 안전 수준이 다를 수 있다고 봐요. 일부 해변과 다이빙 지점에는 2차 세계대전 때의 불발탄이 남아 있을 수 있어요.",
+          "advice": "보험을 갖춘 평판 좋은 업체를 골라요. 장비가 미덥지 않으면 쓰지 않아요. 내 여행자보험이 그 활동을 보장하는지 먼저 확인해요. 전쟁 잔해나 모르는 물체는 만지지 말고 신고해요.",
+          "who": "다이빙 등 레저 활동을 하는 사람",
+          "cover": "medical",
+          "dispute": "leisure",
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-11-13",
+              "url": "https://travel.gc.ca/destinations/guam",
+              "quote": "Tour operators may not adhere to international standards."
+            }
+          ]
+        },
+        {
+          "title": "렌터카 운전 사고",
+          "what": "외교부는 괌 도로에 산호가 섞여 있어 비 오는 날 과속하면 차가 늦게 서거나 미끄러질 수 있다고 해요. 리티디안 해변은 도로 사정이 나빠 타이어가 상할 수 있어요.",
+          "advice": "사고가 나면 부상자를 확인하고, 크게 다친 사람이 있으면 911에 신고해요. 경찰과 렌터카 업체에 연락하고 경찰 리포트 번호를 확인해요. 사고 상황을 기록하고 상대방과 연락처를 교환해요. 면허 안내는 기관마다 달라요. 외교부는 국제운전면허증을 인정하지 않고 한국 면허로 30일까지 운전할 수 있다고 하고, 캐나다 정부는 국제운전면허증을 지녀야 한다고 해요.",
+          "who": "렌터카를 운전하는 사람",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/69/detail",
+              "quote": "괌의 도로에는 산호가 섞여 있어 우천 시 과속을 할 경우 제동거리가 길어지거나 미끄러질 우려가 있으므로 주의"
+            },
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://www.0404.go.kr/bbs/contsPst/MST0000000000125/25/detail",
+              "quote": "가급적 현지 경찰에 신고하는 것이 좋으며, 렌터카 사고나 부상자가 발생할 경우 경찰사고 경위서가 없으면 보험처리가 어려울 수 있습니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-11-13",
+              "url": "https://travel.gc.ca/destinations/guam",
+              "quote": "You must carry an International Driving Permit."
+            }
+          ]
+        },
+        {
+          "title": "태풍과 항공편 결항",
+          "what": "캐나다 정부가 보는 괌의 태풍 철은 7~12월이에요. 2026년 7월에는 태풍 경보가 풀린 뒤에도 높은 파도 경보가 7월 9일까지 이어졌고, 정전 복구도 덜 끝난 상태였어요. 2026년 10월 15일에도 외교부가 태풍 대비 공지를 내고 결항과 일정 변경까지 염두에 두라고 당부했어요. 그 뒤 실제 피해는 확인하지 못했어요.",
+          "advice": "출발 전과 여행 중에 항공사 안내와 괌 기상청 예보를 확인해요. 태풍이 지나간 직후에는 바다에 들어가지 말고 해안가와 절벽에서도 떨어져 있어요.",
+          "who": "7~12월 여행자",
+          "cover": "delay",
+          "dispute": "nodelay",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-10-15",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1344542/detail2?ntnCd=69",
+              "quote": "기상 악화에 따른 결항 및 일정 변경 가능성에도 대비해 주시기 바랍니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-07-07",
+              "url": "https://0404.go.kr/bbs/safetyNtc/ATC0000000048573/detail",
+              "quote": "태풍이 지나갔더라도 해상은 여전히 매우 위험한 상태입니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-11-13",
+              "url": "https://travel.gc.ca/destinations/guam",
+              "quote": "Typhoons usually occur between July and December."
+            }
+          ]
+        },
+        {
+          "title": "병원비와 현지 치료",
+          "what": "외국 병원에서는 현지 의료보험 혜택을 받지 못해 치료비 부담이 커질 수 있어요. 이 내용은 해외여행 전체에 대한 안내이고, 괌만의 금액은 아니에요. 괌의 의료 여건은 자료마다 평가가 달라요. 외교부는 7월 태풍 공지에서 다쳤을 때 치료받기가 쉽지 않을 수 있다고 알렸고, 캐나다 정부는 의료 시설이 좋고 이용하기 쉽다고 평가해요.",
+          "advice": "외교부 담당자는 해외 의료비와 구조 송환 비용 특약을 꼭 넣으라고 권해요. 진단서와 영수증은 귀국하기 전에 받아 둬요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": "medlimit",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-08-19",
+              "url": "https://0404.go.kr/bbs/bbsPst/MST0000000000039/ATC0000000048618/detail",
+              "quote": "네, 해외에서는 현지 의료보험이 적용되지 않아 갑자기 병원에 가게 되면 큰 치료비가 발생할 수 있습니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-07-05",
+              "url": "https://0404.go.kr/bbs/safetyNtc/ATC0000000048568/detail",
+              "quote": "괌은 의료환경이 매우 열악하여 부상이나 사고 발생시 상당한 어려움을 겪을 수 있습니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-11-13",
+              "url": "https://travel.gc.ca/destinations/guam",
+              "quote": "Medical services and facilities are very good and are widely available."
+            }
+          ]
+        },
+        {
+          "title": "뎅기열",
+          "what": "미국 질병통제예방센터(CDC)는 괌을 뎅기열이 '산발적이거나 불확실한' 지역으로 분류해요. 늘 유행하는 곳보다 낮은 분류예요. 캐나다 정부는 뎅기열 모기가 주로 낮에, 특히 해 뜰 무렵과 해 질 무렵에 문다고 설명해요.",
+          "advice": "드러난 피부에 모기 기피제를 바르고, 밝은색의 헐렁한 옷을 입어요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "미국 CDC",
+              "date": "2026-12-02",
+              "url": "https://www.cdc.gov/dengue/areas-with-risk/index.html",
+              "quote": "Evidence of at least 1 locally acquired dengue case during the last 10 years."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-11-13",
+              "url": "https://travel.gc.ca/destinations/guam",
+              "quote": "In this country, risk of dengue is sporadic."
+            }
+          ]
+        },
+        {
+          "title": "음식과 물로 옮는 감염병",
+          "what": "캐나다 정부는 괌에서 A형간염을 주의하라고 해요. 장티푸스는 대부분의 여행자에게 위험이 낮다고 봐요. 다만 어린아이, 고령자, 면역력이 약한 사람은 장티푸스에 걸리면 심하게 앓을 가능성이 더 커요.",
+          "advice": "손을 자주 씻고 안전하게 조리한 음식을 먹어요. 출발 전에 의료진과 예방접종을 상의해요.",
+          "who": "어린아이, 고령자, 면역력이 약한 사람(장티푸스)",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-11-13",
+              "url": "https://travel.gc.ca/destinations/guam",
+              "quote": "There is a risk of hepatitis A in this destination."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "canada",
+      "label": "캐나다",
+      "region": "americas",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/204/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "식당·관광지 소매치기와 여권 분실",
+          "what": "호텔 조식당과 커피숍이 가방 도난이 잦은 곳으로 꼽혀요. 오타와 바이워드 마켓, 몬트리올 다운타운과 올드 몬트리올도 소매치기 주의 지역이에요. 붐비는 버스·지하철, 정류장 벤치, 술자리 뒤 귀가길에 여권을 잃어버린 사례도 있어요. 밴쿠버 항목에는 동양계 여성을 노린 강도가 있다는 내용도 있는데, 발생 시기와 건수는 없어요.",
+          "advice": "자리를 잠깐 비울 때도 가방을 들고 가요. 심야와 새벽 외출은 줄여요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": "lost",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/204/detail",
+              "quote": "특히, 핸드폰, 태블릿, 카메라등은 범죄의 타겟이 되는 경우가 많으므로 각별한 주의를 요망합니다."
+            }
+          ]
+        },
+        {
+          "title": "주차한 차의 유리를 깨고 가져가는 절도",
+          "what": "밖에서 가방이 보이는 차가 표적이 돼요. 토론토 다운타운, 몬트리올 관광지 주변, 인적이 드문 주차 장소가 언급돼요. 외교부는 트렁크 보관을 권하지만, 같은 페이지에 트렁크에 둔 여권을 도난당한 사례도 있어요.",
+          "advice": "여권과 귀중품은 트렁크보다 몸에 지니는 편이 나아요. 관광버스에서 잠시 내릴 때도 직접 챙겨요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/204/detail",
+              "quote": "여권ㆍ귀중품이 들어 있는 가방은 차내에 두지 말고 눈에 띄지 않도록 트렁크에 보관하거나 직접 휴대해야 합니다."
+            }
+          ]
+        },
+        {
+          "title": "비싼 병원비와 보험 공백",
+          "what": "외교부와 영국 외무부 모두 치료비 부담이 크다고 안내해요. 두 곳 모두 금액은 적지 않았어요. 2016년 10월 31일에는 워킹홀리데이를 마치고 퀘벡시를 여행하던 한국인이 길을 건너다 차에 치여 의식을 잃었어요. 보험이 워킹홀리데이 종료와 함께 끝나 보험 처리를 받지 못했어요.",
+          "advice": "보험 기간이 귀국일까지 이어지는지 확인해요. 지병이 있거나 임신 중이면 현지 치료와 의료 이송 보장을 더 꼼꼼히 살펴요. 응급 상황에서는 911에 전화하고, 병원에 가게 되면 보험사에도 빨리 알려요.",
+          "who": "지병이 있거나 임신 중인 사람",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/204/detail",
+              "quote": "지역마다 병원과 응급실이 있으나 의료보험이 없는 경우, 치료비가 매우 비싸니 반드시 한국에서 출국 전, 여행자보험이나 캐나다 관광자 보험을 가입하시길 바랍니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-06-02",
+              "url": "https://www.gov.uk/foreign-travel-advice/canada/health",
+              "quote": "Medical treatment can be very expensive."
+            }
+          ]
+        },
+        {
+          "title": "렌터카 운전 중 교통사고",
+          "what": "서부에서는 밴프 같은 산악 도로의 운전 미숙 사고와 장거리 졸음운전 사고가 사례로 올라 있어요. 2009년 5월 10일에는 퀘벡시 근처 고속도로에서 한국인 유학생 7명이 탄 미니버스가 뒤집혀 1명이 숨졌어요. 렌터카 회사에 등록하지 않은 사람이 운전해 보험 처리가 안 됐어요. 오래된 사례예요.",
+          "advice": "운전할 사람은 모두 렌터카 계약에 등록해요. 몬트리올 섬에서는 빨간불에 우회전할 수 없어요. 시골길에서는 야생동물을 살펴요.",
+          "who": "렌터카를 운전하는 사람",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/204/detail",
+              "quote": "(유의사항) 사고시 렌트회사에 미등록된 자가 운전하여 보험처리가 불가능했던 사례로, 차량렌트시 운전자 모두 등록해야 함에 유의"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-06-02",
+              "url": "https://www.gov.uk/foreign-travel-advice/canada/safety-and-security",
+              "quote": "Take extra care when travelling on country roads and watch out for wild animals."
+            }
+          ]
+        },
+        {
+          "title": "겨울 폭설·한파와 도로 통제",
+          "what": "외교부는 12~3월 오타와·토론토 방문 때 동사와 교통사고를 주의하라고 해요. 오타와 기온은 영하 30℃ 아래로 내려가기도 해요. 앨버타주와 BC주 등에서는 눈보라와 눈사태로 고속도로가 자주 막혀요.",
+          "advice": "눈보라 예보가 있으면 운전을 미루고, 이동은 낮에 해요. 겨울용 타이어와 비상용품을 갖춰요. 외교부의 몬트리올 운전 안내에는 겨울용 타이어 의무 시작일이 12월 1일로 적혀 있어요.",
+          "who": "12~3월 오타와·토론토 방문",
+          "cover": null,
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/204/detail",
+              "quote": "운전 중 갑작스런 눈폭풍(Blizzard), 프리징레인(Freezing Rain)으로 시야확보 곤란한 경우 종종 발생"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-06-02",
+              "url": "https://www.gov.uk/foreign-travel-advice/canada/safety-and-security",
+              "quote": "In winter, highways are often closed because of snowstorms and avalanches in Alberta, British Columbia and other provinces."
+            }
+          ]
+        },
+        {
+          "title": "스키장 사고, 눈사태, 고산병",
+          "what": "눈사태 위험 지역으로는 앨버타주와 BC주 산악지대가 꼽혀요. 밴프와 레이크 루이스에서 스키나 하이킹을 할 때는 고산병도 고려해야 해요. 술에 취해 자신이나 남을 다치게 하면 보험금을 못 받을 수 있어요. 이 내용은 캐나다만이 아니라 모든 나라에 해당하는 겨울 스포츠 안내예요.",
+          "advice": "보험이 정규 코스 밖 스키, 대여 장비, 산악 구조를 보장하는지 봐요. 헬멧을 쓰지 않으면 보장에서 빠지는지도 확인해요. 매일 눈사태 예보를 보고, 닫힌 코스에는 들어가지 않아요. 충돌 사고가 나면 멈춰서 다친 사람을 돕고 연락처를 주고받아요.",
+          "who": "스키나 하이킹을 하는 사람",
+          "cover": "medical",
+          "dispute": "leisure",
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-06-02",
+              "url": "https://www.gov.uk/foreign-travel-advice/canada/safety-and-security",
+              "quote": "Avalanches can happen in mountainous regions, including Alberta and British Columbia."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-06-02",
+              "url": "https://www.gov.uk/foreign-travel-advice/canada/health",
+              "quote": "Altitude sickness is a risk in parts of Canada, including skiing and hiking destinations in the Canadian Rockies…"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-11-26",
+              "url": "https://www.gov.uk/guidance/winter-sports-stay-safe-on-the-slopes",
+              "quote": "Your insurance may not cover you if you injure yourself or someone else while intoxicated."
+            }
+          ]
+        },
+        {
+          "title": "산불과 연기",
+          "what": "BC·앨버타·서스캐처원주에서는 5~10월에 큰 산불이 잦고, 연기로 공기 질이 급격히 나빠져요. 2024년에는 재스퍼 국립공원 산불로 방문객 대피 명령이 내려졌어요. 이미 끝난 일이에요. 영국 외무부는 퀘벡·온타리오·노바스코샤주의 숲도 여름철 위험 지역으로 꼽아요.",
+          "advice": "출발 전과 여행 중에 주정부 재난 안내를 확인해요. 가까운 곳에 불이 나면 당국 안내에 따라 바로 대피해요.",
+          "who": "5~10월 BC·앨버타·서스캐처원주 방문",
+          "cover": null,
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/204/detail",
+              "quote": "서부 캐나다 여행 시, 현지 언론 및 현지 정부 기관 홈페이지를 지속 모니터링 하시어, 산불 발생지역 방문을 피하시기 바랍니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-06-02",
+              "url": "https://www.gov.uk/foreign-travel-advice/canada/safety-and-security",
+              "quote": "You should follow local warnings or news for details on the latest outbreaks."
+            }
+          ]
+        },
+        {
+          "title": "BC주 해안의 호우와 침수",
+          "what": "2026년 11월에 외교부 공지가 잇따랐어요. 11월 10일 공지는 밴쿠버 일대와 휘슬러의 호우특보를 다뤘고, 스쿼미시~휘슬러 구간과 하우사운드의 예상 강수량은 120~160mm였어요. 11월 25일 공지는 밴쿠버 등 남부 해안의 침수 경보였고, 위험 시기는 11월 25~26일 만조 때였어요. 둘 다 예보 기간이 지난 공지이고, 실제 피해 규모는 적혀 있지 않아요.",
+          "advice": "물에 잠긴 도로와 지하차도는 차로도 걸어서도 지나지 않아요. 경보가 나오면 해안 산책로와 하천변을 피하고, 출발 전에 도로 통제를 확인해요.",
+          "who": "",
+          "cover": null,
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-11-10",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1347623/detail2?ntnCd=204",
+              "quote": "하천 주변이 침수될 수 있으며, 폭우가 집중되는 곳에서는 산사태나 도로 유실로 통행이 어려워질 수 있습니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-11-25",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1347625/detail2?ntnCd=204",
+              "quote": "침수된 도로 및 지하차도에 차량 또는 도보로 진입 금지"
+            }
+          ]
+        },
+        {
+          "title": "홍역과 진드기 등 감염병",
+          "what": "세계보건기구(WHO)가 집계한 2025년 1월 1일~4월 12일 캐나다 홍역 환자는 1,069명이에요. 7개 주에서 나온 확진·추정 환자를 합친 수예요. 이 가운데 83%는 백신 미접종자 사이에서 퍼진 한 집단 발생과 관련돼요. 1년 8개월 전 자료라 지금 상황과 다를 수 있어요. 영국 외무부는 진드기를 비롯한 무는 벌레와 엠폭스도 건강 위험으로 들어요.",
+          "advice": "출국 전에 홍역 예방접종 기록을 확인해요.",
+          "who": "홍역 백신 미접종자",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "WHO",
+              "date": "2025-04-28",
+              "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2025-DON565",
+              "quote": "WHO advises international travellers to check and update their vaccination status against measles prior to departure."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-06-02",
+              "url": "https://www.gov.uk/foreign-travel-advice/canada/health",
+              "quote": "biting insects or ticks"
+            }
+          ]
+        },
+        {
+          "title": "하이킹·캠핑 중 야생동물",
+          "what": "새끼나 둥지가 가까이 있는 동물은 공격적으로 변할 수 있어요. 곰이 목격된 지역에서는 특히 조심해야 해요.",
+          "advice": "음식물과 쓰레기는 모두 되가져가요. 동물과 거리를 두고 공원 규정을 지켜요.",
+          "who": "하이킹·캠핑을 하는 사람",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-06-02",
+              "url": "https://www.gov.uk/foreign-travel-advice/canada/safety-and-security",
+              "quote": "take particular care if you’re in an area where bears have been sighted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "australia",
+      "label": "호주",
+      "region": "americas",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/255/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "물놀이 중 이안류와 상어",
+          "what": "시드니총영사관은 여름 성수기에 수난사고 위험이 커지고 있다고 봤어요. 일부 해안에서는 상어 출몰과 공격도 있었어요.",
+          "advice": "구조원이 있는 해변에서 빨간색·노란색 깃발 사이로만 들어가요. 이안류에 휩쓸리면 해변과 나란히 헤엄치거나, 떠서 손을 흔들어요. 이른 아침과 해 질 무렵에는 상어를 더 조심해요.",
+          "who": "여름 성수기에 물놀이를 하는 사람",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-10",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1335625/detail2?ntnCd=255",
+              "quote": "깃발이 없거나 입수가 통제된 해변에서는 물에 들어가지 않으시기 바랍니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-12-07",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1335624/detail2?ntnCd=255",
+              "quote": "또한, 이른 아침이나 해 질 무렵에는 상어의 활동 가능성이 높아질 수 있으므로 해양활동에 더욱 주의가 필요합니다."
+            }
+          ]
+        },
+        {
+          "title": "스노클링·다이빙·하이킹 사고",
+          "what": "영국 정부는 스노클링 중 사망 사례가 있었다고 적었어요. 숲이나 국립공원에서는 구조까지 몇 시간이 걸릴 수 있어요.",
+          "advice": "다이빙과 스노클링 전 건강 신고서에는 지병을 사실대로 적어요. 캐나다 정부는 헬기 구조와 의료 이송까지 보장하는 보험을 권해요.",
+          "who": "스노클링·다이빙·하이킹을 하는 사람",
+          "cover": "medical",
+          "dispute": "leisure",
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-21",
+              "url": "https://www.gov.uk/foreign-travel-advice/australia/safety-and-security",
+              "quote": "Snorkelling accidents can happen and have sometimes been fatal."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-14",
+              "url": "https://travel.gc.ca/destinations/australia",
+              "quote": "You must provide a medical declaration for diving or snorkelling."
+            }
+          ]
+        },
+        {
+          "title": "통행 방향이 반대인 도로에서 나는 교통사고",
+          "what": "한국과 호주는 운전 방향이 반대이고 신호 체계도 많이 달라요. 호주 경찰은 역주행과 운전 부주의를 일반적인 사고 원인으로 꼽아요.",
+          "advice": "도심 근교, 바닷가, 산길에서는 더 주의해서 운전해요. 현지 운전 학원에서 충분히 연습하고 차량 종합보험에 가입해요. 사고가 나면 차를 옮기기 전에 현장을 찍고, 목격자 연락처를 받아요.",
+          "who": "호주에서 운전하는 사람, 특히 워킹홀리데이 참가자와 유학생",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2025-07-21",
+              "url": "https://www.0404.go.kr/bbs/bbsPst/MST0000000000039/ATC0000000047507/detail",
+              "quote": "호주 경찰은 일반적인 교통사고 원인으로 역주행이나 운전 부주의 등을 언급하고 있는데요."
+            }
+          ]
+        },
+        {
+          "title": "렌터카 보험이 적용되지 않는 구역",
+          "what": "퀸즐랜드, 북부준주, 서호주 일부는 렌터카 약관상 운전금지구역일 수 있어요. 그곳에서 차에 문제가 생기면 '풀커버' 보험이 있어도 수리비를 물 수 있어요. 비포장도로도 보장에서 빠지는 일이 많아요.",
+          "advice": "출발 전에 약관의 금지구역과 비포장도로 조건을 확인해요. 경찰이 출동하지 않은 사고는 24시간 안에 경찰서에 접수하고 사건번호를 받아요.",
+          "who": "렌터카를 운전하는 사람",
+          "cover": null,
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/255/detail",
+              "quote": "차량 임차 약관에 운전금지구역이 명시되어 있음."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-21",
+              "url": "https://www.gov.uk/foreign-travel-advice/australia/safety-and-security",
+              "quote": "Hire car insurance often does not cover driving on unsurfaced roads."
+            }
+          ]
+        },
+        {
+          "title": "차량털이와 숙소 도난",
+          "what": "차 안에 보이게 둔 가방을 노린 도난이 잦아요. 외교부는 유학생이 식사하는 사이 차 유리가 깨지고 귀중품을 잃은 사례를 실었는데, 발생 날짜는 적혀 있지 않아요. 호스텔과 저가 호텔에서도 분실이 잦아요.",
+          "advice": "가방은 트렁크에 넣고, 숙소에서도 소지품을 따로 챙겨요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/255/detail",
+              "quote": "차량 유리창을 깨고 가방등을 흠쳐가는 소지품 도난사고가 빈발합니다."
+            }
+          ]
+        },
+        {
+          "title": "산불과 연기",
+          "what": "외교부가 2026-12-29에 산불 행동요령을 공지했어요. 불이 난 곳뿐 아니라 인근 지역도 연기와 불씨의 영향을 받을 수 있어요.",
+          "advice": "위험도가 'Extreme'이나 'Catastrophic'이면 소방당국 안내에 따라 미리 옮겨요. 여권과 보험증서는 바로 들고 나갈 수 있게 두고, 사본도 준비해요.",
+          "who": "호흡기 질환자, 어린이, 임산부, 노약자는 연기에 더 주의",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-29",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1335631/detail2?ntnCd=255",
+              "quote": "산불이 가까워지기 전에 안전한 지역으로 대피하는 것이 가장 중요합니다."
+            }
+          ]
+        },
+        {
+          "title": "사이클론과 홍수로 바뀌는 일정",
+          "what": "사이클론은 보통 11월부터 4월까지 생겨요. 퀸즐랜드, 북부준주, 서호주의 해안을 여행한다면 영향권에 들 수 있어요. 외교부는 침수된 도로를 건너다 인명피해가 난 일도 적었는데, 날짜는 없어요.",
+          "advice": "침수된 다리와 도로는 건너지 않아요. 여행을 줄이거나 취소할 가능성까지 계획에 넣고, 항공사 연락처를 챙겨요.",
+          "who": "11월부터 4월 사이에 퀸즐랜드, 북부준주, 서호주 해안을 여행하는 사람",
+          "cover": "delay",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/255/detail",
+              "quote": "퀸즈랜드 동북부지역 매년 열대사이클론 5-6회 발생"
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-14",
+              "url": "https://travel.gc.ca/destinations/australia",
+              "quote": "Cyclones usually occur from November to April."
+            }
+          ]
+        },
+        {
+          "title": "한국보다 높은 병원비",
+          "what": "외교부는 의료비가 한국보다 매우 높은 편이라며 보험 가입을 권해요. 캐나다 정부에 따르면 진료비는 그 자리에서 내는 것이 보통이에요. 영국 정부는 구급차와 의료 이송을 큰 비용이 드는 항목으로 꼽아요.",
+          "advice": "입원과 의료 이송이 보장되는지 확인해요. 병원으로 안내받으면 보험사에 빨리 연락해요.",
+          "who": "",
+          "cover": "medical",
+          "dispute": "medlimit",
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/255/detail",
+              "quote": "의료비는 한국과 비교해 매우 높은 편이므로 여행자 보험가입을 적극 권장합니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-14",
+              "url": "https://travel.gc.ca/destinations/australia",
+              "quote": "Payment is expected at time of service."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-12-21",
+              "url": "https://www.gov.uk/foreign-travel-advice/australia/health",
+              "quote": "Contact your insurance or medical assistance company quickly if you’re referred to a medical facility for treatment."
+            }
+          ]
+        },
+        {
+          "title": "밤늦은 시간의 폭행 피해",
+          "what": "2026년 12월에 외교부가 불특정인 대상 폭행 사건과 관련해 유의 공지를 냈어요. 공지에 지역 이름은 없어요. 시드니총영사관은 불꽃놀이 행사장, 유흥가, 야간 대중교통에서 시비에 주의하라고 했어요.",
+          "advice": "시비에는 대응하지 말고 자리를 떠요. 밤에는 일행과 함께 밝고 사람이 많은 길로 다녀요.",
+          "who": "밤에 불꽃놀이 행사장, 유흥가, 대중교통을 이용하는 사람",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-14",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1335626/detail2?ntnCd=255",
+              "quote": "최근 관할지역 내에서 불특정인을 대상으로 한 폭행 사건이 발생하는 등 신변안전 관련 우려가 제기되고 있습니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-12-10",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1335625/detail2?ntnCd=255",
+              "quote": "위험 상황이 발생하면 우선 현장에서 신속히 벗어나시고, 가능한 경우 즉시 000으로 신고하시기 바랍니다"
+            }
+          ]
+        },
+        {
+          "title": "모기가 옮기는 감염병",
+          "what": "뎅기열 위험은 계절과 지역에 따라 달라요. 일본뇌염은 대부분의 여행자에게 위험이 매우 낮지만, 30일 넘게 머물거나 시골에 오래 있으면 상대적으로 높아져요.",
+          "advice": "뎅기 모기는 주로 낮에, 특히 해 뜰 때와 해 질 때 물어요. 기피제를 바르고 헐렁한 옷으로 피부를 가려요.",
+          "who": "일본뇌염은 30일 넘게 머물거나 시골에 오래 있는 사람",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "2026-10-14",
+              "url": "https://travel.gc.ca/destinations/australia",
+              "quote": "In this country, dengue is a risk to travellers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "new-zealand",
+      "label": "뉴질랜드",
+      "region": "americas",
+      "advisory": "https://0404.go.kr/ntnSafetyInfo/25/detail",
+      "checkedAt": "2026-12-30",
+      "risks": [
+        {
+          "title": "렌터카 운전 중 교통사고",
+          "what": "렌터카를 몰던 관광객이 역주행해 상대 차 동승자가 숨진 사례가 있어요. 2026-10-01부터 자전거나 보행자를 앞지를 때 1.5m 이상 띄워야 해요. 제한속도 60km/h 이하 도로에서는 정류장을 떠나는 버스에 양보해야 해요.",
+          "advice": "차는 왼쪽으로 다니고, 회전교차로에서는 오른쪽 차를 먼저 보내요. 다친 사람이 있으면 바로 111에 신고해요. 가벼운 접촉사고도 24시간 안에 경찰에 알려요. 보험 처리에 경찰 사건번호가 필요할 수 있어요. 오래 운전할 때는 중간에 충분히 쉬어요.",
+          "who": "렌터카 운전",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/25/detail",
+              "quote": "뉴질랜드는 좌측통행. 차량 통행 방향 충분히 숙지 후 운전"
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-10-01",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1346689/detail2?ntnCd=25",
+              "quote": "동일 차로·동일 방향의 비자동차 도로 이용자 추월 시 최소 1.5m 이상의 간격 확보 필수"
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-12-16",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1346700/detail2?ntnCd=25",
+              "quote": "장시간 운전 시 충분한 휴식을 취하고, 과속 및 졸음운전을 삼가시기 바랍니다."
+            }
+          ]
+        },
+        {
+          "title": "운전하다 남에게 입힌 피해",
+          "what": "전신주나 펜스 같은 남의 재산을 망가뜨려도 신고 의무가 생겨요. '풀커버' 차량 보험에 들고도 약관 밖의 사고라서 비용 전부를 직접 낸 예가 있어요. 뉴질랜드 제도에서는 사고 피해자가 제3자에게 소송을 걸 권리가 인정되지 않아요.",
+          "advice": "재산 피해는 60시간 안에 신고해요. 차를 받기 전에 약관에서 보장되지 않는 경우를 확인해요. 상대 운전자와 면허증, 연락처, 차량 번호를 교환하고 사진을 남겨요.",
+          "who": "차량 운전",
+          "cover": "liability",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/25/detail",
+              "quote": "타인의 재산(예. 전신주, 펜스 등) 피해를 입혔을 경우에도 60시간 이내에 신고해야합니다."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-03-19",
+              "url": "https://www.gov.uk/foreign-travel-advice/new-zealand/safety-and-security",
+              "quote": "Accident victims do not have a legal right to sue a third party."
+            }
+          ]
+        },
+        {
+          "title": "차량 털이, 숙소 도난, 소매치기",
+          "what": "유명 관광지에 세워 둔 차의 유리를 깨고 지갑과 여권을 가져간 사례가 있어요. 숙소에 둔 휴대폰을 잠깐 외출한 사이 잃은 사례도 있어요. 영국 정부는 렌터카와 캠핑카가 표적이 되기 쉽다고 봐요. 캐나다 정부는 대도시에서 소매치기를 특히 조심하라고 해요.",
+          "advice": "밝은 곳에 주차하고 귀중품은 몸에 지녀요. 외교부는 트렁크 보관도 방법으로 들지만, 영국 정부는 보이지 않게 두더라도 차에 물건을 남기지 말라고 해요. 카드를 잃으면 바로 정지해요. 급하지 않은 경찰 신고는 105예요.",
+          "who": "",
+          "cover": "phone",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/25/detail",
+              "quote": "유명 관광지에 주차 후 여행하던 중 차량 유리창을 깨고 지갑, 여권 등의 귀중품을 절취."
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-03-19",
+              "url": "https://www.gov.uk/foreign-travel-advice/new-zealand/safety-and-security",
+              "quote": "Thieves may target unattended vehicles, especially hire cars and camper vans in major tourist areas."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/new-zealand",
+              "quote": "Petty crime, such as pickpocketing and purse snatching, occurs, especially in major cities."
+            }
+          ]
+        },
+        {
+          "title": "바다 수영과 보트 사고",
+          "what": "외교부는 2026년 11월 말, 여름을 앞두고 보트 침몰과 수영객 긴급구조가 이어진다고 알렸어요. 바다에서 수영하다 이안류에 휩쓸려 숨진 사례가 있어요.",
+          "advice": "안전요원이 있는 해변에서, 깃발 사이 구역에서만 수영해요. 이안류에 휩쓸리면 흐름의 약 45도 방향으로 움직여요. 보트나 낚시를 할 때는 모두 구명조끼를 입어요. 물가에서는 보호자가 어린이를 계속 지켜봐요.",
+          "who": "여름철 바다 수영·보트·낚시, 어린이는 보호자 감독 필요",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-11-30",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1346696/detail2?ntnCd=25",
+              "quote": "뉴질랜드의 본격적인 여름철을 앞두고 최근 보트 침몰, 해변 수영 중 긴급구조 등 수상 안전사고가 잇따르고 있습니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/25/detail",
+              "quote": "뉴질랜드 바다는 기상에 따라 파도가 매우 거센 편이며, 이안류가 자주 발생함"
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-12-16",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1346700/detail2?ntnCd=25",
+              "quote": "해변에서 수영할 경우 안전요원이 배치된 장소를 이용하고, 지정된 수영 구역 내에서 활동하시기 바랍니다."
+            }
+          ]
+        },
+        {
+          "title": "등산·트레킹 중 조난과 저체온증",
+          "what": "이름난 코스를 가벼운 옷차림으로 걷다가 실종된 뒤 저체온증으로 숨진 사례가 있어요. 외교부는 날씨가 빨리 바뀌고 지형이 험한 곳이 많다고 안내해요. 여름에는 자외선도 매우 강해요.",
+          "advice": "여름에도 보온 모자와 장갑, 방수 재킷을 챙기고 면 옷은 피해요. 물은 하루 2L 이상, 식량은 평소보다 50%쯤 넉넉히 준비해요. 조난신호기(PLB)를 지니고 일정을 가족에게 알려요. 되도록 두 명 이상 함께 가요. 자외선 차단제, 모자, 선글라스를 써요.",
+          "who": "등산·트레킹, 여름철 포함",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-10-05",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1346690/detail2?ntnCd=25",
+              "quote": "여름철에도 보온용 모자 및 장갑 준비 권장"
+            },
+            {
+              "publisher": "외교부",
+              "date": "",
+              "url": "https://0404.go.kr/ntnSafetyInfo/25/detail",
+              "quote": "유명 트래킹 코스에서 가벼운 옷차림으로 산행하던 중 실종."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-12-16",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1346700/detail2?ntnCd=25",
+              "quote": "뉴질랜드는 여름철 자외선이 매우 강하므로 외출 시 자외선 차단제를 사용하고 모자와 선글라스를 착용하시기 바랍니다."
+            }
+          ]
+        },
+        {
+          "title": "집라인·암벽등반 같은 모험 활동",
+          "what": "캐나다 정부는 업체 과실이 문제 된 큰 사고가 있었고, 안전 수준이 국제 기준에 못 미치는 곳도 있을 수 있다고 안내해요. 외교부 자료에서는 이 항목을 찾지 못했어요.",
+          "advice": "평판 좋은 업체의 숙련된 가이드를 구하고, 장비가 미덥지 않으면 이용하지 않아요. 하려는 활동이 여행자보험 보장에 들어가는지 먼저 확인해요.",
+          "who": "집라인·암벽등반 같은 모험 활동",
+          "cover": "medical",
+          "dispute": "leisure",
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/new-zealand",
+              "quote": "Serious accidents have occurred in New Zealand and some activity operators have been accused of negligence."
+            }
+          ]
+        },
+        {
+          "title": "폭우·강풍·산사태와 교통 차질",
+          "what": "2026-12-11~12에 웨스트랜드와 캔터베리 일부에 폭우·강풍 경보가 있었어요. 지금은 끝난 특보예요. 당시 캔터베리 고지대에는 시속 120~130km 돌풍이 예보됐어요. 캐나다 정부에 따르면 사이클론은 보통 11월에서 4월 사이에 와요. 홍수와 산사태가 나면 항공편도 영향을 받을 수 있어요.",
+          "advice": "출발 전에 기상특보와 도로 통제 상황을 확인해요. 비가 많이 올 때나 온 뒤에 이동하면 조심하고, 산사태가 잦은 곳에서는 더 주의해요. 재난 피해 지역은 피해요. 일정을 바꿀 경우에 대비해 항공사나 여행사 연락처를 챙겨요.",
+          "who": "사이클론은 보통 11월~4월",
+          "cover": "delay",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "외교부",
+              "date": "2026-12-11",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1346699/detail2?ntnCd=25",
+              "quote": "현재 뉴질랜드 북섬 중부와 남섬 서부를 중심으로 많은 비가 예보된 가운데, 중·남부 지역 전반에도 강한 돌풍이 불 전망입니다."
+            },
+            {
+              "publisher": "외교부",
+              "date": "2026-12-16",
+              "url": "https://0404.go.kr/bbs/safetyNtc/1346700/detail2?ntnCd=25",
+              "quote": "폭우, 홍수, 강풍 등 기상특보에 유의하고, 여행 전 최신 기상정보와 도로 통제 상황을 확인하시기 바랍니다."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/new-zealand",
+              "quote": "Disruptions to air services and to water and power supplies may also occur."
+            }
+          ]
+        },
+        {
+          "title": "병원비",
+          "what": "영국 정부는 상호 의료협정이 적용되지 않는 방문자라면 치료비 부담이 금세 커질 수 있다고 안내해요. 1년 전 자료예요. 다쳤을 때는 사고보상공사(ACC)가 현지 치료비를 보태지만, 여행이 늦어져 생긴 손해나 다른 나라에서 잃은 소득은 보상 밖이에요. 구체적인 금액은 찾지 못했어요.",
+          "advice": "입원과 의료 이송을 함께 보장하는 여행자보험을 골라요. 급하지 않은 증상은 무료 상담전화 Healthline(0800 611 116, 24시간)에 물어봐요. 응급이면 111이에요. 병원에 갈 때 여권을 가져가요.",
+          "who": "상호 의료협정이 적용되지 않는 방문자",
+          "cover": "medical",
+          "dispute": "medlimit",
+          "sources": [
+            {
+              "publisher": "영국 정부",
+              "date": "2025-12-30",
+              "url": "https://www.gov.uk/government/publications/new-zealand-list-of-medical-facilities-and-funeral-directors/new-zealand-medical-facilities",
+              "quote": "costs for treatment can be very high and bills can mount up quickly"
+            },
+            {
+              "publisher": "영국 정부",
+              "date": "2026-03-19",
+              "url": "https://www.gov.uk/foreign-travel-advice/new-zealand/safety-and-security",
+              "quote": "However, delayed travel or loss of income in a third country is not covered."
+            },
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/new-zealand",
+              "quote": "Make sure you get travel insurance that includes coverage for medical evacuation and hospital stays."
+            }
+          ]
+        },
+        {
+          "title": "독감·홍역 같은 호흡기 감염병",
+          "what": "남반구의 독감철은 보통 4월에서 10월 사이로, 한국이 있는 북반구(11월~4월)와 달라요. 캐나다 정부는 홍역 예방접종도 확인하라고 해요. 여러 나라에 공통으로 쓰는 안내에 가까워요. 뉴질랜드에서 지금 유행한다는 뜻은 아니에요.",
+          "advice": "독감 백신은 출발 2주 전까지 맞아요. 다만 북반구 백신은 남반구 독감에 일부만 효과가 있을 수 있어요. 홍역 접종 이력이 확실하지 않으면 의료진과 상의해요.",
+          "who": "독감철은 보통 4월~10월",
+          "cover": "medical",
+          "dispute": null,
+          "sources": [
+            {
+              "publisher": "캐나다 정부",
+              "date": "",
+              "url": "https://travel.gc.ca/destinations/new-zealand",
+              "quote": "In the Southern Hemisphere, the flu season usually runs between April and October."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
