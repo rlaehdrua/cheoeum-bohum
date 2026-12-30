@@ -1,0 +1,580 @@
+{
+  "_meta": {
+    "note": "약관 전문에서 AI가 뽑은 조건이에요. 근거 문장을 원문에서 찾고 다시 대조한 것만 있어요. 사람 검수는 아직이에요. scripts/analyze-terms.mjs 가 만들어요. 문서 정보는 clauses.json 의 _meta.documents 에 있어요.",
+    "model": "claude-opus-5-6"
+  },
+  "points": {
+    "axa": [
+      {
+        "cover": "phone",
+        "kind": "exclude",
+        "when": "all",
+        "text": "방치하거나 잃어버린 물건은 보상하지 않아요",
+        "article": "해외여행중휴대품손해(분실제외) 특별약관 제3조 제2항 제8호",
+        "page": 136
+      },
+      {
+        "cover": "phone",
+        "kind": "limit",
+        "when": "all",
+        "text": "휴대품은 1개(1조·1쌍)당 20만원까지만 보상해요",
+        "article": "해외여행중휴대품손해(분실제외) 특별약관 제6조 제4항",
+        "page": 136
+      },
+      {
+        "cover": "phone",
+        "kind": "limit",
+        "when": "all",
+        "text": "사고 1회마다 증권에 적힌 자기부담금을 빼고 보상해요",
+        "article": "해외여행중휴대품손해(분실제외) 특별약관 제6조 제1항",
+        "page": 136
+      },
+      {
+        "cover": "phone",
+        "kind": "exclude",
+        "when": "all",
+        "text": "통화·신용카드·항공권·여권은 휴대품 보상에서 빠져요",
+        "article": "해외여행중휴대품손해(분실제외) 특별약관 제2조 제2항 제1호",
+        "page": 135
+      },
+      {
+        "cover": "phone",
+        "kind": "exclude",
+        "when": "all",
+        "text": "기능에 지장 없는 단순 외관 손상은 보상하지 않아요",
+        "article": "해외여행중휴대품손해(분실제외) 특별약관 제3조 제2항 제6호",
+        "page": 136
+      },
+      {
+        "cover": "phone",
+        "kind": "plus",
+        "when": "all",
+        "text": "수리하면 사고 직전 상태로 되돌리는 비용을 손해액으로 봐요",
+        "article": "해외여행중휴대품손해(분실제외) 특별약관 제6조 제2항",
+        "page": 136
+      },
+      {
+        "cover": "medical",
+        "kind": "limit",
+        "when": "all",
+        "text": "해외 상해·질병 한도는 가입 때 각각 고른 금액이에요",
+        "article": "기본형 해외여행 실손의료보험 특별약관 제5조 제1항",
+        "page": 49
+      },
+      {
+        "cover": "medical",
+        "kind": "plus",
+        "when": "all",
+        "text": "해외 병원비는 가입금액 한도에서 실제 낸 돈 전액을 보상해요",
+        "article": "기본형 해외여행 실손의료보험 특별약관 제3조 (1)상해의료비 해외 제1항",
+        "page": 44
+      },
+      {
+        "cover": "medical",
+        "kind": "exclude",
+        "when": "leisure",
+        "text": "다른 약정 없으면 직업·직무·동호회 스쿠버 등 사고는 보상 안 해요",
+        "article": "기본형 해외여행 실손의료보험 특별약관 제4조 (1)상해의료비 해외 제2항",
+        "page": 45
+      },
+      {
+        "cover": "medical",
+        "kind": "plus",
+        "when": "all",
+        "text": "치료 중 보험이 끝나도 종료일부터 180일까지 보상해요",
+        "article": "기본형 해외여행 실손의료보험 특별약관 제3조 (2)질병의료비 해외 제2항",
+        "page": 44
+      },
+      {
+        "cover": "medical",
+        "kind": "limit",
+        "when": "all",
+        "text": "해외 척추지압·침술 치료비는 상해·질병당 1,000달러까지 보상해요",
+        "article": "기본형 해외여행 실손의료보험 특별약관 제3조 (1)상해의료비 해외 제4항",
+        "page": 44
+      },
+      {
+        "cover": "delay",
+        "kind": "limit",
+        "when": "all",
+        "text": "4시간 이상 지연·취소·탑승거부로 4시간 내 대체편 없으면 보상해요",
+        "article": "항공기및수하물지연보상 특별약관 제1조 제2호",
+        "page": 144
+      },
+      {
+        "cover": "delay",
+        "kind": "exclude",
+        "when": "all",
+        "text": "숙박·입장권 취소 수수료 같은 간접 손해는 보상하지 않아요",
+        "article": "항공기및수하물지연보상 특별약관 제3조 제8호",
+        "page": 144
+      },
+      {
+        "cover": "delay",
+        "kind": "plus",
+        "when": "all",
+        "text": "지연 때 식사·전화비와 숙박이 필요하면 숙박·교통비도 보상해요",
+        "article": "항공기및수하물지연보상 특별약관 제2조 제1호",
+        "page": 144
+      },
+      {
+        "cover": "delay",
+        "kind": "plus",
+        "when": "all",
+        "text": "위탁수하물이 6시간 안에 안 오면 비상 의복·필수품비를 보상해요",
+        "article": "항공기및수하물지연보상 특별약관 제1조 제3호",
+        "page": 144
+      },
+      {
+        "cover": "delay",
+        "kind": "exclude",
+        "when": "all",
+        "text": "대체 항공편에 탄 뒤에 생긴 비용은 보상하지 않아요",
+        "article": "항공기및수하물지연보상 특별약관 제3조 제9호",
+        "page": 144
+      },
+      {
+        "cover": "delay",
+        "kind": "limit",
+        "when": "all",
+        "text": "손실·24시간 미도착 수하물은 도착 120시간 내 의복·필수품비 보상",
+        "article": "항공기및수하물지연보상 특별약관 제2조 제3호",
+        "page": 144
+      },
+      {
+        "cover": "liability",
+        "kind": "exclude",
+        "when": "all",
+        "text": "동력 차량·선박을 쓰다 생긴 배상은 보상하지 않아요",
+        "article": "해외여행중배상책임 특별약관 제4조 제2항 제8호",
+        "page": 130
+      },
+      {
+        "cover": "liability",
+        "kind": "exclude",
+        "when": "all",
+        "text": "쓰거나 관리하던 남의 물건 손해는 호텔 객실·비품 외엔 보상 안 해요",
+        "article": "해외여행중배상책임 특별약관 제4조 제1항 제4호",
+        "page": 129
+      },
+      {
+        "cover": "liability",
+        "kind": "plus",
+        "when": "all",
+        "text": "호텔 객실과 객실 안 물건에 끼친 손해는 제외하지 않아요",
+        "article": "해외여행중배상책임 특별약관 제4조 제1항 제4호",
+        "page": 129
+      },
+      {
+        "cover": "liability",
+        "kind": "limit",
+        "when": "all",
+        "text": "자기부담금을 약정했다면 배상금 중 초과한 부분만 보상해요",
+        "article": "해외여행중배상책임 특별약관 제8조 제1항 제1호",
+        "page": 131
+      },
+      {
+        "cover": "liability",
+        "kind": "exclude",
+        "when": "all",
+        "text": "함께 살거나 함께 여행하는 친족에 대한 배상은 보상하지 않아요",
+        "article": "해외여행중배상책임 특별약관 제4조 제2항 제5호",
+        "page": 130
+      },
+      {
+        "cover": "liability",
+        "kind": "limit",
+        "when": "all",
+        "text": "한 번 보상하면 그만큼 남은 기간의 한도가 줄어요",
+        "article": "해외여행중배상책임 특별약관 제8조 제2항",
+        "page": 131
+      },
+      {
+        "cover": "repat",
+        "kind": "limit",
+        "when": "all",
+        "text": "상해·질병 입원은 7일 이상 계속 입원해야 구조·이송비를 보상해요",
+        "article": "해외여행중중대사고구조송환비용(7일이상) 특별약관 제1조 제1항 제3호",
+        "page": 140
+      },
+      {
+        "cover": "repat",
+        "kind": "limit",
+        "when": "all",
+        "text": "보험기간을 통틀어 이 특약의 가입금액까지만 보상해요",
+        "article": "해외여행중중대사고구조송환비용(7일이상) 특별약관 제6조",
+        "page": 141
+      },
+      {
+        "cover": "repat",
+        "kind": "limit",
+        "when": "all",
+        "text": "구원자 숙박비는 2명분, 1명당 7박까지 보상해요",
+        "article": "해외여행중중대사고구조송환비용(7일이상) 특별약관 제2조 제3호",
+        "page": 140
+      },
+      {
+        "cover": "repat",
+        "kind": "plus",
+        "when": "all",
+        "text": "이송 때 통상액을 넘는 운임과 의사·간호사 호송비를 보상해요",
+        "article": "해외여행중중대사고구조송환비용(7일이상) 특별약관 제2조 제4호",
+        "page": 140
+      },
+      {
+        "cover": "repat",
+        "kind": "limit",
+        "when": "all",
+        "text": "현지 교통비·통신비·유해처리비 등은 10만원까지 보상해요",
+        "article": "해외여행중중대사고구조송환비용(7일이상) 특별약관 제2조 제5호",
+        "page": 140
+      },
+      {
+        "cover": "repat",
+        "kind": "plus",
+        "when": "leisure",
+        "text": "산악등반 중 조난된 경우의 수색·구조비도 보상해요",
+        "article": "해외여행중중대사고구조송환비용(7일이상) 특별약관 제1조 제1항 제1호",
+        "page": 140
+      },
+      {
+        "cover": "domestic",
+        "kind": "limit",
+        "when": "silson",
+        "text": "다른 실손보험과 겹치면 각 계약이 비례로 나눠 보상해요",
+        "article": "기본형 해외여행 실손의료보험 특별약관 제32조 제1항",
+        "page": 66
+      },
+      {
+        "cover": "domestic",
+        "kind": "exclude",
+        "when": "all",
+        "text": "국내 비급여는 기본형에서 빠져 특약을 따로 들어야 해요",
+        "article": "기본형 해외여행 실손의료보험 특별약관 제4조의2 제1항",
+        "page": 49
+      },
+      {
+        "cover": "domestic",
+        "kind": "limit",
+        "when": "all",
+        "text": "종합병원 아닌 급여 통원은 1만원·20% 등 중 큰 금액을 빼요",
+        "article": "기본형 해외여행 실손의료보험 특별약관 제3조 <붙임2> 제1항 <표1>",
+        "page": 73
+      },
+      {
+        "cover": "domestic",
+        "kind": "limit",
+        "when": "all",
+        "text": "국내 급여 입원비는 본인부담금의 80%를 보상해요",
+        "article": "기본형 해외여행 실손의료보험 특별약관 제3조 <붙임3> 제1항",
+        "page": 77
+      },
+      {
+        "cover": "domestic",
+        "kind": "limit",
+        "when": "all",
+        "text": "비중증 비급여 입원 50% 보상, 종합병원 아니면 1회 300만원까지",
+        "article": "해외여행 실손의료보험 특별약관2 제3조 (1)상해비급여 제1항",
+        "page": 109
+      },
+      {
+        "cover": "domestic",
+        "kind": "limit",
+        "when": "all",
+        "text": "1년 미만은 종료 30일 내 첫 치료부터 180일·통원 90회 보상",
+        "article": "기본형 해외여행 실손의료보험 특별약관 제3조 (1)상해의료비 국내(급여) 제1항",
+        "page": 44
+      }
+    ],
+    "kakaopay": [
+      {
+        "cover": "phone",
+        "kind": "exclude",
+        "when": "all",
+        "text": "방치하거나 분실한 물건은 보상하지 않아요",
+        "article": "해외여행중 휴대물품손해(분실제외/1개당 20만원 한도) 특별약관 제4조",
+        "page": 124
+      },
+      {
+        "cover": "phone",
+        "kind": "limit",
+        "when": "all",
+        "text": "휴대품은 1개(1조·1쌍)당 20만원까지만 보상해요",
+        "article": "해외여행중 휴대물품손해(분실제외/1개당 20만원 한도) 특별약관 제3조",
+        "page": 124
+      },
+      {
+        "cover": "phone",
+        "kind": "limit",
+        "when": "all",
+        "text": "사고 1회마다 증권에 적힌 자기부담금을 빼고 보상해요",
+        "article": "해외여행중 휴대물품손해(분실제외/1개당 20만원 한도) 특별약관 제3조",
+        "page": 123
+      },
+      {
+        "cover": "phone",
+        "kind": "exclude",
+        "when": "all",
+        "text": "기능에 지장 없는 외관상 손해는 보상하지 않아요",
+        "article": "해외여행중 휴대물품손해(분실제외/1개당 20만원 한도) 특별약관 제4조",
+        "page": 124
+      },
+      {
+        "cover": "phone",
+        "kind": "exclude",
+        "when": "all",
+        "text": "현금·신용카드·항공권·여권은 보상 대상에서 빠져요",
+        "article": "해외여행중 휴대물품손해(분실제외/1개당 20만원 한도) 특별약관 제1조",
+        "page": 123
+      },
+      {
+        "cover": "phone",
+        "kind": "exclude",
+        "when": "leisure",
+        "text": "산악등반이나 탐험에 필요한 용구는 보상 대상이 아니에요",
+        "article": "해외여행중 휴대물품손해(분실제외/1개당 20만원 한도) 특별약관 제1조",
+        "page": 123
+      },
+      {
+        "cover": "medical",
+        "kind": "plus",
+        "when": "all",
+        "text": "해외 병원비는 가입금액 안에서 실제 부담액 전액을 보상해요",
+        "article": "기본형 해외여행 실손의료비 특별약관 제3조",
+        "page": 43
+      },
+      {
+        "cover": "medical",
+        "kind": "exclude",
+        "when": "leisure",
+        "text": "직업·직무·동호회 목적의 스쿠버·패러글라이딩 부상은 빠져요",
+        "article": "기본형 해외여행 실손의료비 특별약관 제4조",
+        "page": 45
+      },
+      {
+        "cover": "medical",
+        "kind": "exclude",
+        "when": "all",
+        "text": "질병 해외의료비는 치아보철·틀니·임플란트를 보상하지 않아요",
+        "article": "기본형 해외여행 실손의료비 특별약관 제4조",
+        "page": 49
+      },
+      {
+        "cover": "medical",
+        "kind": "plus",
+        "when": "long",
+        "text": "치료 중 보험이 끝나도 종료일부터 180일까지 보상해요",
+        "article": "기본형 해외여행 실손의료비 특별약관 제3조",
+        "page": 43
+      },
+      {
+        "cover": "medical",
+        "kind": "limit",
+        "when": "all",
+        "text": "해외 척추지압·침은 상해·질병 하나당 1,000달러까지 보상해요",
+        "article": "기본형 해외여행 실손의료비 특별약관 제3조",
+        "page": 43
+      },
+      {
+        "cover": "medical",
+        "kind": "plus",
+        "when": "leisure",
+        "text": "특수운동 특약은 기본형·비급여 실손을 함께 들면 치료비도 줘요",
+        "article": "특수운동중 상해위험 특별약관 제1조",
+        "page": 153
+      },
+      {
+        "cover": "delay",
+        "kind": "limit",
+        "when": "all",
+        "text": "항공편이 4시간 이상 지연 출발하면 추가 비용을 보상해요",
+        "article": "해외여행중 항공기/수하물 지연비용 특별약관 제1조",
+        "page": 137
+      },
+      {
+        "cover": "delay",
+        "kind": "limit",
+        "when": "all",
+        "text": "따로 산 항공권으로 환승하면 연결항공편으로 보지 않아요",
+        "article": "해외여행중 항공기/수하물 지연비용 특별약관 제1조",
+        "page": 137
+      },
+      {
+        "cover": "delay",
+        "kind": "plus",
+        "when": "all",
+        "text": "결항 뒤 4시간 안에 대체편을 못 받으면 추가 비용을 보상해요",
+        "article": "해외여행중 항공기/수하물 지연비용 특별약관 제1조",
+        "page": 137
+      },
+      {
+        "cover": "delay",
+        "kind": "limit",
+        "when": "all",
+        "text": "국내 출국 지연 특약은 공항 내 식음료·편의시설 실비만 보상해요",
+        "article": "국내공항 출국 항공기 지연 손해 특별약관 제1조",
+        "page": 141
+      },
+      {
+        "cover": "delay",
+        "kind": "exclude",
+        "when": "all",
+        "text": "국내 출국 지연 특약은 지연 없이 바로 결항되면 보상 안 해요",
+        "article": "국내공항 출국 항공기 지연 손해 특별약관 제2조",
+        "page": 142
+      },
+      {
+        "cover": "delay",
+        "kind": "plus",
+        "when": "all",
+        "text": "국내 출국 지연 특약은 증권에 적힌 지연시간부터 보상해요",
+        "article": "국내공항 출국 항공기 지연 손해 특별약관 제1조",
+        "page": 141
+      },
+      {
+        "cover": "liability",
+        "kind": "exclude",
+        "when": "all",
+        "text": "차량(인력 제외)·선박·항공기 사용 중 배상책임은 보상 안 해요",
+        "article": "해외여행중 배상책임 특별약관 제4조",
+        "page": 118
+      },
+      {
+        "cover": "liability",
+        "kind": "exclude",
+        "when": "all",
+        "text": "쓰거나 관리하던 남의 물건은 호텔 객실·객실 내 물건만 보상해요",
+        "article": "해외여행중 배상책임 특별약관 제4조",
+        "page": 117
+      },
+      {
+        "cover": "liability",
+        "kind": "limit",
+        "when": "all",
+        "text": "배상금은 한도 안에서 약정한 자기부담금 초과분만 보상해요",
+        "article": "해외여행중 배상책임 특별약관 제8조",
+        "page": 119
+      },
+      {
+        "cover": "liability",
+        "kind": "plus",
+        "when": "all",
+        "text": "호텔 객실이나 객실 안 물건에 끼친 손해는 보상해요",
+        "article": "해외여행중 배상책임 특별약관 제4조",
+        "page": 117
+      },
+      {
+        "cover": "liability",
+        "kind": "exclude",
+        "when": "all",
+        "text": "함께 살거나 함께 여행하는 친족에 대한 배상은 빠져요",
+        "article": "해외여행중 배상책임 특별약관 제4조",
+        "page": 117
+      },
+      {
+        "cover": "liability",
+        "kind": "limit",
+        "when": "all",
+        "text": "정당한 이유 없이 회사 동의 없이 합의하면 늘어난 손해는 빼요",
+        "article": "해외여행중 배상책임 특별약관 제11조",
+        "page": 121
+      },
+      {
+        "cover": "repat",
+        "kind": "limit",
+        "when": "all",
+        "text": "입원은 가입 때 고른 4·7·14일 이상 계속돼야 보상해요",
+        "article": "해외여행중 중대사고 구조/송환비용 특별약관 제1조",
+        "page": 128
+      },
+      {
+        "cover": "repat",
+        "kind": "limit",
+        "when": "all",
+        "text": "자기부담은 없음, 10만원 공제 후 10%나 20% 중에 골라요",
+        "article": "해외여행중 중대사고 구조/송환비용 특별약관 제6조",
+        "page": 130
+      },
+      {
+        "cover": "repat",
+        "kind": "plus",
+        "when": "all",
+        "text": "법정상속인(대리인 포함) 2명까지 현지 왕복교통비를 줘요",
+        "article": "해외여행중 중대사고 구조/송환비용 특별약관 제2조",
+        "page": 129
+      },
+      {
+        "cover": "repat",
+        "kind": "limit",
+        "when": "all",
+        "text": "이송비에서 본인의 일반실 기준 교통비·운임은 빼요",
+        "article": "해외여행중 중대사고 구조/송환비용 특별약관 제2조",
+        "page": 129
+      },
+      {
+        "cover": "repat",
+        "kind": "plus",
+        "when": "all",
+        "text": "구원자 숙박비는 2명까지, 1명당 14박을 한도로 보상해요",
+        "article": "해외여행중 중대사고 구조/송환비용 특별약관 제2조",
+        "page": 129
+      },
+      {
+        "cover": "repat",
+        "kind": "plus",
+        "when": "leisure",
+        "text": "산악등반 중 조난된 경우에도 구조송환비용을 보상해요",
+        "article": "해외여행중 중대사고 구조/송환비용 특별약관 제1조",
+        "page": 128
+      },
+      {
+        "cover": "domestic",
+        "kind": "limit",
+        "when": "silson",
+        "text": "다른 실손보험이 있으면 계약별로 나눈 비례분담액을 받아요",
+        "article": "기본형 해외여행 실손의료비 특별약관 제32조",
+        "page": 69
+      },
+      {
+        "cover": "domestic",
+        "kind": "exclude",
+        "when": "all",
+        "text": "국내 비급여는 기본형에서 빠지고 비급여 특약에서 보상해요",
+        "article": "기본형 해외여행 실손의료비 특별약관 제4조의2",
+        "page": 49
+      },
+      {
+        "cover": "domestic",
+        "kind": "limit",
+        "when": "all",
+        "text": "급여 통원은 1만~2만원과 20% 중 큰 금액을 빼고 보상해요",
+        "article": "기본형 해외여행 실손의료비 특별약관 제3조(붙임 2)",
+        "page": 79
+      },
+      {
+        "cover": "domestic",
+        "kind": "limit",
+        "when": "all",
+        "text": "국내 급여 입원비는 본인부담금의 80%를 보상해요",
+        "article": "기본형 해외여행 실손의료비 특별약관 제3조(붙임 2)",
+        "page": 78
+      },
+      {
+        "cover": "domestic",
+        "kind": "limit",
+        "when": "all",
+        "text": "1년 미만은 종료 후 30일 내 첫 치료부터 180일·통원 90회까지",
+        "article": "기본형 해외여행 실손의료비 특별약관 제3조",
+        "page": 43
+      },
+      {
+        "cover": "domestic",
+        "kind": "limit",
+        "when": "all",
+        "text": "비급여 입원비 70%, 병실료 50%(하루 평균 10만원까지) 보상",
+        "article": "비급여 해외여행 실손의료비 특별약관 제3조",
+        "page": 92
+      }
+    ]
+  }
+}

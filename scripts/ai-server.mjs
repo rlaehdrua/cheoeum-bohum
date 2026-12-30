@@ -6,19 +6,20 @@ import http from 'node:http';
 
 import Anthropic from '@anthropic-ai/sdk';
 
-import { AI_LIMIT, analyze, simulate } from './lib/ai.mjs';
+import { AI_LIMIT, analyze, recommend, simulate } from './lib/ai.mjs';
 import { BudgetError } from './lib/budget.mjs';
 
 const HOST = '127.0.0.1';
 const PORT = Number(process.env.AI_PORT ?? 8788);
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
-const MAX_BODY = 30000;
+const MAX_BODY = 60000;
 const MAX_TEXT = 1000;
 const MAX_TURNS = 7; // 설명 1 + 질문·대답 3번
 
 const short = (v, max = MAX_TEXT) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
 const ROUTES = {
   '/ai/analyze': { run: analyze, ok: (b) => short(b.text) },
+  '/ai/recommend': { run: recommend, ok: (b) => short(b.context, 15000) },
   '/ai/simulate': {
     run: simulate,
     ok: (b) =>

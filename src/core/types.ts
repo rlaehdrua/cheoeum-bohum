@@ -165,6 +165,19 @@ export interface TravelCosts {
   countries: Record<string, TravelCost[]>;
 }
 
+/** 약관 전문에서 뽑은 조건 하나. data/terms-points.json (scripts/analyze-terms.mjs) */
+export interface TermsPoint {
+  cover: PriorityKey;
+  /** plus 유리한 조건, limit 줄거나 까다로운 조건, exclude 보상하지 않는 것 */
+  kind: 'plus' | 'limit' | 'exclude';
+  /** 특히 누구에게 중요한지 */
+  when: 'all' | 'long' | 'silson' | 'leisure';
+  text: string;
+  article: string;
+  /** 약관 PDF 쪽수 */
+  page: number;
+}
+
 export interface Labeled<K extends string> {
   key: K;
   label: string;
@@ -281,6 +294,15 @@ export interface Config {
     /** 휴대품 1개당 한도, 만 원 (AXA·카카오페이 약관) */
     itemCap: number;
   };
+  /** 상품 1개 추천 */
+  recommend: {
+    /** 보장을 얼마나 중요하게 볼지: 고른 보장, 여행지 위험과 이어지는 보장, 해외 의료비, 나머지 */
+    weights: { chosen: number; risk: number; medical: number; base: number };
+    /** 이 일수를 넘으면 오래 머무는 여행의 약관 조건을 봐요 */
+    longDays: number;
+    /** 상품 안내에서 확인한 가입 나이 (상품 id → 만 나이) */
+    minAge: Record<string, number | undefined>;
+  };
   premium: {
     regionFactor: Record<RegionKey, number>;
     dayIntercept: number;
@@ -308,6 +330,8 @@ export interface Dataset {
   /** 위험 정보가 있는 여행지 */
   countries: Country[];
   costs: TravelCosts;
+  /** 상품 id → 약관에서 뽑은 조건. 약관 전문을 읽은 상품만 있어요. */
+  terms: Record<string, TermsPoint[] | undefined>;
   /** 묶음 → id → 짧은 요지 */
   briefs: Record<string, Record<string, Record<string, string>>>;
   priorities: Priority[];

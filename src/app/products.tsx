@@ -1,4 +1,4 @@
-// ② 상품 고르기: 순위 없이 모든 상품을 보여주고, 내 조건과 안 맞는 점을 알려줘요. 분쟁 사례는 상품을 누르면 나와요.
+// ② 상품 고르기: 내 조건에 맞는 상품 1개를 먼저 추천하고, 나머지도 순위 없이 모두 보여줘요. 내 조건과 안 맞는 점을 알려줘요. 분쟁 사례는 상품을 누르면 나와요.
 import { router, Stack } from 'expo-router';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
@@ -8,6 +8,7 @@ import { Badge, Card, OutlineButton, Screen, T, WarnLine } from '@/ui/components
 import { CompanyName } from '@/ui/company-name';
 import { CoverageCheck } from '@/ui/coverage';
 import { useWide } from '@/ui/layout';
+import { Recommend } from '@/ui/recommend';
 import { color, radius } from '@/ui/theme';
 
 function ProductCard({ entry, style }: { entry: ProductEntry; style?: StyleProp<ViewStyle> }) {
@@ -139,12 +140,12 @@ export default function Products() {
   const intro = (
     <View style={{ gap: 6 }}>
       <T w="bold" size={wide ? 20 : 22} accessibilityRole="header">
-        어떤 상품이 궁금해요?
+        내 조건으로 골라 봤어요
       </T>
       <T size={13} c={color.textSub} lh={1.5}>
         {chosen.length
-          ? `${chosen.map((p) => p.short).join('·')} 보장이 큰 순서예요. ‘예시’ 값은 빼고 정했어요.`
-          : '순위가 아니에요. 챙길 보장을 고르면 그 순서로 보여드려요.'}
+          ? `${chosen.map((p) => p.short).join('·')} 보장을 가장 크게 보고 골랐어요.`
+          : '챙길 보장을 고르면 더 잘 맞게 골라 드려요.'}
       </T>
     </View>
   );
@@ -153,6 +154,14 @@ export default function Products() {
     <ProductCard key={e.product.id} entry={e} style={wide ? s.gridItem : undefined} />
   ));
 
+  const others = (
+    <T w="bold" size={15} accessibilityRole="header">
+      모든 상품{' '}
+      <T size={13} c={color.textMuted}>
+        {chosen.length ? '고른 보장이 큰 순서' : '순위가 아니에요'}
+      </T>
+    </T>
+  );
   const notes = <UpdateNote />;
   const guide = (
     <View style={{ gap: 10 }}>
@@ -176,14 +185,20 @@ export default function Products() {
               {guide}
               {notes}
             </View>
-            <View style={[{ flex: 1 }, s.grid]}>{list}</View>
+            <View style={{ flex: 1, gap: 16 }}>
+              <Recommend />
+              {others}
+              <View style={s.grid}>{list}</View>
+            </View>
           </View>
         </Screen>
       ) : (
         <Screen>
           {intro}
           {summary}
+          <Recommend />
           {guide}
+          {others}
           <View style={{ gap: 10 }}>{list}</View>
           {notes}
         </Screen>

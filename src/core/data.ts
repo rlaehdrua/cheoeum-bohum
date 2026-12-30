@@ -6,6 +6,7 @@ import realCasesJson from '../../data/real-cases.json';
 import realProductsJson from '../../data/real-products.json';
 import rulesJson from '../../data/rules.json';
 import taxonomyJson from '../../data/taxonomy.json';
+import termsJson from '../../data/terms-points.json';
 import costsJson from '../../data/travel-costs.json';
 import risksJson from '../../data/travel-risks.json';
 import { toProducts } from './products';
@@ -25,6 +26,7 @@ export const appData: Dataset = {
   regions: taxonomyJson.regions as Dataset['regions'],
   countries: risksJson.countries as Dataset['countries'],
   costs: costsJson as unknown as Dataset['costs'],
+  terms: termsJson.points as unknown as Dataset['terms'],
   briefs: briefsJson as unknown as Dataset['briefs'],
   priorities: taxonomyJson.priorities as Dataset['priorities'],
   tiers: taxonomyJson.tiers as Dataset['tiers'],

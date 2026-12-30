@@ -1,4 +1,4 @@
-// 참고 보험료, 내 조건과 안 맞는 점, 상품 고르기 목록을 만들어요. 순위는 매기지 않아요.
+// 참고 보험료, 내 조건과 안 맞는 점, 상품 고르기 목록을 만들어요. 순위는 매기지 않아요. 1개 추천은 recommend.ts 가 해요.
 import { buildDisputes, buildWarnings } from './disputes';
 import { deductText, ESTIMATE_NOTE, man, UNKNOWN, won } from './format';
 import type { Config, Dataset, PricedProduct, Priority, PriorityMatch, Product, ProductEntry, ProductFactKey, ProductsFile, RealProduct, UserInput } from './types';

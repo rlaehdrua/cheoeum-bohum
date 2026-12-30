@@ -11,3 +11,4 @@ export * from './clauses';
 export * from './risks';
 export * from './coverage';
 export * from './briefs';
+export * from './recommend';

@@ -46,4 +46,5 @@ async function post(path: string, body: unknown): Promise<unknown> {
 
 export const askAnalyze = (text: string) => post('/ai/analyze', { text });
 export const askSimulate = (context: string, transcript: Line[]) => post('/ai/simulate', { context, transcript });
+export const askRecommend = (context: string) => post('/ai/recommend', { context });
 export const errorText = (e: unknown) => (e instanceof Error ? e.message : 'AI 답을 받지 못했어요.');

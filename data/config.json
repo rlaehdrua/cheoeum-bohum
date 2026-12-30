@@ -27,6 +27,19 @@
       "days": 7
     }
   },
+  "recommend": {
+    "weights": {
+      "chosen": 8,
+      "risk": 1,
+      "medical": 2,
+      "base": 1
+    },
+    "longDays": 30,
+    "minAge": {
+      "axa": 19,
+      "hanwha": 19
+    }
+  },
   "coverage": {
     "itemCap": 20
   }
