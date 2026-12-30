@@ -21,6 +21,7 @@ const FACT_LABEL: Partial<Record<ProductFactKey, string>> = {
   medical: '해외 의료비 한도',
   baggage: '휴대품 한도',
   deduct: '자기부담금',
+  liability: '배상책임 한도',
   delay: '항공 지연 한도',
   repat: '의료 후송 한도',
   domestic: '국내 의료비 보장',
