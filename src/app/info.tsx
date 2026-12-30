@@ -64,7 +64,7 @@ export default function Info() {
           ))}
         </ChipRow>
         <T size={13} c={color.textSub} lh={1.5}>
-          나라를 고르면 그곳에서 조심할 위험을 알려드려요. 목록에 없으면 고르지 않아도 돼요.
+          나라를 고르면 실제 병원비와 견줘 드려요.
         </T>
         <ChipRow>
           {data.countries
@@ -80,7 +80,7 @@ export default function Info() {
         </ChipRow>
         {country ? (
           <OutlineButton
-            label={`${country.label}에서 조심할 위험 ${country.risks.length}가지 보기`}
+            label={`${country.label} 위험 ${country.risks.length}가지 보기`}
             onPress={() => router.push(`/risks/${country.key}`)}
           />
         ) : null}
@@ -135,23 +135,23 @@ export default function Info() {
         }}
       />
       <T size={14} c={color.textSub} lh={1.5}>
-        알려주신 내용으로 챙기고 싶은 보장이 큰 상품부터 보여드리고, 내 여행에서 특히 조심할 분쟁 사례를 표시해요.
+        나라와 기간만 골라도 돼요.
       </T>
       {/* AI 서버가 켜져 있을 때만 나와요. */}
       <SituationCard />
       {wide ? (
         <>
-          <Card style={{ padding: 24, gap: 24 }}>{priorities}</Card>
           <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 20 }}>
             <Card style={{ flex: 1, padding: 24, gap: 24 }}>{basics}</Card>
             <Card style={{ flex: 1, padding: 24, gap: 24 }}>{extras}</Card>
           </View>
+          <Card style={{ padding: 24, gap: 24 }}>{priorities}</Card>
         </>
       ) : (
         <>
-          {priorities}
           {basics}
           {extras}
+          {priorities}
         </>
       )}
     </Screen>

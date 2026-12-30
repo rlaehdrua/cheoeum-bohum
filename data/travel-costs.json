@@ -1,0 +1,2108 @@
+{
+  "_meta": {
+    "note": "실제로 든 금액이에요. AI가 찾고, 인용문이 원문에 있는지 프로그램으로 대조하고, 다른 호출에서 원문과 견준 것만 넣었어요. 사람 검수는 아직이에요. scripts/build-costs.mjs 가 만들어요. min·max 는 만 원이에요.",
+    "ratesAt": "2026-12-30",
+    "rateSource": "https://open.er-api.com/v6/latest/KRW",
+    "checkedAt": "2026-12-30"
+  },
+  "common": [
+    {
+      "cover": "phone",
+      "scale": "common",
+      "situation": "갤럭시 S26 화면 수리",
+      "min": 28,
+      "max": 28,
+      "original": "209 USD",
+      "per": "item",
+      "kind": "price_list",
+      "year": "2026",
+      "source": {
+        "publisher": "삼성전자 미국 법인",
+        "date": "2026-12-16",
+        "url": "https://www.samsung.com/us/support/repair-cost/",
+        "quote": "| Galaxy S26       | $209.00       | -                         | $99.00  | $119.00 | $99.00     |"
+      }
+    },
+    {
+      "cover": "phone",
+      "scale": "common",
+      "situation": "아이폰 18 프로 화면 수리",
+      "min": 50,
+      "max": 56,
+      "original": "499,000~559,000 KRW",
+      "per": "item",
+      "kind": "official_estimate",
+      "year": "2026",
+      "source": {
+        "publisher": "카카오페이손해보험",
+        "date": "2026-10-26",
+        "url": "https://kakaopayinscorp.co.kr/blog/iphone-18-pro-repair-cost",
+        "quote": "| 화면 손상         | 499,000원      | 559,000원          |"
+      }
+    },
+    {
+      "cover": "phone",
+      "scale": "common",
+      "situation": "아이폰 듀오 안쪽 화면 교체",
+      "min": 165,
+      "max": 165,
+      "original": "1,649,000 KRW",
+      "per": "item",
+      "kind": "official_estimate",
+      "year": "2026",
+      "source": {
+        "publisher": "세계일보",
+        "date": "2026-10-18",
+        "url": "https://www.segye.com/newsView/20261016509468",
+        "quote": "애플이 공개한 국내 보증 제외 예상 수리비를 보면 7.6인치 내부 디스플레이를 교체하는 데 164만9000원이 든다."
+      }
+    },
+    {
+      "cover": "delay",
+      "scale": "common",
+      "situation": "환승 놓쳐 묵은 공항 호텔",
+      "min": 15,
+      "max": 15,
+      "original": "104 EUR",
+      "per": "item",
+      "kind": "actual_case",
+      "year": "2026",
+      "source": {
+        "publisher": "포브스",
+        "date": "2026-12-29",
+        "url": "https://www.forbes.com/sites/jillschildhouse/2026/12/29/flight-delayed-you-could-be-entitled-to-more-money-than-you-think/",
+        "quote": "With approximately 12 hours to spend in Frankfurt before my rebooked flight, I paid €104 for an airport hotel room to get some rest."
+      }
+    },
+    {
+      "cover": "delay",
+      "scale": "common",
+      "situation": "결항 직후 잡은 호텔",
+      "min": 40,
+      "max": 40,
+      "original": "300 USD",
+      "per": "item",
+      "kind": "actual_case",
+      "year": "2026",
+      "source": {
+        "publisher": "ABC7 뉴스",
+        "date": "2026-11-14",
+        "url": "https://abc7news.com/post/heres-how-faas-national-ground-stop-is-affecting-bay-area-travel-san-jose-francisco-oakland-airports-impacted/20039048/",
+        "quote": "One Wisconsin couple told ABC7 News they booked a hotel room for $300 after their flight was canceled, only to see rates jump to $700 minutes later."
+      }
+    },
+    {
+      "cover": "delay",
+      "scale": "serious",
+      "situation": "왕복편 차질 숙박·식사·이동",
+      "min": 69,
+      "max": 69,
+      "original": "519.61 USD",
+      "per": "total",
+      "kind": "actual_case",
+      "year": "2026",
+      "source": {
+        "publisher": "포브스",
+        "date": "2026-12-29",
+        "url": "https://www.forbes.com/sites/jillschildhouse/2026/12/29/flight-delayed-you-could-be-entitled-to-more-money-than-you-think/",
+        "quote": "Another hotel stay, two Uber rides and several meals brought my total out-of-pocket expenses for the round-trip journey to $519.61."
+      }
+    },
+    {
+      "cover": "delay",
+      "scale": "serious",
+      "situation": "결항으로 사흘 묵은 호텔비",
+      "min": 120,
+      "max": 120,
+      "original": "900 USD",
+      "per": "total",
+      "kind": "actual_case",
+      "year": "2026",
+      "source": {
+        "publisher": "CBS 마이애미",
+        "date": "2026-11-16",
+        "url": "https://www.cbsnews.com/miami/news/stranded-south-florida-travelers-face-mounting-hotel-bills-after-nationwide-ground-stop/",
+        "quote": "Becky Bo spent $900 on hotel accommodations after her Friday flight was disrupted, and she finally departed Monday."
+      }
+    },
+    {
+      "cover": "delay",
+      "scale": "serious",
+      "situation": "거듭된 결항에 쓴 호텔비",
+      "min": 133,
+      "max": 133,
+      "original": "1,000 USD",
+      "per": "total",
+      "kind": "actual_case",
+      "year": "2026",
+      "source": {
+        "publisher": "NBC 5 댈러스",
+        "date": "2026-11-17",
+        "url": "https://www.nbcdfw.com/news/nbc-5-responds/who-pays-expenses-when-a-traveler-is-stranded/4107552/",
+        "quote": "Anderson estimated she spent nearly $1,000 on hotel rooms while trying to get home."
+      }
+    },
+    {
+      "cover": "liability",
+      "scale": "common",
+      "situation": "일행 옷 오염 세탁비",
+      "min": 2,
+      "max": 2,
+      "original": "1,995 JPY",
+      "per": "total",
+      "kind": "actual_case",
+      "year": "",
+      "source": {
+        "publisher": "대학생협보험서비스",
+        "date": "",
+        "url": "https://hoken.univcoop.or.jp/travel/case.html",
+        "quote": "賠償責任保険金：1,995円"
+      }
+    },
+    {
+      "cover": "liability",
+      "scale": "common",
+      "situation": "편의점 와인 파손 합의금",
+      "min": 137,
+      "max": 137,
+      "original": "35,000 THB",
+      "per": "total",
+      "kind": "actual_case",
+      "year": "2025",
+      "source": {
+        "publisher": "카오솟 잉글리시",
+        "date": "2025-04-30",
+        "url": "https://www.khaosodenglish.com/news/2025/04/30/drunk-belgian-tourist-pays-1050-after-wine-bottles-smashing/",
+        "quote": "After regaining sobriety, Mustafa agreed to pay 35,000 baht in compensation to the store."
+      }
+    },
+    {
+      "cover": "liability",
+      "scale": "common",
+      "situation": "남의 카메라·노트북 파손",
+      "min": 139,
+      "max": 139,
+      "original": "170,000 JPY",
+      "per": "total",
+      "kind": "actual_case",
+      "year": "",
+      "source": {
+        "publisher": "미쓰이스미토모해상",
+        "date": "",
+        "url": "https://mitsui-hoken.net/travel/jikorei.html",
+        "quote": "| フードコートで食事をしようと思って店内を歩いていたところ、机の上においてある他の旅行客のデジタルカメラとパソコンを誤って落として壊してしまった。                   | 約17万円 |"
+      }
+    },
+    {
+      "cover": "liability",
+      "scale": "common",
+      "situation": "호텔 객실 바닥 침수 배상",
+      "min": 164,
+      "max": 164,
+      "original": "200,000 JPY",
+      "per": "total",
+      "kind": "actual_case",
+      "year": "",
+      "source": {
+        "publisher": "미쓰이스미토모해상",
+        "date": "",
+        "url": "https://mitsui-hoken.net/travel/jikorei.html",
+        "quote": "| お風呂の湯船にお湯を溜めていたが、そのことを忘れて、ホテルのロビーにコーヒーを飲みに行き、帰ってきたら部屋の中まで水浸しとなっていた。ホテルから床の修理代等の損害賠償を請求された。 | 約20万円 |"
+      }
+    },
+    {
+      "cover": "liability",
+      "scale": "serious",
+      "situation": "호텔 욕조 물 넘침 배상",
+      "min": 7201,
+      "max": 7201,
+      "original": "8,800,000 JPY",
+      "per": "total",
+      "kind": "actual_case",
+      "year": "",
+      "source": {
+        "publisher": "미쓰이스미토모해상",
+        "date": "",
+        "url": "https://www.ms-travel-ins.com/case/",
+        "quote": "| 出張先のホテルでバスタブから水を溢れさせてしまい、ホテルに水濡れによる損害を与えてしまった。 | 約880万円   |"
+      }
+    },
+    {
+      "cover": "liability",
+      "scale": "serious",
+      "situation": "호텔 여러 객실 침수 배상",
+      "min": 24551,
+      "max": 24551,
+      "original": "30,000,000 JPY",
+      "per": "total",
+      "kind": "actual_case",
+      "year": "",
+      "source": {
+        "publisher": "도쿄해상일동",
+        "date": "",
+        "url": "https://www.tmn-hoken.jp/case/",
+        "quote": "保険金支払額：約3,000万円"
+      }
+    }
+  ],
+  "countries": {
+    "japan": [
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "기흉·골절 수술과 귀국 이송",
+        "min": 6138,
+        "max": 6138,
+        "original": "7,500,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "",
+        "source": {
+          "publisher": "도쿄도 보건의료국",
+          "date": "2023-01-01",
+          "url": "https://www.hokeniryo.metro.tokyo.lg.jp/iryo/iryo_hoken/medical_info/insurance",
+          "quote": "手術+入院+移送 750万円 手術および19日間入院、付添医師を手配し、民間機(ビジネスクラス)にてアメリカへ帰国した場合"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "뇌경색 긴급 수술과 입원",
+        "min": 8058,
+        "max": 8058,
+        "original": "2,000,000 TWD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2026",
+        "source": {
+          "publisher": "자유시보",
+          "date": "2026-09-10",
+          "url": "https://ent.ltn.com.tw/news/breakingnews/5569066",
+          "quote": "她表示雖然早被院方告知醫療費相當高，但是看到完整帳單時真正嚇了一跳，換算台幣快200萬元"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "심근경색 수술과 귀국 이송",
+        "min": 8184,
+        "max": 8184,
+        "original": "10,000,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "",
+        "source": {
+          "publisher": "도쿄도 보건의료국",
+          "date": "2023-01-01",
+          "url": "https://www.hokeniryo.metro.tokyo.lg.jp/iryo/iryo_hoken/medical_info/insurance",
+          "quote": "手術＋入院＋移送費 1,000万円 手術及び45日間入院、付添医師を手配し、民間機（ビジネスクラス）にてシンガポールへ帰国した場合"
+        }
+      },
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "폐렴 환자 에어앰뷸런스 이송",
+        "min": 12000,
+        "max": 12000,
+        "original": "120,000,000 KRW",
+        "per": "item",
+        "kind": "price_list",
+        "year": "2024",
+        "source": {
+          "publisher": "대전MBC",
+          "date": "2024-10-04",
+          "url": "https://tjmbc.co.kr/NewsArticle/342086",
+          "quote": "에어 앰뷸런스 타려고 하면 1억 2천만 원을 현금으로 다 줘야 하거든요."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "뇌동맥류 파열 10일 입원",
+        "min": 24174,
+        "max": 24174,
+        "original": "6,000,000 TWD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2025",
+        "source": {
+          "publisher": "경제일보",
+          "date": "2026-10-18",
+          "url": "https://money.udn.com/money/story/5648/9822876",
+          "quote": "隨著住院時間拉長，在住院約10天時，醫療費已累積至約600萬元，不得不安排醫療專機返台，醫療加後送費用合計超過800萬元。"
+        }
+      }
+    ],
+    "vietnam": [
+      {
+        "cover": "medical",
+        "scale": "common",
+        "situation": "발목 부상 치료",
+        "min": 32,
+        "max": 32,
+        "original": "39,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2022",
+        "source": {
+          "publisher": "에이치에스손해보험",
+          "date": "2022-08",
+          "url": "https://www.hs-sonpo.co.jp/travel/place/vietnam.php",
+          "quote": "発生した費用約39,000円"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "common",
+        "situation": "바이러스성 위장염 치료",
+        "min": 45,
+        "max": 45,
+        "original": "55,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "",
+        "source": {
+          "publisher": "에이치에스손해보험",
+          "date": "2025-09",
+          "url": "https://smartnet-tokyo6c.com/asia/a-vientnam.html",
+          "quote": "治療費用<br>（約55,000円）"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "손목 골절 수술과 입원",
+        "min": 1047,
+        "max": 1047,
+        "original": "1,280,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "",
+        "source": {
+          "publisher": "에이치에스손해보험",
+          "date": "2025-09",
+          "url": "https://smartnet-tokyo6c.com/asia/a-vientnam.html",
+          "quote": "治療費用<br>（約1,280,000円）"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "지프 사고 치료와 귀국 지원",
+        "min": 3334,
+        "max": 3334,
+        "original": "650,000,000 VND",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2025",
+        "source": {
+          "publisher": "아세안데일리뉴스",
+          "date": "2025-03-15",
+          "url": "https://www.aseandaily.co.kr/news/articleView.html?idxno=1007162",
+          "quote": "현지 치료 비용과 한국 귀국 시 의료지원 비용 등으로 약 6억 5천만 동(약 3,500만 원)이 소요된 것으로 전해졌다."
+        }
+      },
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "허리뼈 골절 입원과 이송",
+        "min": 3642,
+        "max": 3642,
+        "original": "4,450,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2019",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2019/",
+          "quote": "| ベトナム    | 道路を横断中、車両にはねられ救急車で搬送。腰椎圧迫骨折と診断され8日間入院。医師・看護師が付き添い医療搬送。           | 445万円 |"
+        }
+      },
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "뇌출혈 환자 항공 이송",
+        "min": 12000,
+        "max": 12000,
+        "original": "120,000,000 KRW",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2021",
+        "source": {
+          "publisher": "서울신문",
+          "date": "2021-12-19",
+          "url": "https://www.seoul.co.kr/news/economy/industry/2021/12/19/20211219500033",
+          "quote": "물론 약 1억 2000만원에 달하는 에어앰뷸런스 이용료 또한 회사가 지불하기로 했다."
+        }
+      }
+    ],
+    "thailand": [
+      {
+        "cover": "medical",
+        "scale": "common",
+        "situation": "감기·독감 진료",
+        "min": 17,
+        "max": 17,
+        "original": "120 EUR",
+        "per": "visit",
+        "kind": "statistic",
+        "year": "",
+        "source": {
+          "publisher": "겐키",
+          "date": "2026-11-26",
+          "url": "https://genki.world/guide/health/how-much-does-it-cost-to-be-sick-in-thailand",
+          "quote": "A doctor's visit for a cold, flu or sore throat in Thailand bills about €120 (฿4,470)."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "맹장 수술과 3일 입원",
+        "min": 716,
+        "max": 859,
+        "original": "875,000~1,050,000 JPY",
+        "per": "total",
+        "kind": "official_estimate",
+        "year": "2021",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/data/world/da_bangkok.html",
+          "quote": "| 4  | 虫垂炎手術の治療費              | ①総費用：875,000円～1,050,000円<br>②平均入院日数：3日 | ①600,000円<br>②4日間                             |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "복강경 맹장 수술과 2박 입원",
+        "min": 882,
+        "max": 882,
+        "original": "225,000 THB",
+        "per": "total",
+        "kind": "price_list",
+        "year": "2026",
+        "source": {
+          "publisher": "방콕병원",
+          "date": "",
+          "url": "https://www.bangkokhospital.com/en/bangkok/package/surgery-package",
+          "quote": "| Laparoscope Appendectomy                                       | 2                          | 225,000          |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "자전거 사고 다리 골절 수술",
+        "min": 3830,
+        "max": 3830,
+        "original": "4,680,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2022",
+        "source": {
+          "publisher": "SBI손해보험",
+          "date": "2026-03",
+          "url": "https://www.sbisonpo.co.jp/travel/example/003.html",
+          "quote": "| タイ        | 自転車で走行中に転倒し受診。バンコクに移動し受診したところ、脛骨骨幹遠位部および腓骨頸部の閉鎖性骨折と診断され15日間入院・手術。家族が駆けつける。 | 468万円   |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "오토바이 사고 어깨 수술·입원",
+        "min": 4059,
+        "max": 4059,
+        "original": "4,960,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2024",
+          "quote": "| タイ     | 雨天にバイクで走行中に転倒し受診。肩鎖関節脱臼・靭帯断裂と診断され4日間入院・手術。                                                | 496万円   |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "폐렴 입원과 의료진 동행 이송",
+        "min": 5213,
+        "max": 5213,
+        "original": "6,370,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2019",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2019/",
+          "quote": "| タイ      | 発熱し受診。肺炎と診断され12日間入院。家族が駆けつける。医師・看護師が付き添い医療搬送。                    | 637万円 |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "뇌졸중 입원·수술과 이송",
+        "min": 12455,
+        "max": 12455,
+        "original": "15,220,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2022",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2022/",
+          "quote": "| タイ   | 昼食後にめまいを訴え動けなくなり受診。急性虚血性脳卒中と診断され40日間入院・手術。家族が駆けつける。医師・看護師が付き添い医療搬送。        | 1,522万円 |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "오토바이 사고 보험 청구",
+        "min": 17240,
+        "max": 17240,
+        "original": "101,374 GBP",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2025",
+        "source": {
+          "publisher": "인슈어런스 비즈니스 UK",
+          "date": "2026-06-16",
+          "url": "https://www.insurancebusinessmag.com/uk/news/travel/medical-emergencies-dominate-travel-insurance-claims-data-reveals-578986.aspx",
+          "quote": "A motorcycle accident in Thailand came to £101,374."
+        }
+      }
+    ],
+    "philippines": [
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "맹장 수술",
+        "min": 269,
+        "max": 269,
+        "original": "130,000 PHP",
+        "per": "item",
+        "kind": "price_list",
+        "year": "",
+        "source": {
+          "publisher": "캐피톨 대학교 의료센터",
+          "date": "2025-06-26",
+          "url": "https://www.cumc.com.ph/all-services/operating-room-complex/",
+          "quote": "| APPENDECTOMY                          | 130,000.00             |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "발목 골절 수술",
+        "min": 372,
+        "max": 372,
+        "original": "180,000 PHP",
+        "per": "item",
+        "kind": "price_list",
+        "year": "",
+        "source": {
+          "publisher": "캐피톨 대학교 의료센터",
+          "date": "2025-06-26",
+          "url": "https://www.cumc.com.ph/all-services/operating-room-complex/",
+          "quote": "| ORIEF ANKLE                           | 180,000.00             |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "머리뼈를 여는 수술",
+        "min": 1034,
+        "max": 1034,
+        "original": "500,000 PHP",
+        "per": "item",
+        "kind": "price_list",
+        "year": "",
+        "source": {
+          "publisher": "캐피톨 대학교 의료센터",
+          "date": "2025-06-26",
+          "url": "https://www.cumc.com.ph/all-services/operating-room-complex/",
+          "quote": "| CRANIECTOMY                           | 500,000.00             |"
+        }
+      },
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "미국으로 의료 이송",
+        "min": 1332,
+        "max": 1332,
+        "original": "10,000 USD",
+        "per": "total",
+        "kind": "official_estimate",
+        "year": "",
+        "source": {
+          "publisher": "주필리핀 미국대사관",
+          "date": "2021-06-09",
+          "url": "https://ph.usembassy.gov/medical-assistance/",
+          "quote": "Medical evacuation from the Philippines can easily cost $10,000 and up, depending on your location and medical condition."
+        }
+      }
+    ],
+    "taiwan": [
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "병세 악화로 1개월 남짓 입원",
+        "min": 2864,
+        "max": 2864,
+        "original": "3,500,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2020",
+        "source": {
+          "publisher": "일본대만교류협회 타이베이사무소",
+          "date": "2021-02-19",
+          "url": "https://www.hhbt.co.jp/visa/1201/",
+          "quote": "また、邦人が自身の体調不良に対し医療費がかさむことを心配して病院の受診をためらっていたところ、病状が悪化し、救急搬送されて入院したという事案（１か月余りの入院費・治療費は約３５０万円）を把握しています。"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "수술 포함 약 1개월 입원",
+        "min": 4092,
+        "max": 4092,
+        "original": "5,000,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2020",
+        "source": {
+          "publisher": "일본대만교류협회 타이베이사무소",
+          "date": "2021-02-19",
+          "url": "https://www.hhbt.co.jp/visa/1201/",
+          "quote": "台湾を訪れた邦人（特に高齢者）が滞在中に体調を崩して病院に入院し、高額な医療費（例：手術を伴う１か月程度の入院で約５００万円）を支払うことになった事案が見受けられます。"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "심근경색 입원·수술과 의료 이송",
+        "min": 26948,
+        "max": 26948,
+        "original": "32,930,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "제이아이상해화재보험",
+          "date": "2026-07-06",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2024/",
+          "quote": "| 台湾     | 息苦しさを訴え救急車で搬送。心筋梗塞・肺水腫と診断され86日間入院・手術。家族が駆けつける。医師・看護師が付き添い医療搬送。                            | 3,293万円 |"
+        }
+      }
+    ],
+    "hong-kong": [
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "맹장염 치료",
+        "min": 3127,
+        "max": 3127,
+        "original": "420,000 ZAR",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024~2025",
+        "source": {
+          "publisher": "비브리프",
+          "date": "2026-08-17",
+          "url": "https://www.bbrief.co.za/2026/08/17/travel-insurance-when-a-holiday-turns-into-a-hospital-bill/",
+          "quote": "Another appendicitis case in Hong Kong resulted in a claim of over R420,000, with the hospital account alone accounting for R339,400."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "패혈성 쇼크 입원 치료와 이송",
+        "min": 21416,
+        "max": 21416,
+        "original": "26,170,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2018",
+        "source": {
+          "publisher": "트래블뉴스",
+          "date": "2019-08-17",
+          "url": "https://www.travelnews.co.jp/news/tourist/201908170830356047.html",
+          "quote": "〇風邪の症状で受診。その数日後、全身の痛みのため救急車で搬送。敗血症性ショックと診断され19 日間入院。家族が駆けつける。医師が付き添い医療搬送〈香港〉２６１７万円"
+        }
+      },
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "중증 아기 에어앰뷸런스 이송",
+        "min": 34014,
+        "max": 42517,
+        "original": "200,000~250,000 GBP",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2026",
+        "source": {
+          "publisher": "메디컬 데일리 유케이",
+          "date": "2026-11-04",
+          "url": "https://www.medicaldaily.co.uk/british-baby-medical-flight-home-hong-kong-1760019",
+          "quote": "The charity is trying to raise £200,000 to fly Sofia and Matthew home, though costs have been reported as high as £250,000."
+        }
+      }
+    ],
+    "malaysia": [
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "복강경 맹장 수술",
+        "min": 576,
+        "max": 576,
+        "original": "18,000 MYR",
+        "per": "total",
+        "kind": "price_list",
+        "year": "",
+        "source": {
+          "publisher": "프린스코트 메디컬센터",
+          "date": "",
+          "url": "https://www.ihhmalaysia-international.com/princecourt-medicalcentre",
+          "quote": "Appendicectomy - Laparoscopic start from  \n18,000"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "가벼운 탈장 수술과 1박 입원",
+        "min": 603,
+        "max": 603,
+        "original": "18,837.55 MYR",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "코드블루",
+          "date": "2024-09-03",
+          "url": "https://codeblue.galencentre.org/2024/09/malaysian-private-hospital-costs-unsustainable-cheapest-prices-in-asean-aphm/",
+          "quote": "disclosed his 13-page hospital bill of RM18,837.55 from a major private hospital in Kuala Lumpur for a minor hernia procedure last May, involving an overnight hospital stay"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "심장 스텐트 1개 확장술",
+        "min": 704,
+        "max": 704,
+        "original": "22,000 MYR",
+        "per": "total",
+        "kind": "price_list",
+        "year": "",
+        "source": {
+          "publisher": "프린스코트 메디컬센터",
+          "date": "",
+          "url": "https://www.ihhmalaysia-international.com/princecourt-medicalcentre",
+          "quote": "Angioplasty start from  \n22,000 (1 stent)"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "합병증 없는 심장 우회 수술",
+        "min": 2241,
+        "max": 2561,
+        "original": "70,000~80,000 MYR",
+        "per": "total",
+        "kind": "official_estimate",
+        "year": "",
+        "source": {
+          "publisher": "코드블루",
+          "date": "2024-09-03",
+          "url": "https://codeblue.galencentre.org/2024/09/malaysian-private-hospital-costs-unsustainable-cheapest-prices-in-asean-aphm/",
+          "quote": "the total hospital bill for a CABG (without complications) in Malaysian private hospitals is between about RM70,000 and RM80,000 on average."
+        }
+      }
+    ],
+    "indonesia": [
+      {
+        "cover": "medical",
+        "scale": "common",
+        "situation": "아이 발열 진료와 약 처방",
+        "min": 10,
+        "max": 10,
+        "original": "100,000 KRW",
+        "per": "visit",
+        "kind": "actual_case",
+        "year": "",
+        "source": {
+          "publisher": "이데일리",
+          "date": "2023-07-20",
+          "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01689206635676488",
+          "quote": "현지에서는 간단한 의사 진찰과 약처방만으로도 10만원 가량의 비용이 발생했다."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "맹장염 수술과 폐렴 치료",
+        "min": 2411,
+        "max": 2411,
+        "original": "17,000 EUR",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024~2026",
+        "source": {
+          "publisher": "겐키",
+          "date": "2026-12-16",
+          "url": "https://genki.world/guide/health/how-much-does-it-cost-to-be-sick-in-bali",
+          "quote": "| Appendicitis surgery followed by pneumonia | about €17,000 | about Rp340 million |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "스쿠터 사고 눈 주위 골절 수술",
+        "min": 3030,
+        "max": 3030,
+        "original": "35,000 AUD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2020",
+        "source": {
+          "publisher": "더 발리 선",
+          "date": "2020-03-05",
+          "url": "https://thebalisun.com/australian-mans-35000-bali-hospital-bill-not-covered-by-insurance-because-scooter-engine-was-too-big/",
+          "quote": "The family of a young NSW man say they were left to pay a $35,000 hospital bill after he had a scooter accident in Bali and the Commonwealth Bank rejected his insurance claim."
+        }
+      }
+    ],
+    "mongolia": [
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "전세기 이용 본국 이송",
+        "min": 12275,
+        "max": 12275,
+        "original": "15,000,000 JPY",
+        "per": "total",
+        "kind": "official_estimate",
+        "year": "2019",
+        "source": {
+          "publisher": "주몽골 일본대사관",
+          "date": "2019-10-08",
+          "url": "https://www.tokutenryoko.com/news/passage/6191",
+          "quote": "定期航空便を利用した場合でも数百万、特にチャーター機利用の場合は、容態や為替レートにも左右されますが、一般的に1,500万円以上の費用が見込まれます。"
+        }
+      },
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "중증 환자 의료 전용기 이송",
+        "min": 24551,
+        "max": 24551,
+        "original": "30,000,000 JPY",
+        "per": "total",
+        "kind": "official_estimate",
+        "year": "2024",
+        "source": {
+          "publisher": "일본 외무성",
+          "date": "2024-10-01",
+          "url": "https://www.mofa.go.jp/mofaj/toko/medi/asia/mongolia.html",
+          "quote": "重症疾患や手術が必要となり、日本へ医療専用機で緊急移送する際には、3000万円以上の経費が発生することがありますので、渡航前に緊急移送も対応する海外旅行傷害保険への加入を推奨します。"
+        }
+      }
+    ],
+    "laos": [],
+    "turkiye": [
+      {
+        "cover": "medical",
+        "scale": "common",
+        "situation": "설사 진찰·수액·약",
+        "min": 40,
+        "max": 54,
+        "original": "280~380 EUR",
+        "per": "visit",
+        "kind": "official_estimate",
+        "year": "",
+        "source": {
+          "publisher": "독일 자동차 클럽(ADAC)",
+          "date": "2025-07-03",
+          "url": "https://presse.adac.de/meldungen/adac-se/versicherungen-finanzdienste/kostenfalle-arztbesuch-gesetzlich-versicherte.html",
+          "quote": "Beim Privatarzt in der Türkei werden zwischen 280 und 380 Euro fällig, die sofort zu bezahlen sind."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "낙상 수술 3회와 치료",
+        "min": 1786,
+        "max": 1786,
+        "original": "1,100,000 RUB",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "피테르트",
+          "date": "2025-02-12",
+          "url": "https://www.pitert.ru/news/150-tys-appenditsit-vo-sk",
+          "quote": "Так, по данным «Росгосстраха», за лечение одного упавшего туриста в этой стране компания заплатила 1,9 млн рублей, за второго —1,1 млн."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "추락 머리 손상·골절 치료",
+        "min": 1997,
+        "max": 1997,
+        "original": "15,000 USD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "피테르트",
+          "date": "2025-02-12",
+          "url": "https://www.pitert.ru/news/150-tys-appenditsit-vo-sk",
+          "quote": "Суммарные расходы составили более $15 тыс. (1,4 млн рублей. — Ред.)"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "낙상 부상 치료",
+        "min": 3084,
+        "max": 3084,
+        "original": "1,900,000 RUB",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "피테르트",
+          "date": "2025-02-12",
+          "url": "https://www.pitert.ru/news/150-tys-appenditsit-vo-sk",
+          "quote": "Так, по данным «Росгосстраха», за лечение одного упавшего туриста в этой стране компания заплатила 1,9 млн рублей, за второго —1,1 млн."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "보트 밧줄 왼손 부상 치료",
+        "min": 3084,
+        "max": 3084,
+        "original": "1,900,000 RUB",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "피테르트",
+          "date": "2025-02-12",
+          "url": "https://www.pitert.ru/news/150-tys-appenditsit-vo-sk",
+          "quote": "— Еще одна страховая выплата составила 1,9 млн рублей — в Турции мужчине повредило кисть левой руки тросом лодки, — сообщила она."
+        }
+      },
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "중환자 전용기 독일 이송",
+        "min": 4397,
+        "max": 4397,
+        "original": "31,000 EUR",
+        "per": "total",
+        "kind": "official_estimate",
+        "year": "2021",
+        "source": {
+          "publisher": "독일 자동차 클럽(ADAC)",
+          "date": "2021-07-14",
+          "url": "https://presse.adac.de/meldungen/adac-se/versicherungen-finanzdienste/krank-im-urlaub.html",
+          "quote": "So schlägt ein Intensivtransport mit einem der drei Ambulanzflugzeuge des ADAC von Mallorca mit 24.000 Euro zu Buche, von Kreta mit 28.000 und aus Antalya mit 31.000 Euro."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "심정지 후 중환자실 치료",
+        "min": 5697,
+        "max": 5697,
+        "original": "33,500 GBP",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2026",
+        "source": {
+          "publisher": "브릿 브리프",
+          "date": "2026-11-01",
+          "url": "https://britbrief.co.uk/health/cardiology/cancer-free-grandmother-dies-on-turkey-holiday.html",
+          "quote": "After her death, the repatriation cost dropped to £2,600, but the hospital bill has climbed to £33,500."
+        }
+      },
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "발작 환자 항공 이송",
+        "min": 6463,
+        "max": 6463,
+        "original": "38,000 GBP",
+        "per": "total",
+        "kind": "official_estimate",
+        "year": "2024",
+        "source": {
+          "publisher": "노스 웨일스 라이브",
+          "date": "",
+          "url": "https://www.dailypost.co.uk/news/north-wales-news/welsh-woman-fights-life-turkish-29601417",
+          "quote": "Rhianna, who says she has privately been quoted £38,000 for an air ambulance"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "폐렴 혼수 한 달 치료",
+        "min": 6973,
+        "max": 6973,
+        "original": "41,000 GBP",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "GB 뉴스",
+          "date": "2024-06-17",
+          "url": "https://www.gbnews.com/news/britain-tourist-held-hostage-turkey-hospital-medical-bill",
+          "quote": "The hospital has said that the father-of-three has run up a medical bill of £41,000 since he arrived almost a month ago - which they now expect him to pay half of before he can leave."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "뇌출혈 수술과 중환자실",
+        "min": 7483,
+        "max": 7483,
+        "original": "44,000 GBP",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2026",
+        "source": {
+          "publisher": "보이시스",
+          "date": "2026-10-05",
+          "url": "https://www.voicesnewspaper.com/2026/10/05/british-nan-undergoes-brain-op-after-serious-accident-in-turkiye/",
+          "quote": "Her hospital bill has already reached approximately £44,000 and is increasing by around £1,000 every day."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "심정지·발작 생명유지 치료",
+        "min": 9354,
+        "max": 9354,
+        "original": "55,000 GBP",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2026",
+        "source": {
+          "publisher": "브릿 브리프",
+          "date": "2026-11-21",
+          "url": "https://britbrief.co.uk/business/insurance/mums-plea-after-gran-dies-on-turkey-holiday-without-insurance.html",
+          "quote": "A family is warning holidaymakers not to travel without insurance after a grandmother died during a trip to Turkey, leaving a £55,000 bill for her treatment."
+        }
+      },
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "뇌출혈 환자 항공 이송",
+        "min": 13605,
+        "max": 13605,
+        "original": "80,000 GBP",
+        "per": "total",
+        "kind": "official_estimate",
+        "year": "2026",
+        "source": {
+          "publisher": "보이시스",
+          "date": "2026-10-05",
+          "url": "https://www.voicesnewspaper.com/2026/10/05/british-nan-undergoes-brain-op-after-serious-accident-in-turkiye/",
+          "quote": "On top of this, the family have been told that an air ambulance to return Sandra to the UK could cost about £80,000."
+        }
+      },
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "심정지 환자 항공 이송",
+        "min": 22109,
+        "max": 25510,
+        "original": "130,000~150,000 GBP",
+        "per": "total",
+        "kind": "official_estimate",
+        "year": "2026",
+        "source": {
+          "publisher": "브릿 브리프",
+          "date": "2026-11-01",
+          "url": "https://britbrief.co.uk/health/cardiology/cancer-free-grandmother-dies-on-turkey-holiday.html",
+          "quote": "The family was initially told Anne would need to be flown home by air ambulance while on life support, with an estimated cost of between £130,000 and £150,000."
+        }
+      }
+    ],
+    "italy": [
+      {
+        "cover": "medical",
+        "scale": "common",
+        "situation": "어린이 발열 검사와 하룻밤 관찰",
+        "min": 236,
+        "max": 236,
+        "original": "1,662 EUR",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2026",
+        "source": {
+          "publisher": "오픈",
+          "date": "2026-08-21",
+          "url": "https://www.open.online/2026/08/21/ospedale-monopoli-fasano-conto-turisti-americani/",
+          "quote": "I genitori hanno quindi chiesto di ricevere la fattura via e-mail e il documento ha confermato l’importo di **1.662 euro**."
+        }
+      },
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "에어앰뷸런스 본국 이송",
+        "min": 2296,
+        "max": 2296,
+        "original": "13,500 GBP",
+        "per": "total",
+        "kind": "official_estimate",
+        "year": "",
+        "source": {
+          "publisher": "액추어리얼 포스트",
+          "date": "",
+          "url": "https://www.actuarialpost.co.uk/article/costa-fortune-as-medical-treatment-bill-soars-17221.htm",
+          "quote": "Air ambulance costs back to the UK can be jaw-dropping as well: typically, £75,000 from Asia, £50,000 from the US and £13,500 from Italy."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "급성 담낭염 수술과 8일 입원",
+        "min": 2643,
+        "max": 2643,
+        "original": "3,230,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2023",
+        "source": {
+          "publisher": "제이아이상해화재보험",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2023",
+          "quote": "| イタリア   | 腹痛と肺が圧迫されるような息苦しさを訴え救急車で搬送。急性胆嚢炎と診断され8日間入院・手術。                       | 323万円   |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "화농성 척추염 2일 입원",
+        "min": 3044,
+        "max": 3044,
+        "original": "3,720,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "제이아이상해화재보험",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2024/",
+          "quote": "| イタリア   | 散歩中に腰が痛くなり、その後激しい痛みに変わり受診。腰椎化膿性脊椎炎と診断され2日間入院。家族が駆けつける。       | 372万円 |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "다리 골절 약 1주 입원",
+        "min": 5565,
+        "max": 5565,
+        "original": "6,800,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2025",
+        "source": {
+          "publisher": "제이아이상해화재보험",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2025/",
+          "quote": "| イタリア | 転倒し足を骨折。約1週間入院。家族が駆けつける。                 | 680万円   |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "급성 호흡부전 24일 입원",
+        "min": 6907,
+        "max": 6907,
+        "original": "8,440,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "제이아이상해화재보험",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2024/",
+          "quote": "| イタリア   | 空港で息苦しさを訴え倒れ救急車で搬送。インフルエンザ・急性呼吸不全・脳虚血と診断され24日間入院。家族が駆けつける。   | 844万円 |"
+        }
+      },
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "뇌출혈 환자 전용기 본국 이송",
+        "min": 26631,
+        "max": 26631,
+        "original": "200,000 USD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2026",
+        "source": {
+          "publisher": "엘온세",
+          "date": "2026-12-28",
+          "url": "https://elonce.com/sociedad/argentina-acv-italia-familia-pide-ayuda-repatriacion.htm",
+          "quote": "Una argentina sufrió un ACV en Italia y su familia necesita US$ 200.000 para repatriarla"
+        }
+      }
+    ],
+    "spain": [
+      {
+        "cover": "medical",
+        "scale": "common",
+        "situation": "몸살 링거·엑스레이 진료",
+        "min": 25,
+        "max": 25,
+        "original": "175 EUR",
+        "per": "visit",
+        "kind": "actual_case",
+        "year": "2018",
+        "source": {
+          "publisher": "와이티엔",
+          "date": "2018-01-24",
+          "url": "https://www.ytn.co.kr/_ln/0134_201801241400065996",
+          "quote": "하지만 왠지 모르게 불안한 마음에 직접 은행을 방문해 '외화 송금신청서'를 작성했고, 병원비 175유로와 송금 수수료 25유로, 전신료 등을 포함해 총 271,674원을 계산했다."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "common",
+        "situation": "발가락 부상 응급실 진료",
+        "min": 60,
+        "max": 60,
+        "original": "600,000 KRW",
+        "per": "visit",
+        "kind": "actual_case",
+        "year": "",
+        "source": {
+          "publisher": "인트라매거진",
+          "date": "2026-07-30",
+          "url": "https://intramagazine.com/entertainment/ent-domestic/%EB%AF%BC%EC%A7%80%EC%98%81-%EC%8A%A4%ED%8E%98%EC%9D%B8-%EC%97%AC%ED%96%89/",
+          "quote": "접수와 엑스레이 촬영, 판독까지 받은 진료 비용은 60만 원이 넘었으며, 비용 부담이 적지 않았다고 전했다."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "신장 감염 사립 병원 치료",
+        "min": 2551,
+        "max": 2551,
+        "original": "15,000 GBP",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2022",
+        "source": {
+          "publisher": "영국보험협회",
+          "date": "2023-07-19",
+          "url": "https://www.abi.org.uk/media-hub/news-post/pack-your-travel-insurance-this-summer-and-remember-your-trip-for-the-right-reasons",
+          "quote": "A holidaymaker in Spain needed private medical treatment for a kidney infection. This cost £15,000, covered by her travel insurance."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "대상포진성 뇌염 15일 입원",
+        "min": 5319,
+        "max": 5319,
+        "original": "6,500,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "제이아이상해화재보험",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2024/",
+          "quote": "| スペイン   | 発熱とめまい、頭痛を訴え受診。帯状疱疹性脳炎と診断され15日間入院。家族が駆けつける。                  | 650万円 |"
+        }
+      },
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "영국행 에어앰뷸런스 평균",
+        "min": 7676,
+        "max": 7676,
+        "original": "45,136.52 GBP",
+        "per": "item",
+        "kind": "statistic",
+        "year": "2024",
+        "source": {
+          "publisher": "스테이슈어",
+          "date": "2025-05-16",
+          "url": "https://www.staysure.co.uk/discover/rising-repatriation-costs/",
+          "quote": "Spain 33 £1,489,505.14 £45,136.52 £99,608.78"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "교통사고 부상 23일 입원",
+        "min": 13265,
+        "max": 13265,
+        "original": "78,000 GBP",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2018",
+        "source": {
+          "publisher": "인슈어런스 에지",
+          "date": "2019-08-19",
+          "url": "https://insurance-edge.net/2019/08/19/travel-insurance-cost-of-medical-treatment-overseas-is-rising-warns-abi/",
+          "quote": "–**£78,000** to treat an elderly visitor to **Spain** for a 23-day hospital stay to treat injuries and trauma following a road crash."
+        }
+      },
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "영국행 에어앰뷸런스 최고액",
+        "min": 16940,
+        "max": 16940,
+        "original": "99,608.78 GBP",
+        "per": "item",
+        "kind": "statistic",
+        "year": "2024",
+        "source": {
+          "publisher": "스테이슈어",
+          "date": "2025-05-16",
+          "url": "https://www.staysure.co.uk/discover/rising-repatriation-costs/",
+          "quote": "Spain 33 £1,489,505.14 £45,136.52 £99,608.78"
+        }
+      }
+    ],
+    "france": [
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "의료진 동행 본국 이송",
+        "min": 1531,
+        "max": 1701,
+        "original": "9,000~10,000 GBP",
+        "per": "total",
+        "kind": "official_estimate",
+        "year": "2022",
+        "source": {
+          "publisher": "로드시시",
+          "date": "2022-09-19",
+          "url": "https://road.cc/content/news/british-man-stuck-french-hospital-after-crash-296019",
+          "quote": "she says that she cannot afford the cost (estimated to be between £9,000 and £10,000) required to transport her father home with medical supervision"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "급성 충수염 수술과 입원",
+        "min": 2905,
+        "max": 2905,
+        "original": "3,550,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2019",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "2026-07-06",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2019",
+          "quote": "腹痛で受診。パリへ移動後、急性虫垂炎と診断され8日間入院・手術。家族が駆けつける。                                | 355万円"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "신경계 질환 1주 입원",
+        "min": 3192,
+        "max": 3192,
+        "original": "3,900,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2025",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "2026-07-06",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2025/",
+          "quote": "ふらつきがあり受診。神経系疾患により約1週間入院。                | 390万円"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "대퇴골 골절 수술과 귀국 이송",
+        "min": 5982,
+        "max": 5982,
+        "original": "7,310,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "2026-07-06",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2024/",
+          "quote": "観光中に転倒し受診。大腿骨頚部骨折と診断され10日間入院・手術。看護師が付き添い医療搬送。                | 731万円"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "심근경색 입원과 귀국 이송",
+        "min": 6989,
+        "max": 6989,
+        "original": "8,540,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2022",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "2026-07-06",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2022/",
+          "quote": "胸の痛みと吐き気を訴え受診。急性心筋梗塞と診断され22日間入院。家族が駆けつける。医師・看護師が付き添い医療搬送。               | 854万円"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "버스 승차 중 골절 수술과 이송",
+        "min": 14288,
+        "max": 14288,
+        "original": "17,460,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2023",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "2026-07-06",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2023/",
+          "quote": "バスに乗る際に段差を踏みはずし転倒し受診。大腿骨頚部骨折と診断され17日間入院・手術。家族が駆けつける。医師・看護師が付き添い医療搬送。 | 1,746万円"
+        }
+      }
+    ],
+    "switzerland": [
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "맹장염 수술과 4일 입원",
+        "min": 2758,
+        "max": 2758,
+        "original": "3,370,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "제이아이 상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2024/",
+          "quote": "| スイス    | 朝食後に腹痛と下痢、発熱のため救急外来を受診。急性虫垂炎と診断され4日間入院・手術。家族が駆けつける。          | 337万円 |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "전정신경염 6일 입원",
+        "min": 3093,
+        "max": 3093,
+        "original": "3,780,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2019",
+        "source": {
+          "publisher": "제이아이 상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2019",
+          "quote": "| スイス    | 嘔吐・吐き気・めまいの症状でクリニックを受診し、医師の判断により救急車で総合病院へ搬送。前庭神経炎と診断され6日間入院。家族が駆けつける。    | 378万円   |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "급성 심근경색 입원 치료",
+        "min": 3683,
+        "max": 3683,
+        "original": "4,500,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2022",
+        "source": {
+          "publisher": "에이치에스 손해보험",
+          "date": "2026-08-10",
+          "url": "https://www.hs-sonpo.co.jp/travel/useful/overseas-medical-expenses.php",
+          "quote": "（発生した費用：治療費用 約450万円・救援者費用 約14万円）"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "심근경색 수술과 의료진 이송",
+        "min": 3789,
+        "max": 3789,
+        "original": "4,630,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2019",
+        "source": {
+          "publisher": "에스비아이 손해보험",
+          "date": "2026-03",
+          "url": "https://www.sbisonpo.co.jp/travel/example/014.html",
+          "quote": "| スイス       | 胸の痛みと吐き気を訴え受診。心筋梗塞と診断され8日間入院・手術。家族が駆けつける。医師・看護師が付き添い医療搬送。                           | 463万円   |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "골절 수술과 헬기 이송",
+        "min": 5393,
+        "max": 5393,
+        "original": "6,590,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2019",
+        "source": {
+          "publisher": "제이아이 상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2019",
+          "quote": "| スイス    | トレッキング中に転倒しヘリコプターで搬送。橈骨頭骨折・膝蓋骨骨祈と診断され5日間入院・手術。家族が駆けつける。                  | 659万円   |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "화상 중환자 15시간 입원",
+        "min": 10292,
+        "max": 10292,
+        "original": "67,000 CHF",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2026",
+        "source": {
+          "publisher": "스위스인포",
+          "date": "2026-08-26",
+          "url": "https://www.swissinfo.ch/fre/systemes-de-sante/les-factures-hospitali%C3%A8res-sont-elles-vraiment-transparentes-en-suisse/91877685",
+          "quote": "Près de 67'000 francs pour une hospitalisation d’une quinzaine d’heures à l’hôpital de Sion."
+        }
+      }
+    ],
+    "united-states": [
+      {
+        "cover": "medical",
+        "scale": "common",
+        "situation": "식중독 병원 치료",
+        "min": 1214,
+        "max": 1214,
+        "original": "17,000 NZD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "",
+        "source": {
+          "publisher": "서던크로스 여행보험",
+          "date": "2022-07-08",
+          "url": "https://scti.co.nz/about-us/news/timely-reminder-to-get-your-travel-insurance",
+          "quote": "One customer incurred a hospital bill of nearly $17,000 after doing so in the US."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "common",
+        "situation": "코로나19 통원 치료",
+        "min": 2717,
+        "max": 2717,
+        "original": "3,320,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2024",
+          "quote": "| アメリカ | 嘔吐と吐き気の症状で受診。新型コロナウイルス感染症と診断され通院。                                                | 332万円   |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "손목 골절 수술과 2일 입원",
+        "min": 3314,
+        "max": 3314,
+        "original": "4,050,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2022",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2022/",
+          "quote": "| アメリカ | 観光中に転倒し救急車で搬送。橈骨遠位端骨折と診断され2日間入院・手術。         | 405万円   |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "맹장염 수술과 2일 입원",
+        "min": 5115,
+        "max": 5115,
+        "original": "6,250,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2022",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2022/",
+          "quote": "| アメリカ | 腹痛を訴え受診。虫垂炎と診断され2日間入院・手術。                   | 625万円   |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "심정지 입원과 심박동기 삽입",
+        "min": 15786,
+        "max": 15786,
+        "original": "221,000 NZD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "",
+        "source": {
+          "publisher": "서던크로스 여행보험",
+          "date": "2022-07-08",
+          "url": "https://scti.co.nz/about-us/news/timely-reminder-to-get-your-travel-insurance",
+          "quote": "She was hospitalised for an extensive period and had a pacemaker inserted with costs of $221,000."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "다리 골절 약 1개월 입원",
+        "min": 20704,
+        "max": 20704,
+        "original": "25,300,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2025",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/",
+          "quote": "| ハワイ     | 足を痛め救急車で搬送。足の骨折により約1か月入院。家族が駆けつける。           | 2,530万円 |"
+        }
+      },
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "추락 환자 본국 이송",
+        "min": 26631,
+        "max": 26631,
+        "original": "200,000 USD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2019",
+        "source": {
+          "publisher": "미주한국일보",
+          "date": "2019-01-23",
+          "url": "http://www.koreatimes.com/article/1227039",
+          "quote": "박씨 가족은 “현재까지 병원비가 100만달러를 넘어섰고 환자 이송에 필요한 비용만 20만달러에 달한다”고 어려움을 호소했다."
+        }
+      },
+      {
+        "cover": "repat",
+        "scale": "serious",
+        "situation": "영국행 에어앰뷸런스 이송",
+        "min": 27156,
+        "max": 32689,
+        "original": "159,675.39~192,212.09 GBP",
+        "per": "item",
+        "kind": "statistic",
+        "year": "2024",
+        "source": {
+          "publisher": "스테이슈어",
+          "date": "2025-05-16",
+          "url": "https://www.staysure.co.uk/discover/rising-repatriation-costs/",
+          "quote": "USA 3 £479,026.17 £159,675.39 £192,212.09"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "목 농양 수술·입원과 이송",
+        "min": 52497,
+        "max": 52497,
+        "original": "64,150,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2024",
+          "quote": "| アメリカ | 喉と首の痛みで受診。咽後膿瘍と診断される。受診日当日、医療機関の判断により、チャーター機で設備の整った医療機関へ医療搬送。26日間入院・手術。家族が駆けつける。 | 6,415万円 |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "그랜드캐니언 추락 치료",
+        "min": 133156,
+        "max": 133156,
+        "original": "1,000,000 USD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2019",
+        "source": {
+          "publisher": "미주한국일보",
+          "date": "2019-01-23",
+          "url": "http://www.koreatimes.com/article/1227039",
+          "quote": "박씨 가족은 “현재까지 병원비가 100만달러를 넘어섰고 환자 이송에 필요한 비용만 20만달러에 달한다”고 어려움을 호소했다."
+        }
+      }
+    ],
+    "guam": [
+      {
+        "cover": "medical",
+        "scale": "common",
+        "situation": "발열 외래 진료",
+        "min": 66,
+        "max": 66,
+        "original": "81,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2022",
+        "source": {
+          "publisher": "에이치에스손해보험",
+          "date": "",
+          "url": "https://www.hs-sonpo.co.jp/travel/place/guam.php",
+          "quote": "発生した費用約81,000円"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "common",
+        "situation": "항공성 중이염 증상 외래 진료",
+        "min": 83,
+        "max": 83,
+        "original": "101,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2022",
+        "source": {
+          "publisher": "에이치에스손해보험",
+          "date": "",
+          "url": "https://www.hs-sonpo.co.jp/travel/place/guam.php",
+          "quote": "発生した費用約101,000円"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "common",
+        "situation": "손목 골절 외래 치료",
+        "min": 215,
+        "max": 301,
+        "original": "262,700~367,700 JPY",
+        "per": "visit",
+        "kind": "official_estimate",
+        "year": "2021",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/data/world/da_guam.html",
+          "quote": "| 5  | 骨折時の治療費<br>（橈骨末端閉鎖性骨折） | 262,700円～367,700円                                      | 20,000円                                       |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "맹장염 수술과 3일 입원",
+        "min": 344,
+        "max": 688,
+        "original": "420,200~840,500 JPY",
+        "per": "total",
+        "kind": "official_estimate",
+        "year": "2021",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/data/world/da_guam.html",
+          "quote": "| 4  | 虫垂炎手術の治療費              | ①総費用：420,200円～840,500円<br>②平均入院日数：3日                   | ①600,000円<br>②4日間                             |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "뇌경색 7일 입원과 가족 방문",
+        "min": 5025,
+        "max": 5025,
+        "original": "6,140,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2019",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/data/trouble.html",
+          "quote": "| グアム     | 吐き気とめまいを訴え救急車で搬送。脳梗塞と診断され7日間入院。家族が駆けつける。                                 | その他 | 614万円   |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "심근경색 7일 입원과 가족 방문",
+        "min": 8028,
+        "max": 8028,
+        "original": "9,810,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2024/",
+          "quote": "| グアム  | クルーズ中、体調不良を訴え船内で受診後、寄港地で救急車で搬送。心筋梗塞と診断され7日間入院。家族が駆けつける。       | 981万円   |"
+        }
+      }
+    ],
+    "canada": [
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "당일 수술",
+        "min": 716,
+        "max": 716,
+        "original": "7,743.63 CAD",
+        "per": "item",
+        "kind": "price_list",
+        "year": "2026",
+        "source": {
+          "publisher": "주이시 종합병원",
+          "date": "",
+          "url": "https://www.jgh.ca/about-us/fees-for-medical-services/",
+          "quote": "| Day surgery | $7,743.63 |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "common",
+        "situation": "겨울 스포츠 부상 치료",
+        "min": 1236,
+        "max": 1236,
+        "original": "7,267 GBP",
+        "per": "total",
+        "kind": "statistic",
+        "year": "2023~2024",
+        "source": {
+          "publisher": "아비바",
+          "date": "2024-11-15",
+          "url": "https://www.aviva.com/newsroom/news-releases/2024/11/snow-excited-for-ski-season-dont-get-caught-on-a-slippery-slope-with-no-cover/",
+          "quote": "Canada has surpassed the United States as the most expensive country for treating winter sports injuries, at an average cost of £7,267."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "호흡부전 약 3주 입원",
+        "min": 8909,
+        "max": 8909,
+        "original": "96,311 CAD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "시피24",
+          "date": "2025-04-02",
+          "url": "https://www.cp24.com/local/peel/2025/04/02/ontario-family-hit-with-96311-hospital-bill-after-visiting-mother-from-india-hospitalized/",
+          "quote": "The family was told without coverage, they must pay for the medical bills which totalled $96,311."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "뇌졸중 4주 입원",
+        "min": 10176,
+        "max": 10176,
+        "original": "110,000 CAD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2025",
+        "source": {
+          "publisher": "시피24",
+          "date": "2026-03-18",
+          "url": "https://www.cp24.com/local/durham/2026/03/18/us-woman-visiting-family-in-canada-hit-with-over-100k-bill-after-being-hospitalized/",
+          "quote": "“When my mother was discharged, I was sent a bill for over $110,000,” said Zafar."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "심장마비 치료",
+        "min": 14747,
+        "max": 14747,
+        "original": "206,452 NZD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2024",
+        "source": {
+          "publisher": "뉴스토크 제트비",
+          "date": "2025-01-16",
+          "url": "https://www.newstalkzb.co.nz/news/national/southern-cross-travel-insurance-reveals-most-expensive-claims-of-2024/",
+          "quote": "$206,452 - Canada - Heart attack"
+        }
+      }
+    ],
+    "australia": [
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "응급수술과 5일 입원",
+        "min": 1472,
+        "max": 1472,
+        "original": "17,000 AUD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "",
+        "source": {
+          "publisher": "뉴사우스웨일스주 보건부",
+          "date": "2019-01-31",
+          "url": "https://www.health.nsw.gov.au/news/Pages/20190131_00.aspx",
+          "quote": "The treatment costs amounted to $17,000."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "심정지 응급 입원",
+        "min": 2078,
+        "max": 2078,
+        "original": "24,000 AUD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "",
+        "source": {
+          "publisher": "뉴사우스웨일스주 보건부",
+          "date": "2019-01-31",
+          "url": "https://www.health.nsw.gov.au/news/Pages/20190131_00.aspx",
+          "quote": "The visitor’s three months’ travel insurance had expired, with a bill of $24,000 to be paid."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "자궁내막증 수술과 4일 입원",
+        "min": 2750,
+        "max": 2750,
+        "original": "3,360,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2020",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/troubledata/jikorei-2020/",
+          "quote": "| オーストラリア | 月経不順を訴え受診。子宮内膜症と診断され4日間入院・手術。                                                | 336万円 |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "다이빙 사고 14일 입원",
+        "min": 3707,
+        "max": 3707,
+        "original": "4,530,000 JPY",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2019",
+        "source": {
+          "publisher": "제이아이상해화재",
+          "date": "",
+          "url": "https://www.jihoken.co.jp/data/trouble.html",
+          "quote": "| オーストラリア | ダイビング中に急浮上し意識を失いヘリコプターで搬送。減圧症・肺水腫・たこつぼ型心筋症と診断され14日間入院。家族が駆けつける。          | その他 | 453万円   |"
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "심정지 후 두 차례 치료",
+        "min": 15152,
+        "max": 15152,
+        "original": "175,000 AUD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "",
+        "source": {
+          "publisher": "뉴사우스웨일스주 보건부",
+          "date": "2019-01-31",
+          "url": "https://www.health.nsw.gov.au/news/Pages/20190131_00.aspx",
+          "quote": "The visitor did not have travel/medical insurance and incurred bills of nearly $175,000."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "중환자실 약 6주 입원",
+        "min": 23377,
+        "max": 23377,
+        "original": "270,000 AUD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "",
+        "source": {
+          "publisher": "뉴사우스웨일스주 보건부",
+          "date": "2019-01-31",
+          "url": "https://www.health.nsw.gov.au/news/Pages/20190131_00.aspx",
+          "quote": "The resulting medical costs totalled more than $270,000."
+        }
+      }
+    ],
+    "new-zealand": [
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "호흡 장애·심정지 입원 치료",
+        "min": 7143,
+        "max": 7143,
+        "original": "100,000 NZD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2018~2019",
+        "source": {
+          "publisher": "인슈어런스 비즈니스 뉴질랜드",
+          "date": "2019-04-24",
+          "url": "https://www.insurancebusinessmag.com/nz/news/breaking-news/most-interesting-travel-insurance-claims-revealed-165519.aspx",
+          "quote": "Another claim Southern Cross Travel Insurance paid cost $100,000."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "심근경색 스텐트 시술과 입원",
+        "min": 9003,
+        "max": 9003,
+        "original": "126,044 NZD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2026",
+        "source": {
+          "publisher": "아와즈",
+          "date": "2026-11-30",
+          "url": "https://awaaz.co.nz/new-zealand/family-appeals-for-help-after-uninsured-father-visiting-from-india-suffers-heart-attack.html",
+          "quote": "With Puri's hospital expenses amounting to $126,044, Amandeep has launched a Givealittle fundraiser to help his family cover the unexpected medical bill."
+        }
+      },
+      {
+        "cover": "medical",
+        "scale": "serious",
+        "situation": "대동맥 박리 응급수술",
+        "min": 10186,
+        "max": 10186,
+        "original": "142,600 NZD",
+        "per": "total",
+        "kind": "actual_case",
+        "year": "2026",
+        "source": {
+          "publisher": "타가타 파시피카",
+          "date": "2026-11",
+          "url": "https://tpplus.co.nz/community/samoan-family-pleads-for-help-over-huge-142k-hospital-bill/",
+          "quote": "The total bill for his emergency hospital care comes to approximately $142,600 a sum far beyond what his children can afford."
+        }
+      }
+    ]
+  }
+}

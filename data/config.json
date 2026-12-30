@@ -26,5 +26,8 @@
       "region": "asia",
       "days": 7
     }
+  },
+  "coverage": {
+    "itemCap": 20
   }
 }

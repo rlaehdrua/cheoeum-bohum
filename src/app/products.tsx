@@ -2,17 +2,24 @@
 import { router, Stack } from 'expo-router';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { findCountry, priceText, type ProductEntry } from '@/core';
+import { brief, coverageRows, findCountry, levelText, priceText, type ProductEntry } from '@/core';
 import { useTrip } from '@/state/trip';
 import { Badge, Card, OutlineButton, Screen, T, WarnLine } from '@/ui/components';
 import { CompanyName } from '@/ui/company-name';
-import { sticky, useWide } from '@/ui/layout';
+import { CoverageCheck } from '@/ui/coverage';
+import { useWide } from '@/ui/layout';
 import { color, radius } from '@/ui/theme';
 
 function ProductCard({ entry, style }: { entry: ProductEntry; style?: StyleProp<ViewStyle> }) {
-  const { data, checked } = useTrip();
+  const { data, input, checked } = useTrip();
   const q = entry.product;
   const tier = data.tiers.find((t) => t.key === q.tier)?.label;
+  const short = brief(data, 'products', q.id);
+  const point = short ? short.point : q.oneLine;
+  // 실제 금액과 견줄 수 있는 보장만, 모자랄 수 있는 것부터
+  const rows = coverageRows(q, input, data).filter((r) => r.level !== null);
+  const low = rows.filter((r) => r.level === 0);
+  const enough = rows.filter((r) => r.level !== 0);
   const done = checked(q.id).filter((id) => entry.cases.some((c) => c.id === id)).length;
 
   return (
@@ -25,9 +32,25 @@ function ProductCard({ entry, style }: { entry: ProductEntry; style?: StyleProp<
       <T w="bold" size={17}>
         {q.name}
       </T>
-      <T size={13} c={color.textSub} lh={1.5}>
-        {q.oneLine}
-      </T>
+      {point ? (
+        <T size={13} c={color.textSub} lh={1.5}>
+          {point}
+        </T>
+      ) : null}
+      {rows.length ? (
+        <View style={{ gap: 2 }}>
+          {enough.length ? (
+            <T size={13} c={color.primaryDeep} lh={1.5}>
+              {enough.map((r) => `${r.label} ${levelText(r)}`).join(' · ')}
+            </T>
+          ) : null}
+          {low.length ? (
+            <T size={13} c={color.warnText} lh={1.5}>
+              모자랄 수 있는 보장: {low.map((r) => r.label).join(', ')}
+            </T>
+          ) : null}
+        </View>
+      ) : null}
 
       {entry.matches.length ? (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
@@ -50,7 +73,7 @@ function ProductCard({ entry, style }: { entry: ProductEntry; style?: StyleProp<
             </T>
           ) : null}
         </View>
-        <OutlineButton label="분쟁 사례 보기" style={{ minWidth: 140 }} onPress={() => router.push(`/product/${q.id}`)} />
+        <OutlineButton label="살펴보기" style={{ minWidth: 110 }} onPress={() => router.push(`/product/${q.id}`)} />
       </View>
     </Card>
   );
@@ -120,8 +143,8 @@ export default function Products() {
       </T>
       <T size={13} c={color.textSub} lh={1.5}>
         {chosen.length
-          ? `${chosen.map((p) => p.short).join('·')} 보장이 큰 순서예요. 확인하지 못한 ‘예시’ 값은 순서에 넣지 않았어요. 보험료 순서가 아니에요.`
-          : '챙기고 싶은 보장을 고르면 그 보장이 큰 상품부터 보여드려요.'}
+          ? `${chosen.map((p) => p.short).join('·')} 보장이 큰 순서예요. ‘예시’ 값은 빼고 정했어요.`
+          : '순위가 아니에요. 챙길 보장을 고르면 그 순서로 보여드려요.'}
       </T>
     </View>
   );
@@ -131,6 +154,14 @@ export default function Products() {
   ));
 
   const notes = <UpdateNote />;
+  const guide = (
+    <View style={{ gap: 10 }}>
+      <T w="bold" size={15} accessibilityRole="header">
+        얼마까지 들면 좋을까요?
+      </T>
+      <CoverageCheck />
+    </View>
+  );
 
   return (
     <>
@@ -139,9 +170,10 @@ export default function Products() {
         // 웹 넓은 화면: 왼쪽에 내 조건을 고정하고, 오른쪽에 상품을 2열로 보여줘요.
         <Screen maxWidth={1120}>
           <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 28 }}>
-            <View style={[{ width: 320, gap: 16 }, sticky(24)]}>
+            <View style={{ width: 340, gap: 16 }}>
               {intro}
               {summary}
+              {guide}
               {notes}
             </View>
             <View style={[{ flex: 1 }, s.grid]}>{list}</View>
@@ -151,6 +183,7 @@ export default function Products() {
         <Screen>
           {intro}
           {summary}
+          {guide}
           <View style={{ gap: 10 }}>{list}</View>
           {notes}
         </Screen>

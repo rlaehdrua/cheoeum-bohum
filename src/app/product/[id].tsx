@@ -1,21 +1,22 @@
-// ③ 분쟁 사례집: 이 상품에서 자주 생기는 분쟁 / 한눈에 보기 / 약관 원문
+// ③ 상품 상세: 보장이 충분한지 / 자주 생기는 분쟁 / 한도 / 약관. 요지를 먼저 보여주고 긴 글은 접어 둬요.
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
-import { priceText, productSummary, type Clause, type DisputeCase } from '@/core';
+import { brief, priceText, productSummary, type Clause, type DisputeCase } from '@/core';
 import { useAiReady } from '@/state/ai';
 import { useTrip } from '@/state/trip';
 import { ClauseSource } from '@/ui/clause-source';
 import { Badge, Card, CASE_NOTE, OutlineButton, PrimaryButton, Screen, T } from '@/ui/components';
 import { CompanyName } from '@/ui/company-name';
-import { Icon } from '@/ui/icons';
+import { CoverageCheck } from '@/ui/coverage';
+import { Icon, type IconName } from '@/ui/icons';
 import { sticky, useWide } from '@/ui/layout';
 import { color, radius } from '@/ui/theme';
 
 const openSource = (url: string) => Linking.openURL(url);
 
-type Tab = 'cases' | 'summary' | 'clauses';
+type Tab = 'cover' | 'cases' | 'summary' | 'clauses';
 
 function Row({ label, text }: { label: string; text: string }) {
   return (
@@ -65,7 +66,7 @@ function CaseCard({
           <T w="bold" size={16} lh={1.4}>
             {c.keyword}
           </T>
-          {c.hot ? <Badge label="내 조건에서 주의" tone="warn" /> : null}
+          {c.hot ? <Badge label="주의" tone="warn" /> : null}
         </View>
         <View style={expanded ? { transform: [{ rotate: '180deg' }] } : undefined}>
           <Icon name="chevronDown" size={20} color={color.textMuted} />
@@ -77,62 +78,116 @@ function CaseCard({
 }
 
 function CaseBody({ c, clauseOpen, onClause }: { c: DisputeCase; clauseOpen?: boolean; onClause: () => void }) {
+  const { data } = useTrip();
   const source = c.source;
+  const short = brief(data, 'cases', c.id);
+  /** 요지만 먼저 보여주고, 누르면 전체 글을 보여줘요. */
+  const [full, setFull] = useState(false);
+  const long = full || !short;
   return (
     <>
       <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
-        <Badge label={source ? '실제 분쟁 사례' : '샘플 사례'} tone={source ? 'primary' : 'neutral'} />
-        <Badge label={c.category} tone="neutral" />
+        <Badge label={source ? '실제' : '샘플'} tone={source ? 'primary' : 'neutral'} />
         <Badge label={c.outcomeLabel} tone={c.outcome === 'paid' ? 'primary' : 'warn'} />
       </View>
-      <T w="bold" size={16} lh={1.4} accessibilityRole="header">
-        {c.title}
-      </T>
-      {c.why ? <Row label={c.whyFrom === 'country' ? '내 여행지와 이어지는 이유' : '내 상황에서 고른 이유 (AI)'} text={c.why} /> : null}
-      <Row label="무슨 일이 있었나요" text={c.story} />
-      <Row label="고객 주장" text={c.customer} />
-      <Row label="보험사 판단" text={c.insurer} />
-      <View style={s.here}>
-        <T w="bold" size={13} c={color.primaryDeep}>
-          이 상품이라면
-        </T>
-        <T size={14} c={color.text} lh={1.6}>
-          {c.here}
-        </T>
-      </View>
+      {short ? (
+        <View style={{ gap: 6 }}>
+          <Fact label="상황" text={short.happened} />
+          <Fact label="이유" text={short.why} strong />
+        </View>
+      ) : null}
+      {long ? (
+        <>
+          {c.why ? <Row label={c.whyFrom === 'country' ? '내 여행지와 이어지는 이유' : '내 상황에서 고른 이유 (AI)'} text={c.why} /> : null}
+          <Row label="무슨 일이 있었나요" text={c.story} />
+          <Row label="고객 주장" text={c.customer} />
+          <Row label="보험사 판단" text={c.insurer} />
+          <View style={s.here}>
+            <T w="bold" size={13} c={color.primaryDeep}>
+              이 상품이라면
+            </T>
+            <T size={14} c={color.text} lh={1.6}>
+              {c.here}
+            </T>
+          </View>
+        </>
+      ) : null}
       {source ? (
         <T size={12} c={color.textMuted} lh={1.5}>
-          출처: {[source.publisher, source.title, source.caseNo, source.date].filter(Boolean).join(' · ')}
+          출처: {(long ? [source.publisher, source.title, source.caseNo, source.date] : [source.publisher, source.date]).filter(Boolean).join(' · ')}
         </T>
       ) : null}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 20 }}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityState={clauseOpen === undefined ? undefined : { expanded: clauseOpen }}
-          aria-expanded={clauseOpen}
-          onPress={onClause}
-          style={s.link}
-        >
-          <Icon name="doc" size={16} color={color.primaryDeep} />
-          <T w="semibold" size={13} c={color.primaryDeep}>
-            {clauseOpen ? '근거 조항 닫기' : '근거 조항 보기'}
-          </T>
-        </Pressable>
-        {source ? (
-          <Pressable accessibilityRole="link" onPress={() => Linking.openURL(source.url)} style={s.link}>
-            <Icon name="chevronRight" size={16} color={color.primaryDeep} />
-            <T w="semibold" size={13} c={color.primaryDeep}>
-              원문 보기
-            </T>
-          </Pressable>
+        {short ? (
+          <LinkButton icon={full ? 'minus' : 'plus'} label={full ? '접기' : '자세히'} onPress={() => setFull(!full)} expanded={full} />
         ) : null}
+        <LinkButton icon="doc" label={clauseOpen ? '조항 닫기' : '근거 조항'} onPress={onClause} expanded={clauseOpen} />
+        {source ? <LinkButton icon="chevronRight" label="원문" link onPress={() => Linking.openURL(source.url)} /> : null}
       </View>
     </>
   );
 }
 
+function Fact({ label, text, strong }: { label: string; text: string; strong?: boolean }) {
+  return (
+    <View style={{ flexDirection: 'row', gap: 10 }}>
+      <T w="semibold" size={13} c={color.textMuted} lh={1.6}>
+        {label}
+      </T>
+      <T w={strong ? 'semibold' : 'regular'} size={14} lh={1.5} style={{ flex: 1 }}>
+        {text}
+      </T>
+    </View>
+  );
+}
+
+function LinkButton({ icon, label, onPress, expanded, link }: { icon: IconName; label: string; onPress: () => void; expanded?: boolean; link?: boolean }) {
+  return (
+    <Pressable
+      accessibilityRole={link ? 'link' : 'button'}
+      accessibilityState={expanded === undefined ? undefined : { expanded }}
+      aria-expanded={expanded}
+      onPress={onPress}
+      style={s.link}
+    >
+      <Icon name={icon} size={16} color={color.primaryDeep} />
+      <T w="semibold" size={13} c={color.primaryDeep}>
+        {label}
+      </T>
+    </Pressable>
+  );
+}
+
+/** 조항 내용: 보상해요 / 안 해요 / 조건 세 줄로 먼저 보여주고, 풀어 쓴 글은 눌러서 봐요. 요지가 없는 조항은 글을 그대로 보여줘요. */
+function ClauseText({ id }: { id: string }) {
+  const { data } = useTrip();
+  const [full, setFull] = useState(false);
+  const short = brief(data, 'clauses', id);
+  const rows = short ? ([['보상해요', short.yes, 'primary'], ['안 해요', short.no, 'warn'], ['조건', short.condition, 'neutral']] as const).filter(([, t]) => t) : [];
+  return (
+    <>
+      {rows.map(([label, text, tone]) => (
+        <View key={label} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <View style={{ width: 72 }}>
+            <Badge label={label} tone={tone} />
+          </View>
+          <T size={14} lh={1.5} style={{ flex: 1 }}>
+            {text}
+          </T>
+        </View>
+      ))}
+      {full || !rows.length ? (
+        <T size={14} c={color.textSub} lh={1.7}>
+          {data.clauses[id].text}
+        </T>
+      ) : null}
+      {rows.length ? <LinkButton icon={full ? 'minus' : 'plus'} label={full ? '접기' : '자세히'} onPress={() => setFull(!full)} expanded={full} /> : null}
+    </>
+  );
+}
+
 /** 넓은 화면에서 사례 오른쪽에 뜨는 근거 조항 팝업 */
-function ClausePopup({ index, clause, insurerId, onClose }: { index: number; clause: Clause; insurerId: string; onClose: () => void }) {
+function ClausePopup({ index, clauseId, clause, insurerId, onClose }: { index: number; clauseId: string; clause: Clause; insurerId: string; onClose: () => void }) {
   return (
     <View style={s.popup} accessibilityLiveRegion="polite">
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -146,11 +201,9 @@ function ClausePopup({ index, clause, insurerId, onClose }: { index: number; cla
       <T w="bold" size={16} lh={1.4} accessibilityRole="header">
         {clause.title}
       </T>
-      <T size={15} c={color.text} lh={1.7}>
-        {clause.text}
-      </T>
+      <ClauseText key={clauseId} id={clauseId} />
       <T size={12} c={color.textMuted} lh={1.5}>
-        약관을 쉬운 말로 풀어 쓴 내용이에요. 정확한 문장은 원문에서 확인해 주세요.
+        약관을 쉬운 말로 줄였어요. 정확한 문장은 원문에 있어요.
       </T>
       <ClauseSource clause={clause} insurerId={insurerId} />
     </View>
@@ -160,7 +213,7 @@ function ClausePopup({ index, clause, insurerId, onClose }: { index: number; cla
 export default function ProductDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data, entry } = useTrip();
-  const [tab, setTab] = useState<Tab>('cases');
+  const [tab, setTab] = useState<Tab>('cover');
   /** 펼쳐 본 사례 id. 여러 개를 함께 펼쳐 둘 수 있어요. */
   const [expanded, setExpanded] = useState<string[]>([]);
   /** 근거 조항을 보고 있는 사례 id */
@@ -188,10 +241,14 @@ export default function ProductDetail() {
   if (highlight) clauseIds.sort((a, b) => Number(b === highlight) - Number(a === highlight));
 
   const tabs: { key: Tab; label: string }[] = [
-    { key: 'cases', label: `분쟁 사례 ${cases.length}` },
-    { key: 'summary', label: '한눈에 보기' },
-    { key: 'clauses', label: '약관 근거' },
+    { key: 'cover', label: '충분할까' },
+    { key: 'cases', label: `분쟁 ${cases.length}` },
+    { key: 'summary', label: '한도' },
+    { key: 'clauses', label: '약관' },
   ];
+
+  const shortPoint = brief(data, 'products', q.id);
+  const point = shortPoint ? shortPoint.point : q.oneLine;
 
   const decideButton = <PrimaryButton label="가입하기" onPress={() => router.push(`/decide/${q.id}`)} />;
 
@@ -201,9 +258,11 @@ export default function ProductDetail() {
       <T w="bold" size={wide ? 28 : 22} accessibilityRole="header">
         {q.name}
       </T>
-      <T size={14} c={color.textSub} lh={1.5}>
-        {q.oneLine}
-      </T>
+      {point ? (
+        <T size={14} c={color.textSub} lh={1.5}>
+          {point}
+        </T>
+      ) : null}
       <T size={13} c={color.primary}>
         {priceText(q)}
       </T>
@@ -223,8 +282,8 @@ export default function ProductDetail() {
       {aiReady ? (
         <OutlineButton label="내 상황으로 미리 겪어보기 (AI 시험판)" onPress={() => router.push(`/simulate/${q.id}`)} />
       ) : null}
-      <T size={13} c={color.textMuted} lh={1.5}>
-        해외여행보험에서 자주 생기는 분쟁을 이 상품의 보장에 맞춰 골랐어요. 키워드를 누르면 사례가 펼쳐져요. 주황색은 내 조건에서 특히 생기기 쉬운 사례예요. {CASE_NOTE}
+      <T size={12} c={color.textMuted} lh={1.5}>
+        {CASE_NOTE}
       </T>
       {cases.map((c, i) => (
         <CaseCard
@@ -274,7 +333,7 @@ export default function ProductDetail() {
   const clausesBlock = (
     <View style={{ gap: 10 }}>
       <T size={13} c={color.textMuted} lh={1.5}>
-        실제 약관을 쉬운 말로 풀어 쓴 내용이에요. 정확한 문장은 원문에서 확인해 주세요. 노란색은 방금 본 사례의 근거 조항이에요.
+        약관을 쉬운 말로 줄였어요. 정확한 문장은 원문에 있어요.
       </T>
       {clauseIds.map((cid) => {
         const c = data.clauses[cid];
@@ -284,9 +343,7 @@ export default function ProductDetail() {
             <T w="bold" size={14}>
               {c.title}
             </T>
-            <T size={14} c={color.textSub} lh={1.7}>
-              {c.text}
-            </T>
+            <ClauseText id={cid} />
             <ClauseSource clause={c} insurerId={e.product.id} />
           </Card>
         );
@@ -296,7 +353,7 @@ export default function ProductDetail() {
 
   const stepOpt = <Stack.Screen options={{ headerRight: () => <T size={13} c={color.textMuted}>3 / 4</T> }} />;
 
-  // 웹 넓은 화면: 탭 없이 한 화면에. 왼쪽은 분쟁 사례, 오른쪽은 한눈에 보기예요. "근거 조항 보기"를 누르면 그 조항만 오른쪽 위에 떠요.
+  // 웹 넓은 화면: 탭 없이 한 화면에. 왼쪽은 분쟁 사례, 오른쪽은 보장 금액 견주기와 한도예요. "근거 조항 보기"를 누르면 그 조항만 오른쪽 위에 떠요.
   if (wide) {
     return (
       <Screen maxWidth={1120}>
@@ -308,16 +365,22 @@ export default function ProductDetail() {
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 28 }}>
           <View style={{ flex: 1.15, gap: 12 }}>
             <T w="bold" size={17} accessibilityRole="header">
-              {tabs[0].label}
+              분쟁 사례 {cases.length}
             </T>
             {casesBlock}
           </View>
-          <View style={[{ flex: 1, gap: 12 }, sticky(24)]}>
+          <View style={{ flex: 1, gap: 12 }}>
             {highlight ? (
-              <ClausePopup index={openIndex} clause={data.clauses[highlight]} insurerId={e.product.id} onClose={() => setOpenCase(null)} />
+              <View style={[sticky(24), { zIndex: 2 }]}>
+              <ClausePopup index={openIndex} clauseId={highlight} clause={data.clauses[highlight]} insurerId={e.product.id} onClose={() => setOpenCase(null)} />
+              </View>
             ) : null}
             <T w="bold" size={17} accessibilityRole="header">
-              {tabs[1].label}
+              내 여행에 충분할까요?
+            </T>
+            <CoverageCheck product={q} />
+            <T w="bold" size={17} accessibilityRole="header">
+              한도 한눈에 보기
             </T>
             {summaryBlock}
           </View>
@@ -351,6 +414,7 @@ export default function ProductDetail() {
         })}
       </View>
 
+      {tab === 'cover' ? <CoverageCheck product={q} /> : null}
       {tab === 'cases' ? casesBlock : null}
       {tab === 'summary' ? summaryBlock : null}
       {tab === 'clauses' ? clausesBlock : null}

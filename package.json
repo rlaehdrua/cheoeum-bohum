@@ -51,6 +51,8 @@
     "fetch:products": "node --env-file-if-exists=.env.local scripts/fetch-products.mjs",
     "research": "node --env-file-if-exists=.env.local scripts/research.mjs",
     "ai": "node --env-file-if-exists=.env.local scripts/ai-server.mjs --run",
+    "build:briefs": "node --env-file-if-exists=.env.local scripts/build-briefs.mjs",
+    "build:costs": "node --env-file-if-exists=.env.local scripts/build-costs.mjs",
     "build:risks": "node scripts/build-risks.mjs",
     "ai:eval": "node --env-file-if-exists=.env.local scripts/ai-eval.mjs"
   },

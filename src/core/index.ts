@@ -9,3 +9,5 @@ export * from './ai';
 export { appData, bundledProducts } from './data';
 export * from './clauses';
 export * from './risks';
+export * from './coverage';
+export * from './briefs';

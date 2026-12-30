@@ -248,7 +248,7 @@ export function Disclaimer({ text }: { text: string }) {
 
 /** 분쟁 사례가 나오는 화면마다 붙여요. */
 export const CASE_NOTE =
-  '사례는 해외여행보험 전반에서 모은 것으로, 이 보험사에서 생긴 분쟁이라는 뜻이 아니에요. ‘샘플 사례’는 자주 생기는 분쟁 유형을 바탕으로 만든 것이고, ‘실제 분쟁 사례’는 출처의 내용을 AI가 요약한 거예요. 정확한 내용은 원문을 확인해 주세요.';
+  '이 보험사에서 생긴 분쟁이 아니라 해외여행보험 전반의 사례예요. ‘실제’는 AI가 출처를 요약했고, ‘샘플’은 만든 예시예요.';
 
 const s = StyleSheet.create({
   wideContent: { paddingHorizontal: 32, paddingTop: 24, paddingBottom: 64, alignItems: 'center' },

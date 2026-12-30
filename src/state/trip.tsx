@@ -29,6 +29,8 @@ interface TripState {
   /** 상품별로 "확인했어요"를 누른 사례 id */
   checked: (productId: string) => string[];
   toggleCheck: (productId: string, caseId: string) => void;
+  /** 여러 사례를 한 번에 확인하거나 되돌려요 */
+  checkAll: (productId: string, caseIds: string[], on: boolean) => void;
 }
 
 const Ctx = createContext<TripState | null>(null);
@@ -60,6 +62,11 @@ export function TripProvider({ children, data: base = appData }: { children: Rea
       entries,
       entry: (id) => entries.find((e) => e.product.id === id),
       checked: (productId) => checks[productId] ?? none,
+      checkAll: (productId, caseIds, on) =>
+        setChecks((cur) => {
+          const others = (cur[productId] ?? none).filter((x) => !caseIds.includes(x));
+          return { ...cur, [productId]: on ? [...others, ...caseIds] : others };
+        }),
       toggleCheck: (productId, caseId) =>
         setChecks((cur) => {
           const list = cur[productId] ?? none;

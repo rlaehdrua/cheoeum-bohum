@@ -141,6 +141,30 @@ export interface Country {
   risks: TravelRisk[];
 }
 
+/** 실제로 든 금액 하나. data/travel-costs.json */
+export interface TravelCost {
+  cover: Exclude<PriorityKey, 'domestic'>;
+  /** common 흔한 경우, serious 큰 경우. 화면 이름은 taxonomy 의 costLabels */
+  scale: 'common' | 'serious';
+  situation: string;
+  /** 만 원 (환율은 파일의 ratesAt 기준) */
+  min: number;
+  max: number;
+  /** 원문 통화 금액 */
+  original: string;
+  per: 'total' | 'visit' | 'day' | 'item';
+  kind: 'actual_case' | 'official_estimate' | 'price_list' | 'statistic';
+  /** 기준 연도. 모르면 빈 문자열 */
+  year: string;
+  source: { publisher: string; date: string; url: string; quote: string };
+}
+
+export interface TravelCosts {
+  _meta: { ratesAt: string; checkedAt: string };
+  common: TravelCost[];
+  countries: Record<string, TravelCost[]>;
+}
+
 export interface Labeled<K extends string> {
   key: K;
   label: string;
@@ -152,6 +176,8 @@ export interface Priority extends Labeled<PriorityKey> {
   short: string;
   /** 비교할 상품 값 */
   fact: Exclude<ProductFactKey, 'premium' | 'maxDays' | 'deduct'>;
+  /** 실제 금액 두 단계의 이름 [흔한 경우, 큰 경우] */
+  costLabels?: [string, string];
   /** 고르면 함께 보여줄 주의할 점 */
   note?: string;
 }
@@ -250,6 +276,11 @@ export interface Config {
     /** 권장 의료 후송 보장, 만 원 */
     minRepat: number;
   };
+  /** 보장 금액 견주기 */
+  coverage: {
+    /** 휴대품 1개당 한도, 만 원 (AXA·카카오페이 약관) */
+    itemCap: number;
+  };
   premium: {
     regionFactor: Record<RegionKey, number>;
     dayIntercept: number;
@@ -276,6 +307,9 @@ export interface Dataset {
   regions: Labeled<RegionKey>[];
   /** 위험 정보가 있는 여행지 */
   countries: Country[];
+  costs: TravelCosts;
+  /** 묶음 → id → 짧은 요지 */
+  briefs: Record<string, Record<string, Record<string, string>>>;
   priorities: Priority[];
   tiers: Tier[];
   outcomes: Labeled<Outcome>[];
@@ -352,4 +386,10 @@ export interface DecisionSummary {
   pending: DisputeCase[];
   /** 모두 확인했는지 */
   ready: boolean;
+}
+
+/** 가입 결정 화면에서 하나씩 확인할 사례와 한 번에 확인할 사례 */
+export interface DecisionGroups {
+  each: DisputeCase[];
+  rest: DisputeCase[];
 }

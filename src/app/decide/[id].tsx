@@ -3,7 +3,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
-import { decisionSummary } from '@/core';
+import { brief, decisionGroups, decisionSummary } from '@/core';
 import { useTrip } from '@/state/trip';
 import { Badge, Card, CASE_NOTE, Disclaimer, OutlineButton, PrimaryButton, Screen, T, WarnLine } from '@/ui/components';
 import { CompanyName } from '@/ui/company-name';
@@ -13,7 +13,7 @@ import { color, radius } from '@/ui/theme';
 
 export default function Decide() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { entry, checked, toggleCheck } = useTrip();
+  const { data, entry, checked, toggleCheck, checkAll } = useTrip();
   const [decided, setDecided] = useState(false);
   const wide = useWide();
 
@@ -39,8 +39,8 @@ export default function Decide() {
       />
       <T size={12} c={color.textMuted} lh={1.5}>
         {join.product
-          ? '보험사 공식 해외여행보험 페이지가 열려요. 플랜과 보장 금액은 이 앱의 값과 다를 수 있어요.'
-          : '해외여행보험 상품 페이지를 찾지 못해 공식 홈페이지가 열려요. 해외여행보험 메뉴에서 찾아 주세요.'}
+          ? '보험사 공식 페이지가 열려요. 플랜과 금액은 다를 수 있어요.'
+          : '공식 홈페이지가 열려요. 해외여행보험 메뉴에서 찾아 주세요.'}
       </T>
     </View>
   ) : null;
@@ -91,12 +91,11 @@ export default function Decide() {
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
             <Icon name="check" size={20} color={color.primaryDeep} />
             <T w="bold" c={color.primaryDeep}>
-              분쟁 사례 {sum.total}건을 모두 확인하고 정했어요
+              {sum.total}건을 모두 확인했어요
             </T>
           </View>
           <T size={14} c={color.textSub} lh={1.6}>
-            나중에 보험금을 청구할 때 다툼이 생기기 쉬운 부분을 미리 알고 결정했어요. 이 앱은 가입을 대신하지 않아요.
-            아래 버튼으로 보험사 페이지에서 약관을 다시 확인하고 가입해 주세요.
+            가입은 보험사 페이지에서 해요. 약관을 한 번 더 확인해 주세요.
           </T>
         </Card>
       ) : null}
@@ -112,14 +111,19 @@ export default function Decide() {
         {q.name}, 가입할까요?
       </T>
       <T size={14} c={color.textMuted} lh={1.5}>
-        분쟁 사례를 읽고 이해한 항목을 눌러 주세요. 모두 확인하면 가입 여부를 정할 수 있어요.
+        알겠으면 눌러 주세요.
       </T>
     </View>
   );
 
+  // 내 조건에서 주의할 사례는 하나씩, 나머지는 내용을 모두 보여주고 한 번에 확인해요.
+  const groups = decisionGroups(e.cases);
+  const todo = (c: (typeof e.cases)[number]) => brief(data, 'checks', c.id)?.todo ?? c.check;
+  const restDone = groups.rest.every((c) => checked(q.id).includes(c.id));
+
   const checklist = (
     <View style={{ gap: 10 }}>
-      {e.cases.map((c) => {
+      {groups.each.map((c) => {
         const on = checked(q.id).includes(c.id);
         return (
           <Pressable
@@ -147,16 +151,43 @@ export default function Decide() {
             </View>
             <View style={{ flex: 1, gap: 4 }}>
               <T w="bold" lh={1.5}>
-                {c.check}
+                {todo(c)}
               </T>
               <T size={13} c={color.textMuted} lh={1.5}>
-                사례: {c.title}
+                {c.keyword}
               </T>
-              {c.hot ? <Badge label="내 조건에서 주의" tone="warn" /> : null}
+              <Badge label="내 조건에서 주의" tone="warn" />
             </View>
           </Pressable>
         );
       })}
+      {groups.rest.length ? (
+        <Pressable
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: restDone }}
+          onPress={() => checkAll(q.id, groups.rest.map((c) => c.id), !restDone)}
+          style={(st) => [
+            s.item,
+            { backgroundColor: restDone ? color.primaryTint : color.surface, borderColor: restDone || isHovered(st) ? color.primary : color.border },
+          ]}
+        >
+          <View
+            style={[s.box, restDone ? { backgroundColor: color.primary, borderColor: color.primary } : { backgroundColor: color.surface, borderColor: color.borderStrong }]}
+          >
+            {restDone ? <Icon name="check" size={18} color="#FFFFFF" /> : null}
+          </View>
+          <View style={{ flex: 1, gap: 6 }}>
+            <T w="bold" lh={1.5}>
+              {groups.each.length ? '그 밖에' : '이것만'} 기억해요
+            </T>
+            {groups.rest.map((c) => (
+              <T key={c.id} size={14} c={color.textSub} lh={1.5}>
+                · {todo(c)}
+              </T>
+            ))}
+          </View>
+        </Pressable>
+      ) : null}
     </View>
   );
 

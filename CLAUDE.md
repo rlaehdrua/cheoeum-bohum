@@ -13,4 +13,6 @@
 - 상품 안내 문구(`PRODUCT_NOTE`)는 2026-12-23에 사용자가 뺐어요. 대신 값마다 출처나 "예시 · 다른 보험사 참고"를 표시해요. 분쟁 사례가 나오는 화면에는 `CASE_NOTE`를 붙이고, 사례마다 "실제 분쟁 사례"(출처 있음) / "샘플 사례"를 표시해요.
 - 앱을 열 때 한 번, `scripts/update-server.mjs`가 새로 반영할 상품 정보를 검색해요(`npm start`·`npm run web`이 같이 켜요) → `src/state/product-update.ts`. 계속 확인하는 실시간 방식은 쓰지 않아요. 키는 서버에만 있고 앱은 결과만 받아요. 서버가 없어도 앱이 돌아가야 해요.
 - 실제 사례는 `npm run fetch:cases`(`scripts/fetch-cases.mjs`, Claude API)가 `data/real-cases.json`에 채워요. 사례를 지어내서 실제 사례로 넣지 않아요. API 키는 `.env.local`의 `ANTHROPIC_API_KEY`에만 두고, 앱 코드에서 읽거나 `EXPO_PUBLIC_`을 붙이지 않아요.
+- 화면에는 짧은 요지(`data/briefs.json`)를 먼저 보여주고 긴 글은 "자세히"로 접어요. 원문을 바꾸면 `npm run build:briefs`를 다시 돌려요.
+- 보장 금액은 추천하지 않고, 출처 있는 실제 금액(`data/travel-costs.json`)에 상품 한도가 닿는지만 알려줘요. 예시 한도는 견주지 않아요.
 - 끝내기 전에: `npm run typecheck && npm run lint && npm test`.
